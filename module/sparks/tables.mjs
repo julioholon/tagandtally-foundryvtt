@@ -71,6 +71,18 @@ class SparkTableStore {
     return (this.adjectiveAfterNoun ? [noun, adjective] : [adjective, noun]).filter(Boolean).join(" ");
   }
 
+  /** Joins that pieces from different tables leave apart in Portuguese ("orgulho de o passado" -> "do"). */
+  polish(text) {
+    if (typeof text !== "string" || !/^pt/.test(this.language)) return text;
+    const join = { de: { o: "do", a: "da", os: "dos", as: "das", um: "de um", uma: "de uma" }, em: { o: "no", a: "na", os: "nos", as: "nas" }, por: { o: "pelo", a: "pela", os: "pelos", as: "pelas" }, a: { o: "ao", os: "aos" } };
+    return text.replace(/\b(de|em|por|a)(\s*\]?\s*\[?\s*)\b(o|a|os|as|um|uma)\b(?=\s)/gi, (m, prep, gap, art) => {
+      const out = join[prep.toLowerCase()]?.[art.toLowerCase()];
+      if (!out || out.includes(" ")) return m;
+      if (/[\[\]]/.test(gap)) return m; // keep tags intact across brackets
+      return prep[0] === prep[0].toUpperCase() ? out[0].toUpperCase() + out.slice(1) : out;
+    });
+  }
+
   /** A table row in the Sparks language; untranslated rows stay in English. */
   translate(table, text) {
     if (!text || this.language === "en") return text;
@@ -154,7 +166,9 @@ class SparkTableStore {
         const text = result?.description ?? result?.text ?? result?.name ?? "";
         // Recover the bundled row (extra columns such as height, rarity, label, pm) when the text matches.
         const bundled = this.tables.get(name)?.table?.find((r) => String(r.value ?? r.label ?? "") === text || String(r.label ?? "") === text);
-        return { value: text, row: bundled ? { ...bundled, value: text } : { value: text }, total: draw.roll?.total, table: { name }, source: "world" };
+        // An unchanged imported row is translated like the bundled one; a row the GM wrote stays as written.
+        const value = bundled ? this.translate(name, text) : text;
+        return { value, english: text, row: bundled ? { ...bundled, value: text } : { value: text }, total: draw.roll?.total, table: { name }, source: "world" };
       }
     }
     const table = this.tables.get(name);

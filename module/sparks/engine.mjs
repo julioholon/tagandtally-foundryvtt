@@ -57,7 +57,7 @@ export class SparkGenerator {
         const depTable = this.resolveName(dep);
         if (depTable) {
           const r = await this.rollTable(depTable, dep);
-          value = r?.value;
+          value = r?.english ?? r?.value; // dependent tables are named by the English value
         }
       }
       if (value === undefined) {
@@ -225,7 +225,8 @@ export async function generate(id, { theme = "fantasy", values = {} } = {}) {
   const generator = findGenerator(id);
   if (!generator) throw new Error(`Unknown generator ${id}`);
   const engine = new SparkGenerator({ theme, values });
-  const text = await engine.render(localizedTemplate(generator));
+  const text = sparkTables.polish(await engine.render(localizedTemplate(generator)));
+  for (const [k, v] of engine.shown) engine.shown.set(k, sparkTables.polish(v));
   return {
     text, html: SparkGenerator.toHTML(text), tags: SparkGenerator.extractTags(text),
     name: SparkGenerator.extractName(text), generator, used: engine.used,

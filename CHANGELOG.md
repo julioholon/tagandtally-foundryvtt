@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.14.0 (2026-11-29)
+
+- **Sparks in Portuguese.** New world setting **Sparks language** (English / Português (Brasil)), also
+  offered in the Campaign start wizard. It sets the language the random tables and the generated
+  sentences are written in, for everyone in the world.
+- Phase 1 translation (draft, under review): NPC and creature sentences, factions, quests and their
+  goal / reward / consequence, quest tasks, scenes and their time / weather / season, insights, and
+  the resolution texts and roll-type labels shown in chat (143 tables, 1,800 entries). Other tables
+  stay in English until their phase.
+- Translations live in `data/sparks/i18n/<lang>/` as "English entry -> translation" per table; the dice
+  still roll the English tables, so tables that depend on each other (a creature's attack on its
+  type, a quest's objective on its type) keep working. Missing entries fall back to English.
+  `scripts/sparks-i18n.mjs` lists a phase's tables, creates the files and checks them.
+- World RollTables imported from Sparks are translated too when the rolled row is unchanged; rows a
+  GM wrote stay as written.
+- Portuguese word order and joins: quest tasks and reputation tags put the adjective after the noun,
+  and pieces joined across tables are contracted (de + o = do, em + a = na, por + o = pelo).
+- What was already rolled keeps its language: reroll a field (dice icon) to get it in Portuguese.
+
 ## 0.13.6 (2026-11-26)
 
 - Quick rerolls fixed on the Faction sheet: its dice did nothing (the faction sheet did not have the
