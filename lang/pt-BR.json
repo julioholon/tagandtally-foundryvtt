@@ -389,6 +389,30 @@
         "Minor": "Menor / ocasional (-1)",
         "Frequent": "Frequente / semiautomático (-2)",
         "Always": "Sempre / totalmente automático (-3)"
+      },
+      "Element": {
+        "Order": "Ordem",
+        "Spirit": "Espírito",
+        "Void": "Vazio",
+        "Chaos": "Caos",
+        "Earth": "Terra",
+        "Air": "Ar",
+        "Water": "Água",
+        "Death": "Morte",
+        "Illusion": "Ilusão",
+        "Fire": "Fogo",
+        "Mind": "Mente",
+        "Light": "Luz",
+        "Sound": "Som",
+        "Shadow": "Sombra",
+        "Time": "Tempo",
+        "Life": "Vida",
+        "Space": "Espaço",
+        "Damage": "Dano",
+        "Control": "Controle",
+        "Summon": "Invocação",
+        "Ward": "Proteção",
+        "Counter": "Contramagia"
       }
     },
     "Quest": {
@@ -670,7 +694,8 @@
       "SpeciesIsA": "Esta espécie é um povo",
       "PeopleWho": "que",
       "TypeIsA": "Este tipo é um(a)",
-      "TypeKindOf": "uma variante de"
+      "TypeKindOf": "uma variante de",
+      "Of": "de"
     },
     "Relation": {
       "Loathing": "Repulsa",

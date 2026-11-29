@@ -299,7 +299,7 @@ export class WorkshopApp extends HandlebarsApplicationMixin(ApplicationV2) {
     const fields = await promptItemSentence(f.gearType, prefill, { title: `${W("NewItem")}: ${typeLabel}` });
     if (!fields) return this.finish(result, key, "craft", [esc(W("Cancelled"))], { success: false });
     const itemLevel = Math.clamp(C.craftedLevel + (rarity >= 3 ? 1 : 0), 1, 10);
-    const name = fields.name?.trim() || `${fields.descriptor} ${fields.subtype}`.trim() || typeLabel;
+    const name = fields.name?.trim() || sparkTables.adjectiveNoun(fields.descriptor, fields.subtype).trim() || typeLabel;
     const [item] = await this.actor.createEmbeddedDocuments("Item", [{
       name, type: "gear",
       system: { gearType: f.gearType, level: itemLevel, cost: C.craftedCost, descriptor: fields.descriptor ?? "", material: fields.material ?? "", subtype: fields.subtype ?? "", special: fields.special ?? "", damageType: fields.damageType ?? "", rarity, armorClass: f.gearType === "armor" ? "light" : "none", description: `<p>${esc(W("CraftedFrom", { base: base.name, component: component?.name ?? "" }))}</p>` }

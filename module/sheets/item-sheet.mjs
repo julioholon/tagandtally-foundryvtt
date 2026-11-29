@@ -67,9 +67,9 @@ export default class TagAndTallyItemSheet extends HandlebarsApplicationMixin(Ite
     if (item.type === "spell") {
       const S = TAGANDTALLY.spell;
       context.spell = {
-        bases: Object.entries(S.bases).map(([k, p]) => ({ key: k, points: p, selected: system.base === k })),
-        aspects: Object.entries(S.aspects).map(([k, p]) => ({ key: k, points: p, selected: system.aspects.includes(k) })),
-        types: Object.entries(S.types).map(([k, p]) => ({ key: k, points: p, selected: system.types.includes(k) })),
+        bases: Object.entries(S.bases).map(([k, p]) => ({ key: k, label: game.i18n.localize(`TAGANDTALLY.Spell.Element.${k}`), points: p, selected: system.base === k })),
+        aspects: Object.entries(S.aspects).map(([k, p]) => ({ key: k, label: game.i18n.localize(`TAGANDTALLY.Spell.Element.${k}`), points: p, selected: system.aspects.includes(k) })),
+        types: Object.entries(S.types).map(([k, p]) => ({ key: k, label: game.i18n.localize(`TAGANDTALLY.Spell.Element.${k}`), points: p, selected: system.types.includes(k) })),
         scopes: Object.fromEntries(Object.entries(S.scopes).map(([k, v]) => [k, `${game.i18n.localize(v.label)} (+${v.pm})`])),
         artifacts: Object.fromEntries(Object.entries(S.artifacts).map(([k, v]) => [k, game.i18n.localize(v.label)])),
         triggers: Object.fromEntries(Object.entries(S.triggers).map(([k, v]) => [k, game.i18n.localize(v.label)])),

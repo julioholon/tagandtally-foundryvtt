@@ -68,6 +68,22 @@ export function nounFirst() {
   return /^(pt|es|fr|it)/.test(globalThis.game?.i18n?.lang ?? "en");
 }
 
+const PT_JOIN = { de: { o: "do", a: "da", os: "dos", as: "das" }, em: { o: "no", a: "na", os: "nos", as: "nas" }, por: { o: "pelo", a: "pela", os: "pelos", as: "pelas" }, a: { o: "ao", os: "aos" } };
+
+/** Portuguese joins between pieces: "em [o rosto]" -> "no [rosto]", "de o passado" -> "do passado", "em em" -> "em". */
+export function contractPt(text) {
+  if (typeof text !== "string") return text;
+  const cap = (prep, out) => (prep[0] === prep[0].toUpperCase() ? out[0].toUpperCase() + out.slice(1) : out);
+  text = text.replace(/\b(em|de|do|da|a|o|com|por|que|para)(\s*\]?\s*\[?\s*)\1\b/gi, (m, w, gap) => (/[\[\]]/.test(gap) ? m : w));
+  text = text.replace(/\b(de|em|por|a)\s+\[(o|a|os|as)\s+/gi, (m, prep, art) => { const out = PT_JOIN[prep.toLowerCase()]?.[art.toLowerCase()]; return out ? `${cap(prep, out)} [` : m; });
+  return text.replace(/\b(de|em|por|a)(\s+)(o|a|os|as)\b(?=\s)/gi, (m, prep, gap, art) => { const out = PT_JOIN[prep.toLowerCase()]?.[art.toLowerCase()]; return out ? cap(prep, out) : m; });
+}
+
+/** A gendered adjective whose noun is unknown, in Portuguese: "Tóxico" -> "Tóxico(a)". */
+export function eitherGender(text) {
+  return typeof text === "string" && /o$/.test(text) && !/\(a\)$/.test(text) ? `${text}(a)` : text;
+}
+
 export function word(key, fallback) {
   const k = `TAGANDTALLY.Words.${key}`;
   const v = globalThis.game?.i18n?.localize?.(k);

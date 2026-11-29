@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.14.1 (2026-11-30)
+
+Portuguese fixes on item sheets (checked live with a pt-BR interface):
+- **Spells:** the sentence reads "é um(a) magia [delicada] de [Ordem] que [...]", and the spell elements
+  are translated on the sheet and in the sentence (Ordem, Espírito, Vazio, Caos; Terra, Ar, Água,
+  Morte, Ilusão, Fogo, Mente, Luz, Som, Sombra, Tempo, Vida, Espaço; Dano, Controle, Invocação,
+  Proteção, Contramagia).
+- **Gear:** noun first, "é um(a) [Armadura Leve] [Desgastado(a)] de [Partes de Criatura] que [...]";
+  weapons "... que causa dano [X] e [...]".
+- **Wounds:** "Este(a) [Lesão Debilitante] [Tóxico(a)] é um(a) [talho] [descolorido(a)] nas [costelas]
+  que [...]": track before damage, mark before descriptor, the damage takes "(a)", "em + o/a" contracts.
+- New gear, wounds and crafted items are named noun first ("Armadura Leve Rígido(a)", "talho
+  descolorido(a)"). Items created before keep their name: rename them by hand if you want.
+
 ## 0.14.0 (2026-11-29)
 
 - **Sparks in Portuguese.** New world setting **Sparks language** (English / Português (Brasil)), also
