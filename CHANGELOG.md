@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.14.2 (2026-11-30)
+
+- Character sheet header: with a Portuguese interface the editable sentence reads noun first, like the
+  "Frase" below it: "é um(a) [Espião/Informante] [Povo-Fera] [obstinado(a)] que [...]" (type,
+  species, descriptor). The fields are reordered in the page, so Tab follows the same order.
+
 ## 0.14.1 (2026-11-30)
 
 Portuguese fixes on item sheets (checked live with a pt-BR interface):

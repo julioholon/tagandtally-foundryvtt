@@ -1,5 +1,6 @@
 import BaseActorSheet from "./base-actor-sheet.mjs";
 import { TAGANDTALLY } from "../config.mjs";
+import { nounFirst } from "../data/shared.mjs";
 import { handleRelationDrop, openRelation, syncQuestFromAugur, augurQuestView, liveRelationImage } from "../relations.mjs";
 
 export default class CharacterSheet extends BaseActorSheet {
@@ -76,6 +77,7 @@ export default class CharacterSheet extends BaseActorSheet {
       hasDisposition: kind !== "places", hasTally: kind === "people", isPlace: kind === "places",
       rows: s.relations[kind].map((row) => ({ ...row, img: liveRelationImage(row, row.uuid ? fromUuidSync(row.uuid) : null), steps: TAGANDTALLY.relationSteps.map((st) => ({ ...st, selected: st.value === row.disposition })) }))
     }));
+    context.nounFirst = nounFirst();
     context.questAugur = Object.fromEntries(context.items.quest.filter((q) => q.system.augurUuid).map((q) => [q.id, augurQuestView(q.system.augurUuid)]));
     return context;
   }

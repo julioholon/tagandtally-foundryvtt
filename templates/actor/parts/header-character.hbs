@@ -9,9 +9,18 @@
     </div>
     <div class="tt-sentence-row">
       <span class="tt-sentence-word">{{localize "TAGANDTALLY.Sentence.IsA"}}</span>
-      <span class="tt-slot"><input type="text" name="system.sentence.descriptor" value="{{system.sentence.descriptor}}" placeholder="{{localize 'TAGANDTALLY.TagType.Descriptor'}}" class="tt-tag-input" /><a data-action="rerollSlot" data-slot="descriptor" title="{{localize 'TAGANDTALLY.Builder.Reroll'}}"><i class="fa-solid fa-dice"></i></a></span>
-      <span class="tt-slot"><input type="text" name="system.sentence.species" value="{{system.sentence.species}}" placeholder="{{localize 'TAGANDTALLY.TagType.Species'}}" class="tt-tag-input" /><a data-action="rerollSlot" data-slot="species" title="{{localize 'TAGANDTALLY.Builder.Reroll'}}"><i class="fa-solid fa-dice"></i></a></span>
+      {{!-- Portuguese puts the noun first: type, species, descriptor --}}
+      {{#if nounFirst}}
       <span class="tt-slot"><input type="text" name="system.sentence.type" value="{{system.sentence.type}}" placeholder="{{localize 'TAGANDTALLY.TagType.Type'}}" class="tt-tag-input" /><a data-action="rerollSlot" data-slot="type" title="{{localize 'TAGANDTALLY.Builder.Reroll'}}"><i class="fa-solid fa-dice"></i></a></span>
+      {{else}}
+      <span class="tt-slot"><input type="text" name="system.sentence.descriptor" value="{{system.sentence.descriptor}}" placeholder="{{localize 'TAGANDTALLY.TagType.Descriptor'}}" class="tt-tag-input" /><a data-action="rerollSlot" data-slot="descriptor" title="{{localize 'TAGANDTALLY.Builder.Reroll'}}"><i class="fa-solid fa-dice"></i></a></span>
+      {{/if}}
+      <span class="tt-slot"><input type="text" name="system.sentence.species" value="{{system.sentence.species}}" placeholder="{{localize 'TAGANDTALLY.TagType.Species'}}" class="tt-tag-input" /><a data-action="rerollSlot" data-slot="species" title="{{localize 'TAGANDTALLY.Builder.Reroll'}}"><i class="fa-solid fa-dice"></i></a></span>
+      {{#if nounFirst}}
+      <span class="tt-slot"><input type="text" name="system.sentence.descriptor" value="{{system.sentence.descriptor}}" placeholder="{{localize 'TAGANDTALLY.TagType.Descriptor'}}" class="tt-tag-input" /><a data-action="rerollSlot" data-slot="descriptor" title="{{localize 'TAGANDTALLY.Builder.Reroll'}}"><i class="fa-solid fa-dice"></i></a></span>
+      {{else}}
+      <span class="tt-slot"><input type="text" name="system.sentence.type" value="{{system.sentence.type}}" placeholder="{{localize 'TAGANDTALLY.TagType.Type'}}" class="tt-tag-input" /><a data-action="rerollSlot" data-slot="type" title="{{localize 'TAGANDTALLY.Builder.Reroll'}}"><i class="fa-solid fa-dice"></i></a></span>
+      {{/if}}
       <span class="tt-sentence-word">{{localize "TAGANDTALLY.Sentence.Who"}}</span>
       <span class="tt-slot"><input type="text" name="system.sentence.specialty" value="{{system.sentence.specialty}}" placeholder="{{localize 'TAGANDTALLY.TagType.Specialty'}}" class="tt-tag-input wide" /><a data-action="rerollSlot" data-slot="specialty" title="{{localize 'TAGANDTALLY.Builder.Reroll'}}"><i class="fa-solid fa-dice"></i></a></span>
       <a data-action="buildSentence" title="{{localize 'TAGANDTALLY.Sentence.BuildFromTags'}}"><i class="fa-solid fa-wand-magic"></i></a>
