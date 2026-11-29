@@ -1,0 +1,58 @@
+{
+  "city-geographic-landmark": {
+    "Grand Statue": "",
+    "Memorial Plaza": "",
+    "Clock / Chronos Tower": "",
+    "The Mega-Screen": "",
+    "Public Fountain": "",
+    "The Obelisk": "",
+    "Garden Conservatory": "",
+    "Victory Arch": "",
+    "Public Amphitheater": "",
+    "Sky-Bridge Nexus": "",
+    "Grand Subway Station": "",
+    "Subway Access Stairs": "",
+    "Central Bus Terminal": "",
+    "Elevated Rail Station": "",
+    "Sewer/Utility Vault": "",
+    "Heliport/Sky Dock": "",
+    "Water Tower": "",
+    "Utility Substation": "",
+    "Drainage Ditch": "",
+    "Ventilation Tower": ""
+  },
+  "event-type": {
+    "Wandering NPC": "",
+    "`1d4` Insights": "",
+    "Wandering Creatures": "",
+    "Biome/District Event": "",
+    "Legendary Wandering NPC": ""
+  },
+  "landmark-type": {
+    "Settlement.": "",
+    "`1d6+4` Room Dungeon": "",
+    "Magic Anomaly": "",
+    "Resources": "",
+    "Geographic": "",
+    "`1d6+1` Room Single Structure": "",
+    "Barrier": "",
+    "`1d4-1` Room Creature Lair": ""
+  },
+  "modern-event-type": {
+    "Street Encounter": "",
+    "Wandering Creatures": "",
+    "`1d4` Insights": "",
+    "Biome/District Event": "",
+    "Legendary Wandering NPC": ""
+  },
+  "point-of-interest": {
+    "Settlement": "",
+    "`1d4` Insights": "",
+    "Terrain/District Specific": "",
+    "Wandering Creature": "",
+    "Wandering NPC": "",
+    "`1d4-1` Room Creature Lair": "",
+    "`1d6+4` Room Dungeon": "",
+    "Nothing": ""
+  }
+}

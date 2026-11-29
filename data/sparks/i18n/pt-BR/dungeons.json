@@ -1,0 +1,27 @@
+{
+  "dungeon-contents": {
+    "Nothing": "",
+    "Trap": "",
+    "1d4 Level 3 Creatures": "",
+    "Ally NPC": "",
+    "Rival NPC": "",
+    "Trick/First Encounter": "",
+    "Survivor": ""
+  },
+  "dungeon-door": {
+    "Regular unlocked door": "",
+    "Regular locked door": "",
+    "Trapped regular door": "",
+    "Reinforced unlocked door": "",
+    "Reinforced locked door": "",
+    "Trapped reinforced door": ""
+  },
+  "dungeon-secrets": {
+    "Hidden Door": "",
+    "Hidden Chest": "",
+    "Hidden Room": "",
+    "Nothing": "",
+    "Dungeon Secret": "",
+    "World Secret": ""
+  }
+}

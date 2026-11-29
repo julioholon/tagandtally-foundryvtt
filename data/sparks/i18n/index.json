@@ -2,13 +2,19 @@
   "pt-BR": [
     "character.json",
     "creature.json",
+    "dungeons.json",
+    "extra/foundry.json",
     "gear.json",
+    "hex.json",
     "inspiration.json",
     "lore.json",
     "quest.json",
     "resolution.json",
     "scene.json",
+    "settings/fantasy/dungeon.json",
+    "settings/fantasy/hex.json",
     "settings/fantasy/npc.json",
+    "spells.json",
     "wounds.json"
   ]
 }

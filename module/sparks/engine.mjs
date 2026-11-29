@@ -26,7 +26,14 @@ export class SparkGenerator {
     this.shown = new Map();
     this.rows = new Map();
     this.used = [];
-    for (const [k, v] of Object.entries(values)) if (v) { this.cache.set(k, String(sparkTables.toSource(String(v)))); this.shown.set(k, String(v)); this.rows.set(k, { value: String(v) }); }
+    for (const [k, v] of Object.entries(values)) {
+      if (!v) continue;
+      // A preset may come in either language: cache it in English, show it in the Sparks language.
+      const source = String(sparkTables.toSource(String(v)));
+      this.cache.set(k, source);
+      this.shown.set(k, source === String(v) ? sparkTables.translate(k, source) : String(v));
+      this.rows.set(k, { value: String(v) });
+    }
   }
 
   static slug(value) {

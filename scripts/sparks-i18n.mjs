@@ -51,6 +51,14 @@ const PHASES = {
   ])].filter((n) => tables.has(n)).sort()
 };
 
+PHASES[2] = () => {
+  const p1 = new Set(PHASES[1]());
+  const files = ["tables/gear.json", "tables/wounds.json", "tables/spells.json", "tables/hex.json", "tables/dungeons.json", "tables/settings/fantasy/hex.json", "tables/settings/fantasy/dungeon.json"];
+  const byFile = [...tables.keys()].filter((n) => files.includes(tables.get(n).file));
+  const gens = reach(["armor", "item", "weapon", "trap", "consumable", "location", "dungeon", "lair", "room", "spell", "wound", "blood-magic-trauma"]);
+  return [...new Set([...byFile, ...gens])].filter((n) => !/name/.test(n) && !p1.has(n)).sort();
+};
+
 const [cmd, a, b] = process.argv.slice(2);
 const langDir = (lang) => path.join(SPARKS, "i18n", lang);
 if (cmd === "tables") {

@@ -8,5 +8,613 @@
     "Shadow": "Sombra",
     "Chaos": "Caos",
     "Toxic": "Tóxico"
+  },
+  "wound-blood-magic-body-part": {
+    "the casting hand": "",
+    "the chest": "",
+    "the throat": "",
+    "the temples": "",
+    "the forearm": "",
+    "the eyes": ""
+  },
+  "wound-blood-magic-descriptor": {
+    "weeping": "",
+    "necrotic": "",
+    "pale": "",
+    "rhythmic": "",
+    "jagged": "",
+    "cold": ""
+  },
+  "wound-blood-magic-detriment": {
+    "hinders fine motor skills": "",
+    "hinders all physical tasks": "",
+    "hinders all social interactions": "",
+    "hinders all mental tasks": "",
+    "hinders all spellcasting": "",
+    "hinders all senses": ""
+  },
+  "wound-blood-magic-mark": {
+    "obsidian vein": "",
+    "sunken brand": "",
+    "spiderweb bruise": "",
+    "pulsing scar": "",
+    "crystalline fissure": "",
+    "silver-black stain": ""
+  },
+  "wound-body-part": {
+    "left arm": "",
+    "right arm": "",
+    "left leg": "",
+    "right leg": "",
+    "chest": "",
+    "face": "",
+    "back": "",
+    "shoulder": "",
+    "hand": "",
+    "foot": "",
+    "head": "",
+    "neck": "",
+    "side": "",
+    "stomach": "",
+    "knee": "",
+    "elbow": "",
+    "wrist": "",
+    "ankle": "",
+    "ribs": "",
+    "hip": ""
+  },
+  "wound-chaos-debilitating-injury": {
+    "Body flickers or phases": "",
+    "Sudden body alterations": "",
+    "Unstable magic surges": "",
+    "Erratic emotional outbursts": "",
+    "Sudden involuntary transformations": "",
+    "Spontaneous teleports": ""
+  },
+  "wound-chaos-lasting-scar": {
+    "Body randomly shifts in shape, causing pain and confusion": "",
+    "Arms or legs occasionally become unnaturally elongated or shortened": "",
+    "One hand or foot glows faintly and uncontrollably": "",
+    "Mood Swings": "",
+    "Occasionally bursts into a creature form for short periods, losing control": "",
+    "Body becomes intangible or transparent at random": ""
+  },
+  "wound-chaos-lingering-trauma": {
+    "Perception of reality flickers": "",
+    "Thoughts jumbled and random": "",
+    "Speech patterns become erratic": "",
+    "Reality bends around them": "",
+    "Experience intense déjà vu": "",
+    "Touch feels wrong or misplaced": ""
+  },
+  "wound-chaos-strain": {
+    "Uncontrollable laughter": "",
+    "Mind races": "",
+    "Hallucinations": "",
+    "Sudden bursts of energy": "",
+    "Eyes constantly shifting in color": "",
+    "Distorted body sensations": ""
+  },
+  "wound-descriptor": {
+    "ugly": "",
+    "fading": "",
+    "angry": "",
+    "pulsing": "",
+    "deep": "",
+    "raw": "",
+    "tender": "",
+    "painful": "",
+    "throbbing": "",
+    "old": "",
+    "fresh": "",
+    "healing": "",
+    "infected": "",
+    "bleeding": "",
+    "swollen": "",
+    "discolored": "",
+    "twisted": "",
+    "numb": "",
+    "sensitive": "",
+    "weeping": ""
+  },
+  "wound-detriment-chaos-debilitating-injury": {
+    "halts controlled spellcasting": "",
+    "prevents magical stability": "",
+    "halts healing": "",
+    "weakens all magical abilities": "",
+    "causes reality breakdown": "",
+    "prevents magical control": ""
+  },
+  "wound-detriment-chaos-lasting-scar": {
+    "permanently hinders spellcasting": "",
+    "permanently weakens magical stability": "",
+    "permanently reduces magical control": "",
+    "permanently weakens magical abilities": "",
+    "permanently causes reality distortion": "",
+    "permanently limits magical focus": ""
+  },
+  "wound-detriment-chaos-lingering-trauma": {
+    "significantly hinders spellcasting": "",
+    "weakens all magical actions": "",
+    "causes severe magical instability": "",
+    "reduces control over magic": "",
+    "hinders reality perception": "",
+    "weakens magical focus": ""
+  },
+  "wound-detriment-chaos-strain": {
+    "hinders spellcasting control": "",
+    "causes unpredictable magic": "",
+    "weakens magical stability": "",
+    "reduces magical accuracy": "",
+    "hinders concentration": "",
+    "causes reality distortion": ""
+  },
+  "wound-detriment-elemental-debilitating-injury": {
+    "halts use of affected area": "",
+    "prevents resistance to element": "",
+    "halts healing": "",
+    "weakens affected body systems": "",
+    "causes severe elemental sensitivity": "",
+    "hinders all physical actions": ""
+  },
+  "wound-detriment-elemental-lasting-scar": {
+    "permanently reduces resistance to element": "",
+    "permanently weakens affected area": "",
+    "permanently hinders movement": "",
+    "permanently limits affected body systems": "",
+    "permanently causes elemental vulnerability": "",
+    "permanently reduces accuracy": ""
+  },
+  "wound-detriment-elemental-lingering-trauma": {
+    "significantly reduces resistance to element": "",
+    "hinders all actions in affected area": "",
+    "weakens affected body systems": "",
+    "reduces accuracy": "",
+    "causes chronic pain": "",
+    "hinders coordination": ""
+  },
+  "wound-detriment-elemental-strain": {
+    "hinders movement in affected area": "",
+    "reduces resistance to element": "",
+    "causes elemental sensitivity": "",
+    "weakens affected limb": "",
+    "hinders fine motor control": "",
+    "causes persistent discomfort": ""
+  },
+  "wound-detriment-necrotic-debilitating-injury": {
+    "halts natural healing": "",
+    "prevents recovery": "",
+    "halts healing": "",
+    "weakens all body systems": "",
+    "causes organ failure": "",
+    "severely weakens life force": ""
+  },
+  "wound-detriment-necrotic-lasting-scar": {
+    "permanently slows healing": "",
+    "permanently weakens life force": "",
+    "permanently reduces vitality": "",
+    "permanently weakens body systems": "",
+    "permanently reduces resistance to disease": "",
+    "permanently limits recovery": ""
+  },
+  "wound-detriment-necrotic-lingering-trauma": {
+    "significantly slows healing": "",
+    "weakens all body systems": "",
+    "hinders natural recovery": "",
+    "reduces resistance to disease": "",
+    "weakens life force": "",
+    "causes persistent weakness": ""
+  },
+  "wound-detriment-necrotic-strain": {
+    "slows natural healing": "",
+    "weakens life force": "",
+    "hinders recovery": "",
+    "reduces vitality": "",
+    "causes fatigue": "",
+    "weakens constitution": ""
+  },
+  "wound-detriment-physical-debilitating-injury": {
+    "halts movement": "",
+    "prevents use of affected limb": "",
+    "severely reduces accuracy": "",
+    "halts healing": "",
+    "weakens all physical actions": "",
+    "causes debilitating pain": ""
+  },
+  "wound-detriment-physical-lasting-scar": {
+    "permanently slows movement": "",
+    "permanently reduces accuracy": "",
+    "permanently weakens strength": "",
+    "permanently hinders physical actions": "",
+    "permanently reduces carrying capacity": "",
+    "permanently limits mobility": ""
+  },
+  "wound-detriment-physical-lingering-trauma": {
+    "significantly slows movement": "",
+    "hinders all physical actions": "",
+    "reduces accuracy": "",
+    "weakens strength": "",
+    "hinders coordination": "",
+    "causes persistent pain": ""
+  },
+  "wound-detriment-physical-strain": {
+    "slows movement": "",
+    "hinders physical actions": "",
+    "reduces carrying capacity": "",
+    "causes pain on exertion": "",
+    "weakens grip": "",
+    "hinders balance": ""
+  },
+  "wound-detriment-psychic-debilitating-injury": {
+    "halts concentration": "",
+    "prevents spellcasting": "",
+    "halts healing": "",
+    "weakens all mental actions": "",
+    "causes mental breakdown": "",
+    "hinders all social interactions": ""
+  },
+  "wound-detriment-psychic-lasting-scar": {
+    "permanently hinders concentration": "",
+    "permanently weakens mental actions": "",
+    "permanently reduces perception": "",
+    "permanently hinders spellcasting": "",
+    "permanently weakens willpower": "",
+    "permanently limits mental clarity": ""
+  },
+  "wound-detriment-psychic-lingering-trauma": {
+    "significantly hinders concentration": "",
+    "weakens all mental actions": "",
+    "hinders spellcasting": "",
+    "reduces perception": "",
+    "weakens memory": "",
+    "hinders decision making": ""
+  },
+  "wound-detriment-psychic-strain": {
+    "hinders concentration": "",
+    "reduces mental clarity": "",
+    "weakens willpower": "",
+    "hinders social interactions": "",
+    "causes mental fatigue": "",
+    "reduces focus": ""
+  },
+  "wound-detriment-radiant-debilitating-injury": {
+    "halts dark vision": "",
+    "prevents shadow magic": "",
+    "halts healing": "",
+    "weakens all dark-aligned actions": "",
+    "causes blindness in darkness": "",
+    "prevents stealth": ""
+  },
+  "wound-detriment-radiant-lasting-scar": {
+    "permanently hinders dark vision": "",
+    "permanently weakens shadow magic": "",
+    "permanently reduces stealth": "",
+    "permanently causes light sensitivity": "",
+    "permanently weakens dark-aligned abilities": "",
+    "permanently limits concealment": ""
+  },
+  "wound-detriment-radiant-lingering-trauma": {
+    "significantly hinders dark vision": "",
+    "weakens shadow magic": "",
+    "reduces accuracy in darkness": "",
+    "hinders all stealth actions": "",
+    "causes severe light sensitivity": "",
+    "weakens dark-aligned abilities": ""
+  },
+  "wound-detriment-radiant-strain": {
+    "hinders dark vision": "",
+    "causes light sensitivity": "",
+    "weakens shadow magic": "",
+    "reduces stealth": "",
+    "hinders concealment": "",
+    "causes divine interference": ""
+  },
+  "wound-detriment-shadow-debilitating-injury": {
+    "halts radiant magic": "",
+    "prevents light-based actions": "",
+    "halts healing": "",
+    "weakens all divine abilities": "",
+    "causes blindness in bright light": "",
+    "prevents visibility in light": ""
+  },
+  "wound-detriment-shadow-lasting-scar": {
+    "permanently weakens radiant magic": "",
+    "permanently hinders light-based actions": "",
+    "permanently reduces perception in light": "",
+    "permanently weakens divine abilities": "",
+    "permanently causes shadow sensitivity": "",
+    "permanently limits visibility": ""
+  },
+  "wound-detriment-shadow-lingering-trauma": {
+    "significantly weakens radiant magic": "",
+    "hinders all light-based actions": "",
+    "reduces accuracy in bright light": "",
+    "weakens divine abilities": "",
+    "causes severe shadow sensitivity": "",
+    "hinders perception": ""
+  },
+  "wound-detriment-shadow-strain": {
+    "hinders light-based actions": "",
+    "weakens radiant magic": "",
+    "reduces perception in light": "",
+    "causes shadow sensitivity": "",
+    "hinders visibility": "",
+    "weakens divine magic": ""
+  },
+  "wound-detriment-toxic-debilitating-injury": {
+    "halts natural healing": "",
+    "prevents recovery": "",
+    "halts healing": "",
+    "weakens all body systems": "",
+    "causes organ failure": "",
+    "severely weakens immune system": ""
+  },
+  "wound-detriment-toxic-lasting-scar": {
+    "permanently slows healing": "",
+    "permanently weakens constitution": "",
+    "permanently reduces vitality": "",
+    "permanently weakens body systems": "",
+    "permanently reduces resistance to poison": "",
+    "permanently limits recovery": ""
+  },
+  "wound-detriment-toxic-lingering-trauma": {
+    "significantly slows healing": "",
+    "weakens all body systems": "",
+    "hinders natural recovery": "",
+    "reduces resistance to disease": "",
+    "weakens constitution": "",
+    "causes persistent weakness": ""
+  },
+  "wound-detriment-toxic-strain": {
+    "slows healing": "",
+    "weakens constitution": "",
+    "hinders recovery": "",
+    "reduces resistance to poison": "",
+    "causes fatigue": "",
+    "weakens immune system": ""
+  },
+  "wound-elemental-debilitating-injury": {
+    "Lungs scarred by heat": "",
+    "Bones weakened/brittle": "",
+    "Circulation permanently impaired": "",
+    "Muscle control weakened": "",
+    "Light sensitivity": "",
+    "Thick Scarred Flesh": ""
+  },
+  "wound-elemental-lasting-scar": {
+    "Suffers chronic breathing issues": "",
+    "One limb permanently stiff or fragile": "",
+    "Prone to severe cold sensitivity": "",
+    "One hand partially paralyzed": "",
+    "Partial or full blindness in one eye": "",
+    "Flesh necrosis": ""
+  },
+  "wound-elemental-lingering-trauma": {
+    "Persistent coughing": "",
+    "Joints ache constantly": "",
+    "Numb extremities": "",
+    "Nerve damage causes twitching": "",
+    "Blurred vision": "",
+    "Nasty chemical burns": ""
+  },
+  "wound-elemental-strain": {
+    "Singed hair": "",
+    "Bruised by force": "",
+    "Frostbitten fingers": "",
+    "Shocked by static": "",
+    "Eyes irritated by dust": "",
+    "Skin blistered by heat or acid": ""
+  },
+  "wound-injury-type": {
+    "Strain": "",
+    "Lingering Trauma": "",
+    "Debilitating Injury": "",
+    "Lasting Scar": ""
+  },
+  "wound-necrotic-debilitating-injury": {
+    "Circulation weakens": "",
+    "Chronic weakness": "",
+    "Permanent nerve damage": "",
+    "Weakened immune system": "",
+    "Partial organ failure": "",
+    "Soul partially consumed": ""
+  },
+  "wound-necrotic-lasting-scar": {
+    "Necrotized limb": "",
+    "Slowed Recovery": "",
+    "Dead Flesh": "",
+    "Prone to frequent illness and infections": "",
+    "Missing or rotting extremities": "",
+    "Presence unnerves the living": ""
+  },
+  "wound-necrotic-lingering-trauma": {
+    "Cold to the touch": "",
+    "Persistent muscle aches": "",
+    "Flesh is slow to mend": "",
+    "Brittle nails or hair": "",
+    "Vision flickers between life and death": "",
+    "Shadow clings unnaturally": ""
+  },
+  "wound-necrotic-strain": {
+    "Skin turns pale": "",
+    "Sudden fatigue": "",
+    "Faint black veins": "",
+    "Teeth ache": "",
+    "Tingling in limbs": "",
+    "Echoes of whispers": ""
+  },
+  "wound-physical-debilitating-injury": {
+    "Fractured bone": "",
+    "Torn muscle": "",
+    "Internal bleeding": "",
+    "Nerve damage": "",
+    "Cracked ribs": "",
+    "Deep puncture wound": ""
+  },
+  "wound-physical-lasting-scar": {
+    "Crippled limb": "",
+    "Loss of fingers/toes": "",
+    "Severe limp": "",
+    "Organ damage": "",
+    "Partial blindness/deafness": "",
+    "Missing limb": ""
+  },
+  "wound-physical-lingering-trauma": {
+    "Deep cut": "",
+    "Concussion": "",
+    "Nasty burn": "",
+    "Dislocated joint": "",
+    "Broken nose": "",
+    "Swollen eye": ""
+  },
+  "wound-physical-strain": {
+    "Bruised ribs": "",
+    "Sprained wrist": "",
+    "Winded": "",
+    "Mild cut": "",
+    "Sore muscles": "",
+    "Battered": ""
+  },
+  "wound-psychic-debilitating-injury": {
+    "Panic attacks": "",
+    "Phobia": "",
+    "Emotional numbness": "",
+    "Depression": "",
+    "Dissociation": "",
+    "Identity Crisis": ""
+  },
+  "wound-psychic-lasting-scar": {
+    "Paranoia": "",
+    "Loss of confidence": "",
+    "Loss of empathy": "",
+    "Cynicism": "",
+    "Trust Issues": "",
+    "Amnesia": ""
+  },
+  "wound-psychic-lingering-trauma": {
+    "Recurring nightmares": "",
+    "Persistent anxiety": "",
+    "Flashbacks": "",
+    "Insomnia": "",
+    "Trust issues": "",
+    "Self-doubt": ""
+  },
+  "wound-psychic-strain": {
+    "Distracted thoughts": "",
+    "Irritability": "",
+    "Difficulty focusing": "",
+    "Mood swings": "",
+    "Nervousness": "",
+    "Restlessness": ""
+  },
+  "wound-radiant-debilitating-injury": {
+    "Partial blindness": "",
+    "Flesh burns too easily": "",
+    "Nerve over-sensitivity": "",
+    "Flesh weakens, bruises easily": "",
+    "Frequent migraines": "",
+    "Touch disrupts magic around them": ""
+  },
+  "wound-radiant-lasting-scar": {
+    "Blinded": "",
+    "Sunlight vulnerability": "",
+    "Uncontrolled muscle spasms in bright light": "",
+    "Continually glowing scars": "",
+    "Tinnitis": "",
+    "Healing magic resistence": ""
+  },
+  "wound-radiant-lingering-trauma": {
+    "Light sensitivity": "",
+    "Skin permanently tender": "",
+    "Glowing veins that fade slowly": "",
+    "Phantom pain in injured areas": "",
+    "Echoes of divine voices": "",
+    "Feels detached from the mortal world": ""
+  },
+  "wound-radiant-strain": {
+    "Eyes strained": "",
+    "Skin feels raw": "",
+    "Numb limbs": "",
+    "Burning sensation": "",
+    "Ringing in ears": "",
+    "Heart races unnaturally": ""
+  },
+  "wound-shadow-debilitating-injury": {
+    "Loss of warmth or sensation": "",
+    "Vision distorted by shadows": "",
+    "Breathing becomes shallow": "",
+    "Loss of time perception": "",
+    "Limbs lose coordination": "",
+    "Reduced physical strength": ""
+  },
+  "wound-shadow-lasting-scar": {
+    "Unidentifiable Pain": "",
+    "Permanent shadow around the body, causing constant unease and discomfort": "",
+    "Humming darkness, disturbing other living beings nearby": "",
+    "Short Term Memory Loss": "",
+    "Vision Problems": "",
+    "Unnerving Presence": ""
+  },
+  "wound-shadow-lingering-trauma": {
+    "Persistent whispering voices": "",
+    "Intense feeling of isolation": "",
+    "Heart beats erratically": "",
+    "Fear of light or brightness": "",
+    "Disturbing feeling of being followed": "",
+    "Constant sense of being watched": ""
+  },
+  "wound-shadow-strain": {
+    "Cold shivers": "",
+    "Dizziness": "",
+    "Overwhelmed by dread": "",
+    "Mind feels clouded": "",
+    "Eyes are bloodshot": "",
+    "Vision blackens": ""
+  },
+  "wound-toxic-debilitating-injury": {
+    "Poison interrupts metabolism": "",
+    "Blood toxicity": "",
+    "Severe internal damage": "",
+    "Nervous system failure": "",
+    "Mental disorientation": "",
+    "Sepsis or blood poisoning": ""
+  },
+  "wound-toxic-lasting-scar": {
+    "Constantly weak": "",
+    "Internal organ damage": "",
+    "Heart or lungs permanently weakened": "",
+    "Weakened limb": "",
+    "Memory loss or confusion": "",
+    "Constant fever or chills": ""
+  },
+  "wound-toxic-lingering-trauma": {
+    "Persistent stomach cramps": "",
+    "Faint taste of bitterness": "",
+    "Skin becomes itchy and flushed": "",
+    "Skin turns sickly yellow": "",
+    "Vivid hallucinations": "",
+    "Body feels distant or detached": ""
+  },
+  "wound-toxic-strain": {
+    "Nausea": "",
+    "Cold sweats": "",
+    "Shivering": "",
+    "Muscle cramps": "",
+    "Faint dizziness": "",
+    "Sudden weakness": ""
+  },
+  "wound-type-of-mark": {
+    "scar": "",
+    "bruise": "",
+    "burn": "",
+    "cut": "",
+    "wound": "",
+    "gash": "",
+    "laceration": "",
+    "puncture": "",
+    "abrasion": "",
+    "mark": "",
+    "injury": "",
+    "lesion": ""
   }
 }

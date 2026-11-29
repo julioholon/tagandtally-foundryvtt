@@ -141,15 +141,17 @@ export function itemDataFromGeneration(r, generator) {
   }
   if (g.itemType === "spell") {
     const S = TAGANDTALLY.spell;
-    const scopeKey = Object.keys(S.scopes).find((k) => k === plain(v["spell-effect-scope"])) ?? "small";
-    const artifactLabel = plain(v["spell-artifact"]).toLowerCase();
+    // Keys are matched on the English rows; the sentence itself may be translated.
+    const sv = r.sourceValues ?? v;
+    const scopeKey = Object.keys(S.scopes).find((k) => k === plain(sv["spell-effect-scope"])) ?? "small";
+    const artifactLabel = plain(sv["spell-artifact"]).toLowerCase();
     const artifact = /ritual/.test(artifactLabel) ? "ritual" : /rune|incantation|science/.test(artifactLabel) ? "encoded" : /manifest/.test(artifactLabel) ? "manifestation" : "channeled";
-    const base = Object.keys(S.bases).find((k) => k === plain(v["spell-base"])) ?? "Order";
-    const aspect = Object.keys(S.aspects).find((k) => k === plain(v["spell-aspect"])) ?? "Earth";
-    const type = Object.keys(S.types).find((k) => k === plain(v["spell-type"])) ?? "Damage";
+    const base = Object.keys(S.bases).find((k) => k === plain(sv["spell-base"])) ?? "Order";
+    const aspect = Object.keys(S.aspects).find((k) => k === plain(sv["spell-aspect"])) ?? "Earth";
+    const type = Object.keys(S.types).find((k) => k === plain(sv["spell-type"])) ?? "Damage";
     return { name: r.name ?? "Spell", type: "spell",
       system: { descriptor: plain(v["spell-descriptor"]), base, aspects: [aspect], types: [type], scope: scopeKey, artifact,
-        effect: r.text.replace(/\*\*.+?\*\*/, "").replace(/^\s*is a \[[^\]]+\] \[[^\]]+\] spell that /, "").replace(/\. It is cast as.*$/, "").replace(/[\[\]]/g, ""),
+        effect: r.text.replace(/\*\*.+?\*\*/, "").replace(/^\s*is a \[[^\]]+\] \[[^\]]+\] spell that /, "").replace(/\. It is cast as.*$/, "").replace(/^\s*é uma magia \[[^\]]+\] de \[[^\]]+\] que /, "").replace(/\. É conjurada como.*$/, "").replace(/[\[\]]/g, ""),
         description: `<p>${r.html}</p>` } };
   }
   if (g.itemType === "wound") {
@@ -158,6 +160,7 @@ export function itemDataFromGeneration(r, generator) {
   }
   const gearType = g.gearType ?? "item";
   const subtype = plain(v[GEAR_SUBTYPE_TABLES[gearType]] ?? "");
+  const subtypeEn = plain((r.sourceValues ?? v)[GEAR_SUBTYPE_TABLES[gearType]] ?? "");
   const descriptor = plain(v[`${gearType}-descriptor`] ?? v["resource.descriptor"] ?? "");
   const name = r.name ?? (`${descriptor} ${subtype}`.trim() || game.i18n.localize(TAGANDTALLY.gearTypes[gearType]));
   return {
@@ -169,7 +172,7 @@ export function itemDataFromGeneration(r, generator) {
       subtype: gearType === "resource" ? plain(v["resource.resource-type"] ?? "") : subtype,
       special: plain(v[`${gearType}-special`] ?? v[`${gearType}-effect`] ?? v["resource.special"] ?? ""),
       damageType: plain(v["damage-type"] ?? ""),
-      armorClass: gearType === "armor" ? (/heavy/i.test(subtype) ? "heavy" : /medium/i.test(subtype) ? "medium" : "light") : "none",
+      armorClass: gearType === "armor" ? (/heavy/i.test(subtypeEn) ? "heavy" : /medium/i.test(subtypeEn) ? "medium" : "light") : "none",
       level: Math.ceil(Math.random() * 6),
       description: `<p>${r.html}</p>`
     }

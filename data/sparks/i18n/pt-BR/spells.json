@@ -1,0 +1,83 @@
+{
+  "spell-artifact": {
+    "Manifestation": "",
+    "Lexicon Rune": "",
+    "Proto Rune": "",
+    "Incantation": "",
+    "Somatic": "",
+    "Ritual": "",
+    "Science": ""
+  },
+  "spell-aspect": {
+    "Earth": "",
+    "Air": "",
+    "Water": "",
+    "Death": "",
+    "Illusion": "",
+    "Fire": "",
+    "Mind": "",
+    "Light": "",
+    "Sound": "",
+    "Shadow": "",
+    "Time": "",
+    "Life": "",
+    "Space": ""
+  },
+  "spell-base": {
+    "Order": "",
+    "Spirit": "",
+    "Chaos": "",
+    "Void": ""
+  },
+  "spell-effect-scope": {
+    "minor": "",
+    "small": "",
+    "medium": "",
+    "large": "",
+    "extreme": "",
+    "world": ""
+  },
+  "spell-level-ranges": {
+    "config": ""
+  },
+  "spell-mishap-noun": {
+    "Caster": "",
+    "Target": "",
+    "Environment": "",
+    "Connection": "",
+    "Senses": "",
+    "Essence": "",
+    "Timeline": "",
+    "Mind": "",
+    "Random": "",
+    "Veil": ""
+  },
+  "spell-mishap-verb": {
+    "Invert": "",
+    "Amplify": "",
+    "Delay": "",
+    "Fracture": "",
+    "Siphon": "",
+    "Echo": "",
+    "Mutate": "",
+    "Bind": "",
+    "Erase": "",
+    "Surge": ""
+  },
+  "spell-target": {
+    "Self, 1-2 targets": "",
+    "3-5 targets": "",
+    "6-10 targets": "",
+    "AoE / large scale": ""
+  },
+  "spell-tier-ranges": {
+    "config": ""
+  },
+  "spell-type": {
+    "Damage": "",
+    "Control": "",
+    "Summon": "",
+    "Ward": "",
+    "Counter": ""
+  }
+}
