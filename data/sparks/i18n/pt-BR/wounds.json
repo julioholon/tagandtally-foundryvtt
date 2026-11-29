@@ -10,611 +10,611 @@
     "Toxic": "Tóxico"
   },
   "wound-blood-magic-body-part": {
-    "the casting hand": "",
-    "the chest": "",
-    "the throat": "",
-    "the temples": "",
-    "the forearm": "",
-    "the eyes": ""
+    "the casting hand": "a mão de conjuração",
+    "the chest": "o peito",
+    "the throat": "a garganta",
+    "the temples": "as têmporas",
+    "the forearm": "o antebraço",
+    "the eyes": "os olhos"
   },
   "wound-blood-magic-descriptor": {
-    "weeping": "",
-    "necrotic": "",
-    "pale": "",
-    "rhythmic": "",
-    "jagged": "",
-    "cold": ""
+    "weeping": "supurante",
+    "necrotic": "necrótico(a)",
+    "pale": "pálido(a)",
+    "rhythmic": "rítmico(a)",
+    "jagged": "irregular",
+    "cold": "frio(a)"
   },
   "wound-blood-magic-detriment": {
-    "hinders fine motor skills": "",
-    "hinders all physical tasks": "",
-    "hinders all social interactions": "",
-    "hinders all mental tasks": "",
-    "hinders all spellcasting": "",
-    "hinders all senses": ""
+    "hinders fine motor skills": "dificulta a coordenação motora fina",
+    "hinders all physical tasks": "dificulta todas as tarefas físicas",
+    "hinders all social interactions": "dificulta todas as interações sociais",
+    "hinders all mental tasks": "dificulta todas as tarefas mentais",
+    "hinders all spellcasting": "dificulta toda conjuração de magia",
+    "hinders all senses": "dificulta todos os sentidos"
   },
   "wound-blood-magic-mark": {
-    "obsidian vein": "",
-    "sunken brand": "",
-    "spiderweb bruise": "",
-    "pulsing scar": "",
-    "crystalline fissure": "",
-    "silver-black stain": ""
+    "obsidian vein": "veia de obsidiana",
+    "sunken brand": "marca afundada",
+    "spiderweb bruise": "hematoma em teia de aranha",
+    "pulsing scar": "cicatriz pulsante",
+    "crystalline fissure": "fissura cristalina",
+    "silver-black stain": "mancha negro-prateada"
   },
   "wound-body-part": {
-    "left arm": "",
-    "right arm": "",
-    "left leg": "",
-    "right leg": "",
-    "chest": "",
-    "face": "",
-    "back": "",
-    "shoulder": "",
-    "hand": "",
-    "foot": "",
-    "head": "",
-    "neck": "",
-    "side": "",
-    "stomach": "",
-    "knee": "",
-    "elbow": "",
-    "wrist": "",
-    "ankle": "",
-    "ribs": "",
-    "hip": ""
+    "left arm": "o braço esquerdo",
+    "right arm": "o braço direito",
+    "left leg": "a perna esquerda",
+    "right leg": "a perna direita",
+    "chest": "o peito",
+    "face": "o rosto",
+    "back": "as costas",
+    "shoulder": "o ombro",
+    "hand": "a mão",
+    "foot": "o pé",
+    "head": "a cabeça",
+    "neck": "o pescoço",
+    "side": "o flanco",
+    "stomach": "o estômago",
+    "knee": "o joelho",
+    "elbow": "o cotovelo",
+    "wrist": "o pulso",
+    "ankle": "o tornozelo",
+    "ribs": "as costelas",
+    "hip": "o quadril"
   },
   "wound-chaos-debilitating-injury": {
-    "Body flickers or phases": "",
-    "Sudden body alterations": "",
-    "Unstable magic surges": "",
-    "Erratic emotional outbursts": "",
-    "Sudden involuntary transformations": "",
-    "Spontaneous teleports": ""
+    "Body flickers or phases": "Corpo tremeluz ou fica intangível",
+    "Sudden body alterations": "Alterações corporais súbitas",
+    "Unstable magic surges": "Surtos de magia instável",
+    "Erratic emotional outbursts": "Explosões emocionais erráticas",
+    "Sudden involuntary transformations": "Transformações involuntárias súbitas",
+    "Spontaneous teleports": "Teletransportes espontâneos"
   },
   "wound-chaos-lasting-scar": {
-    "Body randomly shifts in shape, causing pain and confusion": "",
-    "Arms or legs occasionally become unnaturally elongated or shortened": "",
-    "One hand or foot glows faintly and uncontrollably": "",
-    "Mood Swings": "",
-    "Occasionally bursts into a creature form for short periods, losing control": "",
-    "Body becomes intangible or transparent at random": ""
+    "Body randomly shifts in shape, causing pain and confusion": "Corpo muda de forma aleatoriamente, causando dor e confusão",
+    "Arms or legs occasionally become unnaturally elongated or shortened": "Braços ou pernas às vezes se alongam ou encurtam de forma antinatural",
+    "One hand or foot glows faintly and uncontrollably": "Uma mão ou pé brilha fracamente e sem controle",
+    "Mood Swings": "Mudanças de Humor",
+    "Occasionally bursts into a creature form for short periods, losing control": "Às vezes assume a forma de uma criatura por curtos períodos, perdendo o controle",
+    "Body becomes intangible or transparent at random": "Corpo fica intangível ou transparente aleatoriamente"
   },
   "wound-chaos-lingering-trauma": {
-    "Perception of reality flickers": "",
-    "Thoughts jumbled and random": "",
-    "Speech patterns become erratic": "",
-    "Reality bends around them": "",
-    "Experience intense déjà vu": "",
-    "Touch feels wrong or misplaced": ""
+    "Perception of reality flickers": "Percepção da realidade oscila",
+    "Thoughts jumbled and random": "Pensamentos confusos e aleatórios",
+    "Speech patterns become erratic": "Padrões de fala ficam erráticos",
+    "Reality bends around them": "A realidade se curva ao seu redor",
+    "Experience intense déjà vu": "Sente um déjà vu intenso",
+    "Touch feels wrong or misplaced": "O toque parece errado ou deslocado"
   },
   "wound-chaos-strain": {
-    "Uncontrollable laughter": "",
-    "Mind races": "",
-    "Hallucinations": "",
-    "Sudden bursts of energy": "",
-    "Eyes constantly shifting in color": "",
-    "Distorted body sensations": ""
+    "Uncontrollable laughter": "Riso incontrolável",
+    "Mind races": "Mente acelerada",
+    "Hallucinations": "Alucinações",
+    "Sudden bursts of energy": "Surtos súbitos de energia",
+    "Eyes constantly shifting in color": "Olhos mudam de cor constantemente",
+    "Distorted body sensations": "Sensações corporais distorcidas"
   },
   "wound-descriptor": {
-    "ugly": "",
-    "fading": "",
-    "angry": "",
-    "pulsing": "",
-    "deep": "",
-    "raw": "",
-    "tender": "",
-    "painful": "",
-    "throbbing": "",
-    "old": "",
-    "fresh": "",
-    "healing": "",
-    "infected": "",
-    "bleeding": "",
-    "swollen": "",
-    "discolored": "",
-    "twisted": "",
-    "numb": "",
-    "sensitive": "",
-    "weeping": ""
+    "ugly": "feio(a)",
+    "fading": "esmaecido(a)",
+    "angry": "inflamado(a)",
+    "pulsing": "pulsante",
+    "deep": "profundo(a)",
+    "raw": "em carne viva",
+    "tender": "sensível ao toque",
+    "painful": "doloroso(a)",
+    "throbbing": "latejante",
+    "old": "antigo(a)",
+    "fresh": "recente",
+    "healing": "em cicatrização",
+    "infected": "infeccionado(a)",
+    "bleeding": "sangrante",
+    "swollen": "inchado(a)",
+    "discolored": "descolorido(a)",
+    "twisted": "retorcido(a)",
+    "numb": "dormente",
+    "sensitive": "sensível",
+    "weeping": "supurante"
   },
   "wound-detriment-chaos-debilitating-injury": {
-    "halts controlled spellcasting": "",
-    "prevents magical stability": "",
-    "halts healing": "",
-    "weakens all magical abilities": "",
-    "causes reality breakdown": "",
-    "prevents magical control": ""
+    "halts controlled spellcasting": "interrompe a conjuração controlada",
+    "prevents magical stability": "impede a estabilidade mágica",
+    "halts healing": "interrompe a cura",
+    "weakens all magical abilities": "enfraquece todas as habilidades mágicas",
+    "causes reality breakdown": "causa o colapso da realidade",
+    "prevents magical control": "impede o controle mágico"
   },
   "wound-detriment-chaos-lasting-scar": {
-    "permanently hinders spellcasting": "",
-    "permanently weakens magical stability": "",
-    "permanently reduces magical control": "",
-    "permanently weakens magical abilities": "",
-    "permanently causes reality distortion": "",
-    "permanently limits magical focus": ""
+    "permanently hinders spellcasting": "dificulta permanentemente a conjuração",
+    "permanently weakens magical stability": "enfraquece permanentemente a estabilidade mágica",
+    "permanently reduces magical control": "reduz permanentemente o controle mágico",
+    "permanently weakens magical abilities": "enfraquece permanentemente as habilidades mágicas",
+    "permanently causes reality distortion": "causa permanentemente distorções da realidade",
+    "permanently limits magical focus": "limita permanentemente o foco mágico"
   },
   "wound-detriment-chaos-lingering-trauma": {
-    "significantly hinders spellcasting": "",
-    "weakens all magical actions": "",
-    "causes severe magical instability": "",
-    "reduces control over magic": "",
-    "hinders reality perception": "",
-    "weakens magical focus": ""
+    "significantly hinders spellcasting": "dificulta muito a conjuração",
+    "weakens all magical actions": "enfraquece todas as ações mágicas",
+    "causes severe magical instability": "causa grave instabilidade mágica",
+    "reduces control over magic": "reduz o controle sobre a magia",
+    "hinders reality perception": "dificulta a percepção da realidade",
+    "weakens magical focus": "enfraquece o foco mágico"
   },
   "wound-detriment-chaos-strain": {
-    "hinders spellcasting control": "",
-    "causes unpredictable magic": "",
-    "weakens magical stability": "",
-    "reduces magical accuracy": "",
-    "hinders concentration": "",
-    "causes reality distortion": ""
+    "hinders spellcasting control": "dificulta o controle da conjuração",
+    "causes unpredictable magic": "causa magia imprevisível",
+    "weakens magical stability": "enfraquece a estabilidade mágica",
+    "reduces magical accuracy": "reduz a precisão mágica",
+    "hinders concentration": "dificulta a concentração",
+    "causes reality distortion": "causa distorções da realidade"
   },
   "wound-detriment-elemental-debilitating-injury": {
-    "halts use of affected area": "",
-    "prevents resistance to element": "",
-    "halts healing": "",
-    "weakens affected body systems": "",
-    "causes severe elemental sensitivity": "",
-    "hinders all physical actions": ""
+    "halts use of affected area": "impede o uso da área afetada",
+    "prevents resistance to element": "impede a resistência ao elemento",
+    "halts healing": "interrompe a cura",
+    "weakens affected body systems": "enfraquece os sistemas corporais afetados",
+    "causes severe elemental sensitivity": "causa grave sensibilidade elemental",
+    "hinders all physical actions": "dificulta todas as ações físicas"
   },
   "wound-detriment-elemental-lasting-scar": {
-    "permanently reduces resistance to element": "",
-    "permanently weakens affected area": "",
-    "permanently hinders movement": "",
-    "permanently limits affected body systems": "",
-    "permanently causes elemental vulnerability": "",
-    "permanently reduces accuracy": ""
+    "permanently reduces resistance to element": "reduz permanentemente a resistência ao elemento",
+    "permanently weakens affected area": "enfraquece permanentemente a área afetada",
+    "permanently hinders movement": "dificulta permanentemente o movimento",
+    "permanently limits affected body systems": "limita permanentemente os sistemas corporais afetados",
+    "permanently causes elemental vulnerability": "causa permanentemente vulnerabilidade elemental",
+    "permanently reduces accuracy": "reduz permanentemente a precisão"
   },
   "wound-detriment-elemental-lingering-trauma": {
-    "significantly reduces resistance to element": "",
-    "hinders all actions in affected area": "",
-    "weakens affected body systems": "",
-    "reduces accuracy": "",
-    "causes chronic pain": "",
-    "hinders coordination": ""
+    "significantly reduces resistance to element": "reduz muito a resistência ao elemento",
+    "hinders all actions in affected area": "dificulta todas as ações na área afetada",
+    "weakens affected body systems": "enfraquece os sistemas corporais afetados",
+    "reduces accuracy": "reduz a precisão",
+    "causes chronic pain": "causa dor crônica",
+    "hinders coordination": "dificulta a coordenação"
   },
   "wound-detriment-elemental-strain": {
-    "hinders movement in affected area": "",
-    "reduces resistance to element": "",
-    "causes elemental sensitivity": "",
-    "weakens affected limb": "",
-    "hinders fine motor control": "",
-    "causes persistent discomfort": ""
+    "hinders movement in affected area": "dificulta o movimento na área afetada",
+    "reduces resistance to element": "reduz a resistência ao elemento",
+    "causes elemental sensitivity": "causa sensibilidade elemental",
+    "weakens affected limb": "enfraquece o membro afetado",
+    "hinders fine motor control": "dificulta o controle motor fino",
+    "causes persistent discomfort": "causa desconforto persistente"
   },
   "wound-detriment-necrotic-debilitating-injury": {
-    "halts natural healing": "",
-    "prevents recovery": "",
-    "halts healing": "",
-    "weakens all body systems": "",
-    "causes organ failure": "",
-    "severely weakens life force": ""
+    "halts natural healing": "interrompe a cura natural",
+    "prevents recovery": "impede a recuperação",
+    "halts healing": "interrompe a cura",
+    "weakens all body systems": "enfraquece todos os sistemas corporais",
+    "causes organ failure": "causa falência de órgãos",
+    "severely weakens life force": "enfraquece gravemente a força vital"
   },
   "wound-detriment-necrotic-lasting-scar": {
-    "permanently slows healing": "",
-    "permanently weakens life force": "",
-    "permanently reduces vitality": "",
-    "permanently weakens body systems": "",
-    "permanently reduces resistance to disease": "",
-    "permanently limits recovery": ""
+    "permanently slows healing": "retarda permanentemente a cura",
+    "permanently weakens life force": "enfraquece permanentemente a força vital",
+    "permanently reduces vitality": "reduz permanentemente a vitalidade",
+    "permanently weakens body systems": "enfraquece permanentemente os sistemas corporais",
+    "permanently reduces resistance to disease": "reduz permanentemente a resistência a doenças",
+    "permanently limits recovery": "limita permanentemente a recuperação"
   },
   "wound-detriment-necrotic-lingering-trauma": {
-    "significantly slows healing": "",
-    "weakens all body systems": "",
-    "hinders natural recovery": "",
-    "reduces resistance to disease": "",
-    "weakens life force": "",
-    "causes persistent weakness": ""
+    "significantly slows healing": "retarda muito a cura",
+    "weakens all body systems": "enfraquece todos os sistemas corporais",
+    "hinders natural recovery": "dificulta a recuperação natural",
+    "reduces resistance to disease": "reduz a resistência a doenças",
+    "weakens life force": "enfraquece a força vital",
+    "causes persistent weakness": "causa fraqueza persistente"
   },
   "wound-detriment-necrotic-strain": {
-    "slows natural healing": "",
-    "weakens life force": "",
-    "hinders recovery": "",
-    "reduces vitality": "",
-    "causes fatigue": "",
-    "weakens constitution": ""
+    "slows natural healing": "retarda a cura natural",
+    "weakens life force": "enfraquece a força vital",
+    "hinders recovery": "dificulta a recuperação",
+    "reduces vitality": "reduz a vitalidade",
+    "causes fatigue": "causa fadiga",
+    "weakens constitution": "enfraquece a constituição"
   },
   "wound-detriment-physical-debilitating-injury": {
-    "halts movement": "",
-    "prevents use of affected limb": "",
-    "severely reduces accuracy": "",
-    "halts healing": "",
-    "weakens all physical actions": "",
-    "causes debilitating pain": ""
+    "halts movement": "impede o movimento",
+    "prevents use of affected limb": "impede o uso do membro afetado",
+    "severely reduces accuracy": "reduz gravemente a precisão",
+    "halts healing": "interrompe a cura",
+    "weakens all physical actions": "enfraquece todas as ações físicas",
+    "causes debilitating pain": "causa dor debilitante"
   },
   "wound-detriment-physical-lasting-scar": {
-    "permanently slows movement": "",
-    "permanently reduces accuracy": "",
-    "permanently weakens strength": "",
-    "permanently hinders physical actions": "",
-    "permanently reduces carrying capacity": "",
-    "permanently limits mobility": ""
+    "permanently slows movement": "retarda permanentemente o movimento",
+    "permanently reduces accuracy": "reduz permanentemente a precisão",
+    "permanently weakens strength": "enfraquece permanentemente a força",
+    "permanently hinders physical actions": "dificulta permanentemente as ações físicas",
+    "permanently reduces carrying capacity": "reduz permanentemente a capacidade de carga",
+    "permanently limits mobility": "limita permanentemente a mobilidade"
   },
   "wound-detriment-physical-lingering-trauma": {
-    "significantly slows movement": "",
-    "hinders all physical actions": "",
-    "reduces accuracy": "",
-    "weakens strength": "",
-    "hinders coordination": "",
-    "causes persistent pain": ""
+    "significantly slows movement": "retarda muito o movimento",
+    "hinders all physical actions": "dificulta todas as ações físicas",
+    "reduces accuracy": "reduz a precisão",
+    "weakens strength": "enfraquece a força",
+    "hinders coordination": "dificulta a coordenação",
+    "causes persistent pain": "causa dor persistente"
   },
   "wound-detriment-physical-strain": {
-    "slows movement": "",
-    "hinders physical actions": "",
-    "reduces carrying capacity": "",
-    "causes pain on exertion": "",
-    "weakens grip": "",
-    "hinders balance": ""
+    "slows movement": "retarda o movimento",
+    "hinders physical actions": "dificulta as ações físicas",
+    "reduces carrying capacity": "reduz a capacidade de carga",
+    "causes pain on exertion": "causa dor ao fazer esforço",
+    "weakens grip": "enfraquece a pegada",
+    "hinders balance": "dificulta o equilíbrio"
   },
   "wound-detriment-psychic-debilitating-injury": {
-    "halts concentration": "",
-    "prevents spellcasting": "",
-    "halts healing": "",
-    "weakens all mental actions": "",
-    "causes mental breakdown": "",
-    "hinders all social interactions": ""
+    "halts concentration": "interrompe a concentração",
+    "prevents spellcasting": "impede a conjuração",
+    "halts healing": "interrompe a cura",
+    "weakens all mental actions": "enfraquece todas as ações mentais",
+    "causes mental breakdown": "causa um colapso mental",
+    "hinders all social interactions": "dificulta todas as interações sociais"
   },
   "wound-detriment-psychic-lasting-scar": {
-    "permanently hinders concentration": "",
-    "permanently weakens mental actions": "",
-    "permanently reduces perception": "",
-    "permanently hinders spellcasting": "",
-    "permanently weakens willpower": "",
-    "permanently limits mental clarity": ""
+    "permanently hinders concentration": "dificulta permanentemente a concentração",
+    "permanently weakens mental actions": "enfraquece permanentemente as ações mentais",
+    "permanently reduces perception": "reduz permanentemente a percepção",
+    "permanently hinders spellcasting": "dificulta permanentemente a conjuração",
+    "permanently weakens willpower": "enfraquece permanentemente a força de vontade",
+    "permanently limits mental clarity": "limita permanentemente a clareza mental"
   },
   "wound-detriment-psychic-lingering-trauma": {
-    "significantly hinders concentration": "",
-    "weakens all mental actions": "",
-    "hinders spellcasting": "",
-    "reduces perception": "",
-    "weakens memory": "",
-    "hinders decision making": ""
+    "significantly hinders concentration": "dificulta muito a concentração",
+    "weakens all mental actions": "enfraquece todas as ações mentais",
+    "hinders spellcasting": "dificulta a conjuração",
+    "reduces perception": "reduz a percepção",
+    "weakens memory": "enfraquece a memória",
+    "hinders decision making": "dificulta a tomada de decisões"
   },
   "wound-detriment-psychic-strain": {
-    "hinders concentration": "",
-    "reduces mental clarity": "",
-    "weakens willpower": "",
-    "hinders social interactions": "",
-    "causes mental fatigue": "",
-    "reduces focus": ""
+    "hinders concentration": "dificulta a concentração",
+    "reduces mental clarity": "reduz a clareza mental",
+    "weakens willpower": "enfraquece a força de vontade",
+    "hinders social interactions": "dificulta as interações sociais",
+    "causes mental fatigue": "causa fadiga mental",
+    "reduces focus": "reduz o foco"
   },
   "wound-detriment-radiant-debilitating-injury": {
-    "halts dark vision": "",
-    "prevents shadow magic": "",
-    "halts healing": "",
-    "weakens all dark-aligned actions": "",
-    "causes blindness in darkness": "",
-    "prevents stealth": ""
+    "halts dark vision": "anula a visão no escuro",
+    "prevents shadow magic": "impede a magia das sombras",
+    "halts healing": "interrompe a cura",
+    "weakens all dark-aligned actions": "enfraquece todas as ações ligadas às trevas",
+    "causes blindness in darkness": "causa cegueira na escuridão",
+    "prevents stealth": "impede a furtividade"
   },
   "wound-detriment-radiant-lasting-scar": {
-    "permanently hinders dark vision": "",
-    "permanently weakens shadow magic": "",
-    "permanently reduces stealth": "",
-    "permanently causes light sensitivity": "",
-    "permanently weakens dark-aligned abilities": "",
-    "permanently limits concealment": ""
+    "permanently hinders dark vision": "dificulta permanentemente a visão no escuro",
+    "permanently weakens shadow magic": "enfraquece permanentemente a magia das sombras",
+    "permanently reduces stealth": "reduz permanentemente a furtividade",
+    "permanently causes light sensitivity": "causa permanentemente sensibilidade à luz",
+    "permanently weakens dark-aligned abilities": "enfraquece permanentemente as habilidades ligadas às trevas",
+    "permanently limits concealment": "limita permanentemente a capacidade de se ocultar"
   },
   "wound-detriment-radiant-lingering-trauma": {
-    "significantly hinders dark vision": "",
-    "weakens shadow magic": "",
-    "reduces accuracy in darkness": "",
-    "hinders all stealth actions": "",
-    "causes severe light sensitivity": "",
-    "weakens dark-aligned abilities": ""
+    "significantly hinders dark vision": "dificulta muito a visão no escuro",
+    "weakens shadow magic": "enfraquece a magia das sombras",
+    "reduces accuracy in darkness": "reduz a precisão na escuridão",
+    "hinders all stealth actions": "dificulta todas as ações furtivas",
+    "causes severe light sensitivity": "causa grave sensibilidade à luz",
+    "weakens dark-aligned abilities": "enfraquece as habilidades ligadas às trevas"
   },
   "wound-detriment-radiant-strain": {
-    "hinders dark vision": "",
-    "causes light sensitivity": "",
-    "weakens shadow magic": "",
-    "reduces stealth": "",
-    "hinders concealment": "",
-    "causes divine interference": ""
+    "hinders dark vision": "dificulta a visão no escuro",
+    "causes light sensitivity": "causa sensibilidade à luz",
+    "weakens shadow magic": "enfraquece a magia das sombras",
+    "reduces stealth": "reduz a furtividade",
+    "hinders concealment": "dificulta a capacidade de se ocultar",
+    "causes divine interference": "causa interferência divina"
   },
   "wound-detriment-shadow-debilitating-injury": {
-    "halts radiant magic": "",
-    "prevents light-based actions": "",
-    "halts healing": "",
-    "weakens all divine abilities": "",
-    "causes blindness in bright light": "",
-    "prevents visibility in light": ""
+    "halts radiant magic": "anula a magia radiante",
+    "prevents light-based actions": "impede ações baseadas em luz",
+    "halts healing": "interrompe a cura",
+    "weakens all divine abilities": "enfraquece todas as habilidades divinas",
+    "causes blindness in bright light": "causa cegueira sob luz intensa",
+    "prevents visibility in light": "impede a visibilidade na luz"
   },
   "wound-detriment-shadow-lasting-scar": {
-    "permanently weakens radiant magic": "",
-    "permanently hinders light-based actions": "",
-    "permanently reduces perception in light": "",
-    "permanently weakens divine abilities": "",
-    "permanently causes shadow sensitivity": "",
-    "permanently limits visibility": ""
+    "permanently weakens radiant magic": "enfraquece permanentemente a magia radiante",
+    "permanently hinders light-based actions": "dificulta permanentemente as ações baseadas em luz",
+    "permanently reduces perception in light": "reduz permanentemente a percepção na luz",
+    "permanently weakens divine abilities": "enfraquece permanentemente as habilidades divinas",
+    "permanently causes shadow sensitivity": "causa permanentemente sensibilidade às sombras",
+    "permanently limits visibility": "limita permanentemente a visibilidade"
   },
   "wound-detriment-shadow-lingering-trauma": {
-    "significantly weakens radiant magic": "",
-    "hinders all light-based actions": "",
-    "reduces accuracy in bright light": "",
-    "weakens divine abilities": "",
-    "causes severe shadow sensitivity": "",
-    "hinders perception": ""
+    "significantly weakens radiant magic": "enfraquece muito a magia radiante",
+    "hinders all light-based actions": "dificulta todas as ações baseadas em luz",
+    "reduces accuracy in bright light": "reduz a precisão sob luz intensa",
+    "weakens divine abilities": "enfraquece as habilidades divinas",
+    "causes severe shadow sensitivity": "causa grave sensibilidade às sombras",
+    "hinders perception": "dificulta a percepção"
   },
   "wound-detriment-shadow-strain": {
-    "hinders light-based actions": "",
-    "weakens radiant magic": "",
-    "reduces perception in light": "",
-    "causes shadow sensitivity": "",
-    "hinders visibility": "",
-    "weakens divine magic": ""
+    "hinders light-based actions": "dificulta as ações baseadas em luz",
+    "weakens radiant magic": "enfraquece a magia radiante",
+    "reduces perception in light": "reduz a percepção na luz",
+    "causes shadow sensitivity": "causa sensibilidade às sombras",
+    "hinders visibility": "dificulta a visibilidade",
+    "weakens divine magic": "enfraquece a magia divina"
   },
   "wound-detriment-toxic-debilitating-injury": {
-    "halts natural healing": "",
-    "prevents recovery": "",
-    "halts healing": "",
-    "weakens all body systems": "",
-    "causes organ failure": "",
-    "severely weakens immune system": ""
+    "halts natural healing": "interrompe a cura natural",
+    "prevents recovery": "impede a recuperação",
+    "halts healing": "interrompe a cura",
+    "weakens all body systems": "enfraquece todos os sistemas corporais",
+    "causes organ failure": "causa falência de órgãos",
+    "severely weakens immune system": "enfraquece gravemente o sistema imunológico"
   },
   "wound-detriment-toxic-lasting-scar": {
-    "permanently slows healing": "",
-    "permanently weakens constitution": "",
-    "permanently reduces vitality": "",
-    "permanently weakens body systems": "",
-    "permanently reduces resistance to poison": "",
-    "permanently limits recovery": ""
+    "permanently slows healing": "retarda permanentemente a cura",
+    "permanently weakens constitution": "enfraquece permanentemente a constituição",
+    "permanently reduces vitality": "reduz permanentemente a vitalidade",
+    "permanently weakens body systems": "enfraquece permanentemente os sistemas corporais",
+    "permanently reduces resistance to poison": "reduz permanentemente a resistência a venenos",
+    "permanently limits recovery": "limita permanentemente a recuperação"
   },
   "wound-detriment-toxic-lingering-trauma": {
-    "significantly slows healing": "",
-    "weakens all body systems": "",
-    "hinders natural recovery": "",
-    "reduces resistance to disease": "",
-    "weakens constitution": "",
-    "causes persistent weakness": ""
+    "significantly slows healing": "retarda muito a cura",
+    "weakens all body systems": "enfraquece todos os sistemas corporais",
+    "hinders natural recovery": "dificulta a recuperação natural",
+    "reduces resistance to disease": "reduz a resistência a doenças",
+    "weakens constitution": "enfraquece a constituição",
+    "causes persistent weakness": "causa fraqueza persistente"
   },
   "wound-detriment-toxic-strain": {
-    "slows healing": "",
-    "weakens constitution": "",
-    "hinders recovery": "",
-    "reduces resistance to poison": "",
-    "causes fatigue": "",
-    "weakens immune system": ""
+    "slows healing": "retarda a cura",
+    "weakens constitution": "enfraquece a constituição",
+    "hinders recovery": "dificulta a recuperação",
+    "reduces resistance to poison": "reduz a resistência a venenos",
+    "causes fatigue": "causa fadiga",
+    "weakens immune system": "enfraquece o sistema imunológico"
   },
   "wound-elemental-debilitating-injury": {
-    "Lungs scarred by heat": "",
-    "Bones weakened/brittle": "",
-    "Circulation permanently impaired": "",
-    "Muscle control weakened": "",
-    "Light sensitivity": "",
-    "Thick Scarred Flesh": ""
+    "Lungs scarred by heat": "Pulmões marcados pelo calor",
+    "Bones weakened/brittle": "Ossos enfraquecidos/quebradiços",
+    "Circulation permanently impaired": "Circulação permanentemente prejudicada",
+    "Muscle control weakened": "Controle muscular enfraquecido",
+    "Light sensitivity": "Sensibilidade à luz",
+    "Thick Scarred Flesh": "Carne Espessa e Cicatrizada"
   },
   "wound-elemental-lasting-scar": {
-    "Suffers chronic breathing issues": "",
-    "One limb permanently stiff or fragile": "",
-    "Prone to severe cold sensitivity": "",
-    "One hand partially paralyzed": "",
-    "Partial or full blindness in one eye": "",
-    "Flesh necrosis": ""
+    "Suffers chronic breathing issues": "Sofre de problemas respiratórios crônicos",
+    "One limb permanently stiff or fragile": "Um membro permanentemente rígido ou frágil",
+    "Prone to severe cold sensitivity": "Propenso(a) a grave sensibilidade ao frio",
+    "One hand partially paralyzed": "Uma mão parcialmente paralisada",
+    "Partial or full blindness in one eye": "Cegueira parcial ou total de um olho",
+    "Flesh necrosis": "Necrose da carne"
   },
   "wound-elemental-lingering-trauma": {
-    "Persistent coughing": "",
-    "Joints ache constantly": "",
-    "Numb extremities": "",
-    "Nerve damage causes twitching": "",
-    "Blurred vision": "",
-    "Nasty chemical burns": ""
+    "Persistent coughing": "Tosse persistente",
+    "Joints ache constantly": "Articulações doem constantemente",
+    "Numb extremities": "Extremidades dormentes",
+    "Nerve damage causes twitching": "Danos nos nervos causam espasmos",
+    "Blurred vision": "Visão turva",
+    "Nasty chemical burns": "Queimaduras químicas feias"
   },
   "wound-elemental-strain": {
-    "Singed hair": "",
-    "Bruised by force": "",
-    "Frostbitten fingers": "",
-    "Shocked by static": "",
-    "Eyes irritated by dust": "",
-    "Skin blistered by heat or acid": ""
+    "Singed hair": "Cabelo chamuscado",
+    "Bruised by force": "Machucado(a) pelo impacto",
+    "Frostbitten fingers": "Dedos queimados pelo frio",
+    "Shocked by static": "Choque de estática",
+    "Eyes irritated by dust": "Olhos irritados pela poeira",
+    "Skin blistered by heat or acid": "Pele com bolhas de calor ou ácido"
   },
   "wound-injury-type": {
-    "Strain": "",
-    "Lingering Trauma": "",
-    "Debilitating Injury": "",
-    "Lasting Scar": ""
+    "Strain": "Esforço",
+    "Lingering Trauma": "Trauma Persistente",
+    "Debilitating Injury": "Lesão Debilitante",
+    "Lasting Scar": "Cicatriz Permanente"
   },
   "wound-necrotic-debilitating-injury": {
-    "Circulation weakens": "",
-    "Chronic weakness": "",
-    "Permanent nerve damage": "",
-    "Weakened immune system": "",
-    "Partial organ failure": "",
-    "Soul partially consumed": ""
+    "Circulation weakens": "Circulação enfraquecida",
+    "Chronic weakness": "Fraqueza crônica",
+    "Permanent nerve damage": "Dano nervoso permanente",
+    "Weakened immune system": "Sistema imunológico enfraquecido",
+    "Partial organ failure": "Falência parcial de órgãos",
+    "Soul partially consumed": "Alma parcialmente consumida"
   },
   "wound-necrotic-lasting-scar": {
-    "Necrotized limb": "",
-    "Slowed Recovery": "",
-    "Dead Flesh": "",
-    "Prone to frequent illness and infections": "",
-    "Missing or rotting extremities": "",
-    "Presence unnerves the living": ""
+    "Necrotized limb": "Membro necrosado",
+    "Slowed Recovery": "Recuperação Lenta",
+    "Dead Flesh": "Carne Morta",
+    "Prone to frequent illness and infections": "Propenso(a) a doenças e infecções frequentes",
+    "Missing or rotting extremities": "Extremidades ausentes ou apodrecendo",
+    "Presence unnerves the living": "Presença perturba os vivos"
   },
   "wound-necrotic-lingering-trauma": {
-    "Cold to the touch": "",
-    "Persistent muscle aches": "",
-    "Flesh is slow to mend": "",
-    "Brittle nails or hair": "",
-    "Vision flickers between life and death": "",
-    "Shadow clings unnaturally": ""
+    "Cold to the touch": "Frio(a) ao toque",
+    "Persistent muscle aches": "Dores musculares persistentes",
+    "Flesh is slow to mend": "Carne demora a sarar",
+    "Brittle nails or hair": "Unhas ou cabelos quebradiços",
+    "Vision flickers between life and death": "Visão oscila entre a vida e a morte",
+    "Shadow clings unnaturally": "Sombra se agarra de forma antinatural"
   },
   "wound-necrotic-strain": {
-    "Skin turns pale": "",
-    "Sudden fatigue": "",
-    "Faint black veins": "",
-    "Teeth ache": "",
-    "Tingling in limbs": "",
-    "Echoes of whispers": ""
+    "Skin turns pale": "Pele empalidece",
+    "Sudden fatigue": "Fadiga súbita",
+    "Faint black veins": "Veias negras tênues",
+    "Teeth ache": "Dor nos dentes",
+    "Tingling in limbs": "Formigamento nos membros",
+    "Echoes of whispers": "Ecos de sussurros"
   },
   "wound-physical-debilitating-injury": {
-    "Fractured bone": "",
-    "Torn muscle": "",
-    "Internal bleeding": "",
-    "Nerve damage": "",
-    "Cracked ribs": "",
-    "Deep puncture wound": ""
+    "Fractured bone": "Osso fraturado",
+    "Torn muscle": "Músculo rompido",
+    "Internal bleeding": "Hemorragia interna",
+    "Nerve damage": "Dano nervoso",
+    "Cracked ribs": "Costelas trincadas",
+    "Deep puncture wound": "Ferida perfurante profunda"
   },
   "wound-physical-lasting-scar": {
-    "Crippled limb": "",
-    "Loss of fingers/toes": "",
-    "Severe limp": "",
-    "Organ damage": "",
-    "Partial blindness/deafness": "",
-    "Missing limb": ""
+    "Crippled limb": "Membro aleijado",
+    "Loss of fingers/toes": "Perda de dedos das mãos/pés",
+    "Severe limp": "Manqueira grave",
+    "Organ damage": "Dano a órgãos",
+    "Partial blindness/deafness": "Cegueira/surdez parcial",
+    "Missing limb": "Membro perdido"
   },
   "wound-physical-lingering-trauma": {
-    "Deep cut": "",
-    "Concussion": "",
-    "Nasty burn": "",
-    "Dislocated joint": "",
-    "Broken nose": "",
-    "Swollen eye": ""
+    "Deep cut": "Corte profundo",
+    "Concussion": "Concussão",
+    "Nasty burn": "Queimadura feia",
+    "Dislocated joint": "Articulação deslocada",
+    "Broken nose": "Nariz quebrado",
+    "Swollen eye": "Olho inchado"
   },
   "wound-physical-strain": {
-    "Bruised ribs": "",
-    "Sprained wrist": "",
-    "Winded": "",
-    "Mild cut": "",
-    "Sore muscles": "",
-    "Battered": ""
+    "Bruised ribs": "Costelas machucadas",
+    "Sprained wrist": "Pulso torcido",
+    "Winded": "Sem fôlego",
+    "Mild cut": "Corte leve",
+    "Sore muscles": "Músculos doloridos",
+    "Battered": "Surrado(a)"
   },
   "wound-psychic-debilitating-injury": {
-    "Panic attacks": "",
-    "Phobia": "",
-    "Emotional numbness": "",
-    "Depression": "",
-    "Dissociation": "",
-    "Identity Crisis": ""
+    "Panic attacks": "Ataques de pânico",
+    "Phobia": "Fobia",
+    "Emotional numbness": "Entorpecimento emocional",
+    "Depression": "Depressão",
+    "Dissociation": "Dissociação",
+    "Identity Crisis": "Crise de Identidade"
   },
   "wound-psychic-lasting-scar": {
-    "Paranoia": "",
-    "Loss of confidence": "",
-    "Loss of empathy": "",
-    "Cynicism": "",
-    "Trust Issues": "",
-    "Amnesia": ""
+    "Paranoia": "Paranoia",
+    "Loss of confidence": "Perda de confiança",
+    "Loss of empathy": "Perda de empatia",
+    "Cynicism": "Cinismo",
+    "Trust Issues": "Problemas de Confiança",
+    "Amnesia": "Amnésia"
   },
   "wound-psychic-lingering-trauma": {
-    "Recurring nightmares": "",
-    "Persistent anxiety": "",
-    "Flashbacks": "",
-    "Insomnia": "",
-    "Trust issues": "",
-    "Self-doubt": ""
+    "Recurring nightmares": "Pesadelos recorrentes",
+    "Persistent anxiety": "Ansiedade persistente",
+    "Flashbacks": "Flashbacks",
+    "Insomnia": "Insônia",
+    "Trust issues": "Problemas de confiança",
+    "Self-doubt": "Insegurança"
   },
   "wound-psychic-strain": {
-    "Distracted thoughts": "",
-    "Irritability": "",
-    "Difficulty focusing": "",
-    "Mood swings": "",
-    "Nervousness": "",
-    "Restlessness": ""
+    "Distracted thoughts": "Pensamentos dispersos",
+    "Irritability": "Irritabilidade",
+    "Difficulty focusing": "Dificuldade de concentração",
+    "Mood swings": "Mudanças de humor",
+    "Nervousness": "Nervosismo",
+    "Restlessness": "Inquietação"
   },
   "wound-radiant-debilitating-injury": {
-    "Partial blindness": "",
-    "Flesh burns too easily": "",
-    "Nerve over-sensitivity": "",
-    "Flesh weakens, bruises easily": "",
-    "Frequent migraines": "",
-    "Touch disrupts magic around them": ""
+    "Partial blindness": "Cegueira parcial",
+    "Flesh burns too easily": "Carne queima com muita facilidade",
+    "Nerve over-sensitivity": "Hipersensibilidade nervosa",
+    "Flesh weakens, bruises easily": "Carne enfraquece e se machuca facilmente",
+    "Frequent migraines": "Enxaquecas frequentes",
+    "Touch disrupts magic around them": "Toque perturba a magia ao redor"
   },
   "wound-radiant-lasting-scar": {
-    "Blinded": "",
-    "Sunlight vulnerability": "",
-    "Uncontrolled muscle spasms in bright light": "",
-    "Continually glowing scars": "",
-    "Tinnitis": "",
-    "Healing magic resistence": ""
+    "Blinded": "Cego(a)",
+    "Sunlight vulnerability": "Vulnerabilidade à luz solar",
+    "Uncontrolled muscle spasms in bright light": "Espasmos musculares incontroláveis sob luz intensa",
+    "Continually glowing scars": "Cicatrizes que brilham sem parar",
+    "Tinnitis": "Zumbido no ouvido",
+    "Healing magic resistence": "Resistência à magia de cura"
   },
   "wound-radiant-lingering-trauma": {
-    "Light sensitivity": "",
-    "Skin permanently tender": "",
-    "Glowing veins that fade slowly": "",
-    "Phantom pain in injured areas": "",
-    "Echoes of divine voices": "",
-    "Feels detached from the mortal world": ""
+    "Light sensitivity": "Sensibilidade à luz",
+    "Skin permanently tender": "Pele permanentemente sensível",
+    "Glowing veins that fade slowly": "Veias brilhantes que esmaecem lentamente",
+    "Phantom pain in injured areas": "Dor fantasma nas áreas feridas",
+    "Echoes of divine voices": "Ecos de vozes divinas",
+    "Feels detached from the mortal world": "Sente-se desligado(a) do mundo mortal"
   },
   "wound-radiant-strain": {
-    "Eyes strained": "",
-    "Skin feels raw": "",
-    "Numb limbs": "",
-    "Burning sensation": "",
-    "Ringing in ears": "",
-    "Heart races unnaturally": ""
+    "Eyes strained": "Olhos cansados",
+    "Skin feels raw": "Pele parece em carne viva",
+    "Numb limbs": "Membros dormentes",
+    "Burning sensation": "Sensação de queimação",
+    "Ringing in ears": "Zumbido nos ouvidos",
+    "Heart races unnaturally": "Coração acelera de forma antinatural"
   },
   "wound-shadow-debilitating-injury": {
-    "Loss of warmth or sensation": "",
-    "Vision distorted by shadows": "",
-    "Breathing becomes shallow": "",
-    "Loss of time perception": "",
-    "Limbs lose coordination": "",
-    "Reduced physical strength": ""
+    "Loss of warmth or sensation": "Perda de calor ou sensibilidade",
+    "Vision distorted by shadows": "Visão distorcida por sombras",
+    "Breathing becomes shallow": "Respiração fica curta",
+    "Loss of time perception": "Perda da noção do tempo",
+    "Limbs lose coordination": "Membros perdem a coordenação",
+    "Reduced physical strength": "Força física reduzida"
   },
   "wound-shadow-lasting-scar": {
-    "Unidentifiable Pain": "",
-    "Permanent shadow around the body, causing constant unease and discomfort": "",
-    "Humming darkness, disturbing other living beings nearby": "",
-    "Short Term Memory Loss": "",
-    "Vision Problems": "",
-    "Unnerving Presence": ""
+    "Unidentifiable Pain": "Dor Inidentificável",
+    "Permanent shadow around the body, causing constant unease and discomfort": "Sombra permanente ao redor do corpo, causando inquietação e desconforto constantes",
+    "Humming darkness, disturbing other living beings nearby": "Escuridão zumbidora que perturba outros seres vivos por perto",
+    "Short Term Memory Loss": "Perda de Memória Recente",
+    "Vision Problems": "Problemas de Visão",
+    "Unnerving Presence": "Presença Perturbadora"
   },
   "wound-shadow-lingering-trauma": {
-    "Persistent whispering voices": "",
-    "Intense feeling of isolation": "",
-    "Heart beats erratically": "",
-    "Fear of light or brightness": "",
-    "Disturbing feeling of being followed": "",
-    "Constant sense of being watched": ""
+    "Persistent whispering voices": "Vozes sussurrantes persistentes",
+    "Intense feeling of isolation": "Intensa sensação de isolamento",
+    "Heart beats erratically": "Coração bate de forma irregular",
+    "Fear of light or brightness": "Medo de luz ou claridade",
+    "Disturbing feeling of being followed": "Sensação perturbadora de estar sendo seguido(a)",
+    "Constant sense of being watched": "Sensação constante de estar sendo observado(a)"
   },
   "wound-shadow-strain": {
-    "Cold shivers": "",
-    "Dizziness": "",
-    "Overwhelmed by dread": "",
-    "Mind feels clouded": "",
-    "Eyes are bloodshot": "",
-    "Vision blackens": ""
+    "Cold shivers": "Calafrios",
+    "Dizziness": "Tontura",
+    "Overwhelmed by dread": "Tomado(a) pelo pavor",
+    "Mind feels clouded": "Mente enevoada",
+    "Eyes are bloodshot": "Olhos injetados",
+    "Vision blackens": "Visão escurece"
   },
   "wound-toxic-debilitating-injury": {
-    "Poison interrupts metabolism": "",
-    "Blood toxicity": "",
-    "Severe internal damage": "",
-    "Nervous system failure": "",
-    "Mental disorientation": "",
-    "Sepsis or blood poisoning": ""
+    "Poison interrupts metabolism": "Veneno interrompe o metabolismo",
+    "Blood toxicity": "Toxicidade no sangue",
+    "Severe internal damage": "Dano interno grave",
+    "Nervous system failure": "Falência do sistema nervoso",
+    "Mental disorientation": "Desorientação mental",
+    "Sepsis or blood poisoning": "Sepse ou envenenamento do sangue"
   },
   "wound-toxic-lasting-scar": {
-    "Constantly weak": "",
-    "Internal organ damage": "",
-    "Heart or lungs permanently weakened": "",
-    "Weakened limb": "",
-    "Memory loss or confusion": "",
-    "Constant fever or chills": ""
+    "Constantly weak": "Constantemente fraco(a)",
+    "Internal organ damage": "Dano a órgãos internos",
+    "Heart or lungs permanently weakened": "Coração ou pulmões permanentemente enfraquecidos",
+    "Weakened limb": "Membro enfraquecido",
+    "Memory loss or confusion": "Perda de memória ou confusão",
+    "Constant fever or chills": "Febre ou calafrios constantes"
   },
   "wound-toxic-lingering-trauma": {
-    "Persistent stomach cramps": "",
-    "Faint taste of bitterness": "",
-    "Skin becomes itchy and flushed": "",
-    "Skin turns sickly yellow": "",
-    "Vivid hallucinations": "",
-    "Body feels distant or detached": ""
+    "Persistent stomach cramps": "Cólicas estomacais persistentes",
+    "Faint taste of bitterness": "Leve gosto amargo",
+    "Skin becomes itchy and flushed": "Pele fica irritada e avermelhada",
+    "Skin turns sickly yellow": "Pele fica amarelada e doentia",
+    "Vivid hallucinations": "Alucinações vívidas",
+    "Body feels distant or detached": "Corpo parece distante ou desligado"
   },
   "wound-toxic-strain": {
-    "Nausea": "",
-    "Cold sweats": "",
-    "Shivering": "",
-    "Muscle cramps": "",
-    "Faint dizziness": "",
-    "Sudden weakness": ""
+    "Nausea": "Náusea",
+    "Cold sweats": "Suores frios",
+    "Shivering": "Tremores",
+    "Muscle cramps": "Cãibras musculares",
+    "Faint dizziness": "Leve tontura",
+    "Sudden weakness": "Fraqueza súbita"
   },
   "wound-type-of-mark": {
-    "scar": "",
-    "bruise": "",
-    "burn": "",
-    "cut": "",
-    "wound": "",
-    "gash": "",
-    "laceration": "",
-    "puncture": "",
-    "abrasion": "",
-    "mark": "",
-    "injury": "",
-    "lesion": ""
+    "scar": "cicatriz",
+    "bruise": "hematoma",
+    "burn": "queimadura",
+    "cut": "corte",
+    "wound": "ferida",
+    "gash": "talho",
+    "laceration": "laceração",
+    "puncture": "perfuração",
+    "abrasion": "escoriação",
+    "mark": "marca",
+    "injury": "machucado",
+    "lesion": "lesão"
   }
 }

@@ -1,83 +1,83 @@
 {
   "spell-artifact": {
-    "Manifestation": "",
-    "Lexicon Rune": "",
-    "Proto Rune": "",
-    "Incantation": "",
-    "Somatic": "",
-    "Ritual": "",
-    "Science": ""
+    "Manifestation": "Manifestação",
+    "Lexicon Rune": "Runa Léxica",
+    "Proto Rune": "Proto-Runa",
+    "Incantation": "Encantamento",
+    "Somatic": "Somática",
+    "Ritual": "Ritual",
+    "Science": "Ciência"
   },
   "spell-aspect": {
-    "Earth": "",
-    "Air": "",
-    "Water": "",
-    "Death": "",
-    "Illusion": "",
-    "Fire": "",
-    "Mind": "",
-    "Light": "",
-    "Sound": "",
-    "Shadow": "",
-    "Time": "",
-    "Life": "",
-    "Space": ""
+    "Earth": "Terra",
+    "Air": "Ar",
+    "Water": "Água",
+    "Death": "Morte",
+    "Illusion": "Ilusão",
+    "Fire": "Fogo",
+    "Mind": "Mente",
+    "Light": "Luz",
+    "Sound": "Som",
+    "Shadow": "Sombra",
+    "Time": "Tempo",
+    "Life": "Vida",
+    "Space": "Espaço"
   },
   "spell-base": {
-    "Order": "",
-    "Spirit": "",
-    "Chaos": "",
-    "Void": ""
+    "Order": "Ordem",
+    "Spirit": "Espírito",
+    "Chaos": "Caos",
+    "Void": "Vazio"
   },
   "spell-effect-scope": {
-    "minor": "",
-    "small": "",
-    "medium": "",
-    "large": "",
-    "extreme": "",
-    "world": ""
+    "minor": "mínimo",
+    "small": "pequeno",
+    "medium": "médio",
+    "large": "grande",
+    "extreme": "extremo",
+    "world": "mundial"
   },
   "spell-level-ranges": {
-    "config": ""
+    "config": "config"
   },
   "spell-mishap-noun": {
-    "Caster": "",
-    "Target": "",
-    "Environment": "",
-    "Connection": "",
-    "Senses": "",
-    "Essence": "",
-    "Timeline": "",
-    "Mind": "",
-    "Random": "",
-    "Veil": ""
+    "Caster": "Conjurador",
+    "Target": "Alvo",
+    "Environment": "Ambiente",
+    "Connection": "Conexão",
+    "Senses": "Sentidos",
+    "Essence": "Essência",
+    "Timeline": "Linha do Tempo",
+    "Mind": "Mente",
+    "Random": "Aleatório",
+    "Veil": "Véu"
   },
   "spell-mishap-verb": {
-    "Invert": "",
-    "Amplify": "",
-    "Delay": "",
-    "Fracture": "",
-    "Siphon": "",
-    "Echo": "",
-    "Mutate": "",
-    "Bind": "",
-    "Erase": "",
-    "Surge": ""
+    "Invert": "Inverter",
+    "Amplify": "Amplificar",
+    "Delay": "Atrasar",
+    "Fracture": "Fraturar",
+    "Siphon": "Drenar",
+    "Echo": "Ecoar",
+    "Mutate": "Mutar",
+    "Bind": "Vincular",
+    "Erase": "Apagar",
+    "Surge": "Irromper"
   },
   "spell-target": {
-    "Self, 1-2 targets": "",
-    "3-5 targets": "",
-    "6-10 targets": "",
-    "AoE / large scale": ""
+    "Self, 1-2 targets": "Si mesmo, 1-2 alvos",
+    "3-5 targets": "3-5 alvos",
+    "6-10 targets": "6-10 alvos",
+    "AoE / large scale": "Área / grande escala"
   },
   "spell-tier-ranges": {
-    "config": ""
+    "config": "config"
   },
   "spell-type": {
-    "Damage": "",
-    "Control": "",
-    "Summon": "",
-    "Ward": "",
-    "Counter": ""
+    "Damage": "Dano",
+    "Control": "Controle",
+    "Summon": "Invocação",
+    "Ward": "Proteção",
+    "Counter": "Contramagia"
   }
 }
