@@ -23,7 +23,7 @@
           ],
           "template": "**{name-patterns|title}** is a {descriptor|tag} {species|tag} {type-[type-option]|tag} who {does-something|tag}. They are motivated by [{character-motivation-verb|lower} {character-motivation-noun|lower}] and want to [{=quest-type|lower} {quest-objective-[quest-type]|lower}]. In combat, they deal {wound-damage|tag} damage with {character-attack-choice|tag}, but they {character-secret|tag}.",
           "template_pt-BR": "**{name-patterns|title}** é um(a) {descriptor|tag} {species|tag} {type-[type-option]|tag} que {does-something|tag}. É movido(a) por [{character-motivation-verb|lower} {character-motivation-noun|lower}] e quer [{=quest-type|lower} {quest-objective-[quest-type]|lower}]. Em combate, causa dano {wound-damage|tag} com {character-attack-choice|tag}, mas {character-secret|tag}.",
-          "label_pt-BR": "PdM"
+          "label_pt-BR": "NPC"
         },
         {
           "id": "species",
@@ -228,8 +228,8 @@
           "id": "insight",
           "label": "Insight",
           "template": "This insight reveals information about a [{insight-status}] [{=insight-subject}] regarding its [{insight-modifier-[insight-subject]}].",
-          "template_pt-BR": "Este insight revela informação sobre um(a) [{=insight-subject}] [{insight-status}] a respeito de [{insight-modifier-[insight-subject]}].",
-          "label_pt-BR": "Insight"
+          "template_pt-BR": "Esta intuição revela informação sobre um(a) [{=insight-subject}] [{insight-status}] a respeito de [{insight-modifier-[insight-subject]}].",
+          "label_pt-BR": "Intuição"
         }
       ],
       "label_pt-BR": "História"

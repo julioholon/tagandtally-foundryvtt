@@ -18,6 +18,8 @@
 - Portuguese word order and joins: quest tasks and reputation tags put the adjective after the noun,
   and pieces joined across tables are contracted (de + o = do, em + a = na, por + o = pelo).
 - What was already rolled keeps its language: reroll a field (dice icon) to get it in Portuguese.
+- Portuguese terminology: "NPC" stays "NPC" (no more "PdM" / "PNJ"), and Insight is "Intuição",
+  in the interface and the tables.
 
 ## 0.13.6 (2026-11-26)
 
