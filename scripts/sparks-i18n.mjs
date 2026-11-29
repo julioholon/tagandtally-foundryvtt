@@ -21,6 +21,17 @@ for (const file of index) {
     else add(t.name, (t.table ?? []).map((r) => r.value ?? r.label));
   }
   else if (data?.list) add(data.name, data.list);
+  else if (file.endsWith("resources.json")) {
+    // The Workshop resource catalogue: names and their columns (shown as "resource" and "resource.<column>").
+    const entries = Object.values(data).flatMap((cat) => Object.values(cat));
+    add("resource", entries.map((e) => e.name));
+    for (const col of ["descriptor", "special", "rarity", "resourceType"]) add(`resource.${col === "resourceType" ? "resource-type" : col}`, entries.map((e) => e[col]));
+  }
+}
+// The tarot deck (data/tarot.json): card names, words, meanings and flaws, as one "tarot" table.
+{
+  const cards = JSON.parse(fs.readFileSync(path.join(ROOT, "data/tarot.json"), "utf8")).cards;
+  tables.set("tarot", { file: "tarot.json", rows: [...new Set(cards.flatMap((c) => [c.name, c.suit, ...["upright", "reversed"].flatMap((k) => [c[k]?.word, c[k]?.text, c[k]?.flaw])]).filter(Boolean).map(String))] });
 }
 
 const findGen = (id) => generators.groups.flatMap((g) => g.generators).find((g) => g.id === id);
@@ -57,6 +68,12 @@ PHASES[2] = () => {
   const byFile = [...tables.keys()].filter((n) => files.includes(tables.get(n).file));
   const gens = reach(["armor", "item", "weapon", "trap", "consumable", "location", "dungeon", "lair", "room", "spell", "wound", "blood-magic-trauma"]);
   return [...new Set([...byFile, ...gens])].filter((n) => !/name/.test(n) && !p1.has(n)).sort();
+};
+
+/** Everything left, every theme; personal names (syllables, first names, surnames) stay as they are. */
+PHASES[3] = () => {
+  const earlier = new Set([...PHASES[1](), ...PHASES[2]()]);
+  return [...tables.keys()].filter((n) => !earlier.has(n) && !/name-part|firstname|middlename|surname|lastname/.test(n)).sort();
 };
 
 const [cmd, a, b] = process.argv.slice(2);

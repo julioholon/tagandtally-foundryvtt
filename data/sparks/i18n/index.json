@@ -1,20 +1,30 @@
 {
   "pt-BR": [
     "character.json",
+    "constants/keywords.json",
+    "constants/resources.json",
     "creature.json",
     "dungeons.json",
+    "extra/character-builder.json",
     "extra/foundry.json",
     "gear.json",
     "hex.json",
     "inspiration.json",
     "lore.json",
+    "npc-interactions.json",
     "quest.json",
     "resolution.json",
     "scene.json",
     "settings/fantasy/dungeon.json",
     "settings/fantasy/hex.json",
     "settings/fantasy/npc.json",
+    "settings/modern/dungeon.json",
+    "settings/modern/faction.json",
+    "settings/modern/hex.json",
+    "settings/modern/npc.json",
+    "settings/monster-hunter/npc.json",
     "spells.json",
+    "tarot.json",
     "wounds.json"
   ]
 }
