@@ -142,80 +142,80 @@
     "Sudden cold snap": "Frente fria repentina"
   },
   "artificial-disaster": {
-    "Dimensional Tear": "",
-    "Environmental Collapse": "",
-    "Temporal Anomaly": "",
-    "Energy Surge": "",
-    "Memory Distortion": "",
-    "Mechanical Breakdown": "",
-    "Biohazard Release": "",
-    "Signal Blackout": ""
+    "Dimensional Tear": "Fenda dimensional",
+    "Environmental Collapse": "Colapso ambiental",
+    "Temporal Anomaly": "Anomalia temporal",
+    "Energy Surge": "Surto de energia",
+    "Memory Distortion": "Distorção de memória",
+    "Mechanical Breakdown": "Pane mecânica",
+    "Biohazard Release": "Vazamento de risco biológico",
+    "Signal Blackout": "Apagão de sinal"
   },
   "direction": {
-    "1": "",
-    "2": "",
-    "3": "",
-    "4": "",
-    "5": "",
-    "6": ""
+    "1": "1",
+    "2": "2",
+    "3": "3",
+    "4": "4",
+    "5": "5",
+    "6": "6"
   },
   "distance": {
-    "Short": "",
-    "Standard": "",
-    "Long": ""
+    "Short": "Curta",
+    "Standard": "Padrão",
+    "Long": "Longa"
   },
   "natural-disaster": {
-    "Wildfire": "",
-    "Flood": "",
-    "Drought": "",
-    "Hurriane": "",
-    "Earthquake": "",
-    "Blight": "",
-    "Volcanic Erruption": "",
-    "Blizzard": ""
+    "Wildfire": "Incêndio florestal",
+    "Flood": "Enchente",
+    "Drought": "Seca",
+    "Hurriane": "Furacão",
+    "Earthquake": "Terremoto",
+    "Blight": "Praga",
+    "Volcanic Erruption": "Erupção vulcânica",
+    "Blizzard": "Nevasca"
   },
   "phase-of-the-moon": {
-    "New Moon": "",
-    "Waxing Crescent": "",
-    "First Quarter": "",
-    "Waxing Gibbous": "",
-    "Full Moon": "",
-    "Waning Gibbous": "",
-    "Last Quarter": "",
-    "Waning Crescent": ""
+    "New Moon": "Lua nova",
+    "Waxing Crescent": "Lua crescente",
+    "First Quarter": "Quarto crescente",
+    "Waxing Gibbous": "Crescente gibosa",
+    "Full Moon": "Lua cheia",
+    "Waning Gibbous": "Minguante gibosa",
+    "Last Quarter": "Quarto minguante",
+    "Waning Crescent": "Lua minguante"
   },
   "tier1-scene": {
-    "Demanding": "",
-    "Difficult": "",
-    "Challenging": "",
-    "Intimidating": ""
+    "Demanding": "Exigente",
+    "Difficult": "Difícil",
+    "Challenging": "Desafiador",
+    "Intimidating": "Intimidador"
   },
   "tier2-scene": {
-    "Demanding": "",
-    "Difficult": "",
-    "Challenging": "",
-    "Intimidating": "",
-    "Formidable": "",
-    "Heroic": ""
+    "Demanding": "Exigente",
+    "Difficult": "Difícil",
+    "Challenging": "Desafiador",
+    "Intimidating": "Intimidador",
+    "Formidable": "Formidável",
+    "Heroic": "Heroico"
   },
   "tier3-scene": {
-    "Demanding": "",
-    "Difficult": "",
-    "Challenging": "",
-    "Intimidating": "",
-    "Formidable": "",
-    "Heroic": "",
-    "Immortal": "",
-    "Divine": ""
+    "Demanding": "Exigente",
+    "Difficult": "Difícil",
+    "Challenging": "Desafiador",
+    "Intimidating": "Intimidador",
+    "Formidable": "Formidável",
+    "Heroic": "Heroico",
+    "Immortal": "Imortal",
+    "Divine": "Divino"
   },
   "tier4-scene": {
-    "Demanding": "",
-    "Difficult": "",
-    "Challenging": "",
-    "Intimidating": "",
-    "Formidable": "",
-    "Heroic": "",
-    "Immortal": "",
-    "Divine": ""
+    "Demanding": "Exigente",
+    "Difficult": "Difícil",
+    "Challenging": "Desafiador",
+    "Intimidating": "Intimidador",
+    "Formidable": "Formidável",
+    "Heroic": "Heroico",
+    "Immortal": "Imortal",
+    "Divine": "Divino"
   }
 }
