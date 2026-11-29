@@ -1,5 +1,5 @@
 import { TAGANDTALLY } from "../config.mjs";
-import { htmlField, word, tidy } from "./shared.mjs";
+import { htmlField, word, tidy, nounFirst, contractPt, eitherGender } from "./shared.mjs";
 import { computeSpell } from "../spells/spell-calc.mjs";
 
 const fields = foundry.data.fields;
@@ -34,6 +34,10 @@ export default class SpellData extends foundry.abstract.TypeDataModel {
   buildSentence() {
     const name = this.parent?.name ?? "This spell";
     const t = (v) => (v ? `[${v}]` : "");
-    return tidy(`${name} ${word("IsA", "is a")} ${t(this.descriptor)} ${t(this.base)} ${word("Spell", "spell")}${this.effect ? ` ${word("That", "that")} ${t(this.effect)}` : ""}.`);
+    const base = this.base ? game?.i18n?.localize?.(`TAGANDTALLY.Spell.Element.${this.base}`) ?? this.base : "";
+    const head = nounFirst()
+      ? `${word("Spell", "spell")} ${t(this.descriptor)}${base ? ` ${word("Of", "of")} ${t(base)}` : ""}` // "magia [delicada] de [Ordem]"
+      : `${t(this.descriptor)} ${t(base)} ${word("Spell", "spell")}`;
+    return tidy(`${name} ${word("IsA", "is a")} ${head}${this.effect ? ` ${word("That", "that")} ${t(this.effect)}` : ""}.`);
   }
 }

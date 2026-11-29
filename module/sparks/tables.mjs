@@ -1,4 +1,5 @@
 import { TAGANDTALLY, SYSTEM_ID } from "../config.mjs";
+import { contractPt } from "../data/shared.mjs";
 
 /**
  * Store of Sparks random tables. Tables are loaded from data/sparks/tables
@@ -74,20 +75,7 @@ class SparkTableStore {
   /** Joins that pieces from different tables leave apart in Portuguese ("orgulho de o passado" -> "do"). */
   polish(text) {
     if (typeof text !== "string" || !/^pt/.test(this.language)) return text;
-    const join = { de: { o: "do", a: "da", os: "dos", as: "das", um: "de um", uma: "de uma" }, em: { o: "no", a: "na", os: "nos", as: "nas" }, por: { o: "pelo", a: "pela", os: "pelos", as: "pelas" }, a: { o: "ao", os: "aos" } };
-    // Two pieces that both carry the joining word: "transformando em em busca" -> "em".
-    text = text.replace(/\b(em|de|do|da|a|o|com|por|que|para)(\s*\]?\s*\[?\s*)\1\b/gi, (m, w, gap) => (/[\[\]]/.test(gap) ? m : w));
-    // "em [o quadril]" -> "no [quadril]": the article moves out of the tag into the contraction.
-    text = text.replace(/\b(de|em|por|a)\s+\[(o|a|os|as)\s+/gi, (m, prep, art) => {
-      const out = join[prep.toLowerCase()]?.[art.toLowerCase()];
-      return out ? `${prep[0] === prep[0].toUpperCase() ? out[0].toUpperCase() + out.slice(1) : out} [` : m;
-    });
-    return text.replace(/\b(de|em|por|a)(\s*\]?\s*\[?\s*)\b(o|a|os|as|um|uma)\b(?=\s)/gi, (m, prep, gap, art) => {
-      const out = join[prep.toLowerCase()]?.[art.toLowerCase()];
-      if (!out || out.includes(" ")) return m;
-      if (/[\[\]]/.test(gap)) return m; // keep tags intact across brackets
-      return prep[0] === prep[0].toUpperCase() ? out[0].toUpperCase() + out.slice(1) : out;
-    });
+    return contractPt(text);
   }
 
   /** A table row in the Sparks language; untranslated rows stay in English. */

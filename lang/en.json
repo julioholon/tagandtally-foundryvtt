@@ -389,6 +389,30 @@
         "Minor": "Minor / occasional (-1)",
         "Frequent": "Frequent / semi-automatic (-2)",
         "Always": "Always / fully automatic (-3)"
+      },
+      "Element": {
+        "Order": "Order",
+        "Spirit": "Spirit",
+        "Void": "Void",
+        "Chaos": "Chaos",
+        "Earth": "Earth",
+        "Air": "Air",
+        "Water": "Water",
+        "Death": "Death",
+        "Illusion": "Illusion",
+        "Fire": "Fire",
+        "Mind": "Mind",
+        "Light": "Light",
+        "Sound": "Sound",
+        "Shadow": "Shadow",
+        "Time": "Time",
+        "Life": "Life",
+        "Space": "Space",
+        "Damage": "Damage",
+        "Control": "Control",
+        "Summon": "Summon",
+        "Ward": "Ward",
+        "Counter": "Counter"
       }
     },
     "Quest": {
@@ -670,7 +694,8 @@
       "SpeciesIsA": "This species is a",
       "PeopleWho": "people who",
       "TypeIsA": "This type is a",
-      "TypeKindOf": "a kind of"
+      "TypeKindOf": "a kind of",
+      "Of": "of"
     },
     "Relation": {
       "Loathing": "Loathing",

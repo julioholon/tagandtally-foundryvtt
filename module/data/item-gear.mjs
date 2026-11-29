@@ -1,5 +1,5 @@
 import { TAGANDTALLY } from "../config.mjs";
-import { htmlField, levelField, word, tidy } from "./shared.mjs";
+import { htmlField, levelField, word, tidy, nounFirst, contractPt } from "./shared.mjs";
 
 const fields = foundry.data.fields;
 
@@ -61,10 +61,14 @@ export default class GearData extends foundry.abstract.TypeDataModel {
   buildSentence() {
     const name = this.parent?.name ?? "This item";
     const t = (v) => (v ? `[${v}]` : "");
-    const head = [this.descriptor, this.material, this.subtype].map(t).filter(Boolean).join(" ");
+    // Portuguese: "[Armadura Leve] [Desgastado(a)] de [Partes de Criatura]"; English: "[Worn] [Leather] [Light Armor]".
+    const head = nounFirst()
+      ? [t(this.subtype), t(this.descriptor), this.material ? `${word("Of", "of")} ${t(this.material)}` : ""].filter(Boolean).join(" ")
+      : [this.descriptor, this.material, this.subtype].map(t).filter(Boolean).join(" ");
     const base = this.#sentence(name, t, head).replace(/\.\s*$/, "");
     const extra = (this.augmentations ?? []).filter(Boolean).map((a) => `${word("And", "and")} ${t(a)}`).join(" ");
-    return tidy(`${base}${extra ? ` ${extra}` : ""}.`);
+    const text = tidy(`${base}${extra ? ` ${extra}` : ""}.`);
+    return nounFirst() ? contractPt(text) : text;
   }
 
   #sentence(name, t, head) {

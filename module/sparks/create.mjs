@@ -21,7 +21,7 @@ export async function createWoundItemFromSpark(actor, { injuryType = "lingeringT
   const r = await generate("wound", { theme: theme(), values });
   const v = r.values;
   const data = {
-    name: `${plain(v["wound-descriptor"])} ${plain(v["wound-type-of-mark"])}`.trim() || game.i18n.localize("TAGANDTALLY.Wound.Wound"),
+    name: sparkTables.adjectiveNoun(plain(v["wound-descriptor"]), plain(v["wound-type-of-mark"])).trim() || game.i18n.localize("TAGANDTALLY.Wound.Wound"),
     type: "wound",
     system: {
       injuryType,
@@ -155,14 +155,14 @@ export function itemDataFromGeneration(r, generator) {
         description: `<p>${r.html}</p>` } };
   }
   if (g.itemType === "wound") {
-    return { name: `${plain(v["wound-descriptor"] ?? v["wound-blood-magic-descriptor"])} ${plain(v["wound-type-of-mark"] ?? v["wound-blood-magic-mark"])}`.trim(), type: "wound",
+    return { name: sparkTables.adjectiveNoun(plain(v["wound-descriptor"] ?? v["wound-blood-magic-descriptor"]), plain(v["wound-type-of-mark"] ?? v["wound-blood-magic-mark"])).trim(), type: "wound",
       system: { description: `<p>${r.html}</p>`, hinders: plain(Object.entries(v).find(([k]) => k.includes("detriment"))?.[1]) } };
   }
   const gearType = g.gearType ?? "item";
   const subtype = plain(v[GEAR_SUBTYPE_TABLES[gearType]] ?? "");
   const subtypeEn = plain((r.sourceValues ?? v)[GEAR_SUBTYPE_TABLES[gearType]] ?? "");
   const descriptor = plain(v[`${gearType}-descriptor`] ?? v["resource.descriptor"] ?? "");
-  const name = r.name ?? (`${descriptor} ${subtype}`.trim() || game.i18n.localize(TAGANDTALLY.gearTypes[gearType]));
+  const name = r.name ?? (sparkTables.adjectiveNoun(descriptor, subtype).trim() || game.i18n.localize(TAGANDTALLY.gearTypes[gearType]));
   return {
     name, type: "gear",
     system: {

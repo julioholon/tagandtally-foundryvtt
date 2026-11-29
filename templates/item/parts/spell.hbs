@@ -5,16 +5,16 @@
   </div>
   <div class="tt-axis">
     <label>{{localize "TAGANDTALLY.Spell.Base"}}</label>
-    <div class="tt-chips">{{#each spell.bases as |b|}}<label class="tt-chip {{#if b.selected}}selected{{/if}}"><input type="radio" name="system.base" value="{{b.key}}" {{checked b.selected}} /> {{b.key}} <small>{{b.points}}</small></label>{{/each}}</div>
+    <div class="tt-chips">{{#each spell.bases as |b|}}<label class="tt-chip {{#if b.selected}}selected{{/if}}"><input type="radio" name="system.base" value="{{b.key}}" {{checked b.selected}} /> {{b.label}} <small>{{b.points}}</small></label>{{/each}}</div>
     {{#if system.requiresChaos}}<p class="hint warn">{{localize "TAGANDTALLY.Spell.RequiresChaos"}}</p>{{/if}}
   </div>
   <div class="tt-axis">
     <label>{{localize "TAGANDTALLY.Spell.Aspects"}} <small>({{system.aspects.length}}/3)</small></label>
-    <div class="tt-chips">{{#each spell.aspects as |a|}}<a class="tt-chip {{#if a.selected}}selected{{/if}}" data-action="toggleAxis" data-axis="aspects" data-key="{{a.key}}">{{a.key}} <small>{{a.points}}</small></a>{{/each}}</div>
+    <div class="tt-chips">{{#each spell.aspects as |a|}}<a class="tt-chip {{#if a.selected}}selected{{/if}}" data-action="toggleAxis" data-axis="aspects" data-key="{{a.key}}">{{a.label}} <small>{{a.points}}</small></a>{{/each}}</div>
   </div>
   <div class="tt-axis">
     <label>{{localize "TAGANDTALLY.Spell.Types"}} <small>({{system.types.length}}/3)</small></label>
-    <div class="tt-chips">{{#each spell.types as |t|}}<a class="tt-chip {{#if t.selected}}selected{{/if}}" data-action="toggleAxis" data-axis="types" data-key="{{t.key}}">{{t.key}} <small>{{t.points}}</small></a>{{/each}}</div>
+    <div class="tt-chips">{{#each spell.types as |t|}}<a class="tt-chip {{#if t.selected}}selected{{/if}}" data-action="toggleAxis" data-axis="types" data-key="{{t.key}}">{{t.label}} <small>{{t.points}}</small></a>{{/each}}</div>
   </div>
   <div class="tt-grid two">
     <div class="form-group"><label>{{localize "TAGANDTALLY.Spell.Scope.Scope"}}</label><select name="system.scope">{{selectOptions spell.scopes selected=system.scope}}</select></div>
