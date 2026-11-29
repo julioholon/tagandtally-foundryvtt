@@ -48,7 +48,7 @@ export function appearanceUpdate(r) {
   const v = r.values;
   return {
     "system.pronoun": plain(v["character-pronoun"]),
-    "system.appearance.height": r.text.match(/Height:\s*(.+)/)?.[1]?.trim() ?? "",
+    "system.appearance.height": r.text.match(/(?:Height|Altura):\s*(.+)/)?.[1]?.trim() ?? "",
     "system.appearance.build": plain(v["character-build-height"]),
     "system.appearance.hair": [v["character-hair-texture"], v["character-hair-style"], v["character-hair-color"]].map(plain).filter(Boolean).join(", "),
     "system.appearance.eyes": plain(v["character-eye-color"]),

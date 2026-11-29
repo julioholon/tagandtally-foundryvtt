@@ -26,6 +26,8 @@
   tables, the Workshop resource catalogue (harvested items get Portuguese names), the tarot deck
   (traditional Brazilian card names), the keyword list, and the modern and monster-hunter themes.
   Every Sparks table now has a pt-BR translation (7,902 entries); personal names stay as they are.
+- Heights are in metres in Portuguese (1,70 m), and a Portuguese appearance roll fills the sheet's
+  Height field (it looked for "Height:" only).
 - Portuguese titles keep joining words lowercase ("Lança do Abismo"); a word repeated where two
   tables meet is collapsed ("em em" -> "em").
 - Portuguese order: the noun comes before the adjective in the NPC, creature and type sentences
