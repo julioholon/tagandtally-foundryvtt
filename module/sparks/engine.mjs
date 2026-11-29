@@ -150,7 +150,12 @@ export class SparkGenerator {
         case "tag": value = `[${value}]`; break;
         case "lower": value = value.toLowerCase(); break;
         case "upper": value = value.toUpperCase(); break;
-        case "title": value = value.replace(/(^|[\s-])(\w)/g, (m, sep, c) => sep + c.toUpperCase()); break;
+        case "title": {
+          value = value.replace(/(^|[\s-])(\p{L})/gu, (m, sep, c) => sep + c.toUpperCase());
+          // Portuguese keeps its joining words lowercase in titles ("Lança do Abismo").
+          if (/^pt/.test(sparkTables.language)) value = value.replace(/(?<=\s)(De|Do|Da|Dos|Das|E|Em|No|Na|Nos|Nas|Com|Por|Pelo|Pela|O|A|Os|As|Ao|Aos|Um|Uma)(?=\s)/g, (w) => w.toLowerCase());
+          break;
+        }
         default: break;
       }
     }
