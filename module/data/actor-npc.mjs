@@ -1,5 +1,5 @@
 import { TAGANDTALLY } from "../config.mjs";
-import { woundsSchema, prepareWounds, wealthSchema, htmlField, levelField, word, tidy } from "./shared.mjs";
+import { woundsSchema, prepareWounds, wealthSchema, htmlField, levelField, word, tidy, nounFirst } from "./shared.mjs";
 
 const fields = foundry.data.fields;
 
@@ -80,7 +80,8 @@ export default class NpcData extends foundry.abstract.TypeDataModel {
     const hidden = new Set(hide);
     const tag = (v, key) => (hidden.has(key) ? (v ? "[?]" : null) : v ? `[${v}]` : null);
     if (this.creature) {
-      const head = [tag(s.disposition, "disposition"), tag(s.descriptor, "descriptor"), tag(s.type, "type")].filter(Boolean).join(" ");
+      const order = nounFirst() ? ["type", "disposition", "descriptor"] : ["disposition", "descriptor", "type"];
+      const head = order.map((k) => tag(s[k], k)).filter(Boolean).join(" ");
       let text = `${name || "?"}${head ? ` (${head})` : ""}:`;
       if (s.motivation) text += ` ${word("ThisCreature", "This creature")} ${tag(s.motivation, "motivation")}`;
       if (s.attack) text += ` ${word("AndAttacksWith", "and attacks with")} ${tag(s.attack, "attack")}${s.damageType ? ` ${word("For", "for")} ${tag(s.damageType, "damageType")} ${word("Damage", "damage")}` : ""}`;
@@ -88,7 +89,7 @@ export default class NpcData extends foundry.abstract.TypeDataModel {
       if (s.specialAbility) text += ` ${word("ItFeatures", "It features a unique ability to")} ${tag(s.specialAbility, "specialAbility")}.`;
       return tidy(text);
     }
-    const head = [tag(s.descriptor, "descriptor"), tag(s.species, "species"), tag(s.type, "type")].filter(Boolean).join(" ");
+    const head = (nounFirst() ? ["type", "species", "descriptor"] : ["descriptor", "species", "type"]).map((k) => tag(s[k], k)).filter(Boolean).join(" ");
     let text = `${name || "?"} ${word("IsA", "is a")} ${head || "..."}`;
     if (s.doesSomething) text += ` ${word("Who", "who")} ${tag(s.doesSomething, "doesSomething")}`;
     text += ".";

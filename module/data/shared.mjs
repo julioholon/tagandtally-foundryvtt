@@ -63,6 +63,11 @@ export function wealthSchema() {
 }
 
 /** Localize a sentence connective, falling back to the English default before i18n is ready. */
+/** Portuguese (and other Romance languages) put the adjective after the noun: "Contrabandista Anão engenhoso". */
+export function nounFirst() {
+  return /^(pt|es|fr|it)/.test(globalThis.game?.i18n?.lang ?? "en");
+}
+
 export function word(key, fallback) {
   const k = `TAGANDTALLY.Words.${key}`;
   const v = globalThis.game?.i18n?.localize?.(k);

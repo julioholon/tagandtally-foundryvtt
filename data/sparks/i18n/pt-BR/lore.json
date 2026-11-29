@@ -178,8 +178,8 @@
     "Location": "Local"
   },
   "insight-status": {
-    "New": "Novo",
-    "Known": "Conhecido"
+    "New": "Novo(a)",
+    "Known": "Conhecido(a)"
   },
   "insight-subject": {
     "Faction": "Facção",
