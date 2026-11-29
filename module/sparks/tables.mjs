@@ -12,6 +12,9 @@ class SparkTableStore {
   resolutionTypes = [];
   resolutionDetails = {};
   loaded = false;
+  /** Translations by language: { tableName: { "English row": "translation" } } (data/sparks/i18n). */
+  i18n = new Map();
+  #reverse = new Map();
 
   async load() {
     if (this.loaded) return this;
@@ -35,9 +38,74 @@ class SparkTableStore {
         this._register({ name: data.name, formula: `1d${data.list.length}`, table: data.list.map((v, i) => ({ min: i + 1, max: i + 1, value: v })) }, file);
       }
     }
+    await this._loadTranslations(base);
     this.loaded = true;
     console.log(`${SYSTEM_ID} | Loaded ${this.tables.size} Spark tables`);
     return this;
+  }
+
+  /** data/sparks/i18n/index.json lists, per language, the translation files to merge. */
+  async _loadTranslations(base) {
+    let index = {};
+    try { index = await foundry.utils.fetchJsonWithTimeout(`${base}/i18n/index.json`); } catch { return; }
+    for (const [lang, files] of Object.entries(index ?? {})) {
+      const dict = {};
+      for (const file of files) {
+        try { for (const [table, rows] of Object.entries(await foundry.utils.fetchJsonWithTimeout(`${base}/i18n/${lang}/${file}`))) Object.assign(dict[table] ??= {}, rows); }
+        catch (err) { console.warn(`${SYSTEM_ID} | Could not load Spark translations ${lang}/${file}`, err); }
+      }
+      this.i18n.set(lang, dict);
+    }
+  }
+
+  /** The language Sparks writes in (world setting), "en" when unset. */
+  get language() {
+    try { return game.settings.get(SYSTEM_ID, "sparkLanguage") || "en"; } catch { return "en"; }
+  }
+
+  /** Languages that put the adjective after the noun ("livro-razão oculto"). */
+  get adjectiveAfterNoun() { return /^(pt|es|fr|it)/.test(this.language); }
+
+  /** "adjective noun" in the Sparks language's word order. */
+  adjectiveNoun(adjective, noun) {
+    return (this.adjectiveAfterNoun ? [noun, adjective] : [adjective, noun]).filter(Boolean).join(" ");
+  }
+
+  /** Joins that pieces from different tables leave apart in Portuguese ("orgulho de o passado" -> "do"). */
+  polish(text) {
+    if (typeof text !== "string" || !/^pt/.test(this.language)) return text;
+    const join = { de: { o: "do", a: "da", os: "dos", as: "das", um: "de um", uma: "de uma" }, em: { o: "no", a: "na", os: "nos", as: "nas" }, por: { o: "pelo", a: "pela", os: "pelos", as: "pelas" }, a: { o: "ao", os: "aos" } };
+    // Two pieces that both carry the joining word: "transformando em em busca" -> "em".
+    text = text.replace(/\b(em|de|do|da|a|o|com|por|que|para)(\s*\]?\s*\[?\s*)\1\b/gi, (m, w, gap) => (/[\[\]]/.test(gap) ? m : w));
+    // "em [o quadril]" -> "no [quadril]": the article moves out of the tag into the contraction.
+    text = text.replace(/\b(de|em|por|a)\s+\[(o|a|os|as)\s+/gi, (m, prep, art) => {
+      const out = join[prep.toLowerCase()]?.[art.toLowerCase()];
+      return out ? `${prep[0] === prep[0].toUpperCase() ? out[0].toUpperCase() + out.slice(1) : out} [` : m;
+    });
+    return text.replace(/\b(de|em|por|a)(\s*\]?\s*\[?\s*)\b(o|a|os|as|um|uma)\b(?=\s)/gi, (m, prep, gap, art) => {
+      const out = join[prep.toLowerCase()]?.[art.toLowerCase()];
+      if (!out || out.includes(" ")) return m;
+      if (/[\[\]]/.test(gap)) return m; // keep tags intact across brackets
+      return prep[0] === prep[0].toUpperCase() ? out[0].toUpperCase() + out.slice(1) : out;
+    });
+  }
+
+  /** A table row in the Sparks language; untranslated rows stay in English. */
+  translate(table, text) {
+    if (!text || this.language === "en") return text;
+    return this.i18n.get(this.language)?.[table]?.[text] || text;
+  }
+
+  /** Back to the English row for a translated value (presets name tables by their English values). */
+  toSource(text) {
+    const lang = this.language;
+    if (!text || lang === "en") return text;
+    if (!this.#reverse.has(lang)) {
+      const map = new Map();
+      for (const rows of Object.values(this.i18n.get(lang) ?? {})) for (const [en, tr] of Object.entries(rows)) if (tr) map.set(tr.toLowerCase(), en);
+      this.#reverse.set(lang, map);
+    }
+    return this.#reverse.get(lang).get(String(text).toLowerCase()) ?? text;
   }
 
   _register(table, file) {
@@ -105,7 +173,9 @@ class SparkTableStore {
         const text = result?.description ?? result?.text ?? result?.name ?? "";
         // Recover the bundled row (extra columns such as height, rarity, label, pm) when the text matches.
         const bundled = this.tables.get(name)?.table?.find((r) => String(r.value ?? r.label ?? "") === text || String(r.label ?? "") === text);
-        return { value: text, row: bundled ? { ...bundled, value: text } : { value: text }, total: draw.roll?.total, table: { name }, source: "world" };
+        // An unchanged imported row is translated like the bundled one; a row the GM wrote stays as written.
+        const value = bundled ? this.translate(name, text) : text;
+        return { value, english: text, row: bundled ? { ...bundled, value: text } : { value: text }, total: draw.roll?.total, table: { name }, source: "world" };
       }
     }
     const table = this.tables.get(name);
@@ -123,20 +193,23 @@ class SparkTableStore {
       } catch (err) { /* fall through to uniform pick */ }
     }
     if (!row) row = rows[Math.floor(Math.random() * rows.length)];
-    return { value: String(row.value ?? row.label ?? ""), row, total, table, source: "bundled" };
+    const english = String(row.value ?? row.label ?? "");
+    return { value: this.translate(name, english), english, row, total, table, source: "bundled" };
   }
 
   /* --------------------------- Resolution helpers -------------------------- */
 
   resolutionLabel(id) {
-    return this.resolutionTypes.find((t) => t.id === id)?.label ?? id;
+    const label = this.resolutionTypes.find((t) => t.id === id)?.label;
+    return label ? this.translate("resolution-types", label) : id;
   }
 
   /** The Sparks description for a band of a resolution type, if any. */
   resolutionDetail(rollTypeId, bandId) {
     const details = this.resolutionDetails[rollTypeId];
     if (!details) return null;
-    return details[TAGANDTALLY.bandSparkNames[bandId]] ?? null;
+    const text = details[TAGANDTALLY.bandSparkNames[bandId]];
+    return typeof text === "string" ? this.translate("resolution-details", text) : text ?? null;
   }
 
   /* ------------------------------- Importing ------------------------------ */

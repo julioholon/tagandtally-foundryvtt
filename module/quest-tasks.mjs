@@ -21,7 +21,7 @@ async function draw(name) {
 /** A task sentence from the inspiration tables: Verb Adjective Noun ("Follow the hidden ledger"). */
 export async function rollTaskText() {
   const [verb, adjective, noun] = await Promise.all(["inspiration-verb", "inspiration-adjective", "inspiration-noun"].map(draw));
-  return capitalize([verb, adjective, noun].filter(Boolean).join(" ").toLowerCase());
+  return capitalize([verb, sparkTables.adjectiveNoun(adjective, noun)].filter(Boolean).join(" ").toLowerCase());
 }
 
 /**

@@ -1,5 +1,41 @@
 # Changelog
 
+## 0.14.0 (2026-11-29)
+
+- **Sparks in Portuguese.** New world setting **Sparks language** (English / Português (Brasil)), also
+  offered in the Campaign start wizard. It sets the language the random tables and the generated
+  sentences are written in, for everyone in the world.
+- Phase 1 translation (draft, under review): NPC and creature sentences, factions, quests and their
+  goal / reward / consequence, quest tasks, scenes and their time / weather / season, insights, and
+  the resolution texts and roll-type labels shown in chat (143 tables, 1,800 entries). Other tables
+  stay in English until their phase.
+- Translations live in `data/sparks/i18n/<lang>/` as "English entry -> translation" per table; the dice
+  still roll the English tables, so tables that depend on each other (a creature's attack on its
+  type, a quest's objective on its type) keep working. Missing entries fall back to English.
+  `scripts/sparks-i18n.mjs` lists a phase's tables, creates the files and checks them.
+- World RollTables imported from Sparks are translated too when the rolled row is unchanged; rows a
+  GM wrote stay as written.
+- Portuguese word order and joins: quest tasks and reputation tags put the adjective after the noun,
+  and pieces joined across tables are contracted (de + o = do, em + a = na, por + o = pelo).
+- What was already rolled keeps its language: reroll a field (dice icon) to get it in Portuguese.
+- Phase 2 translation (draft): gear (weapons, armour, items, traps, consumables), wounds, spells,
+  places (location, lair, room, dungeon) and hex / urban / dungeon exploration (another 1,818 entries).
+  Spell keys, armour weight, travel events and districts are still read from the English rows.
+- Phase 3 translation (draft): character appearance, species builder, life stages, names built from
+  words (factions, dungeons, lairs, spells, creatures, noun first), creature attacks, NPC interaction
+  tables, the Workshop resource catalogue (harvested items get Portuguese names), the tarot deck
+  (traditional Brazilian card names), the keyword list, and the modern and monster-hunter themes.
+  Every Sparks table now has a pt-BR translation (7,902 entries); personal names stay as they are.
+- Heights are in metres in Portuguese (1,70 m), and a Portuguese appearance roll fills the sheet's
+  Height field (it looked for "Height:" only).
+- Portuguese titles keep joining words lowercase ("Lança do Abismo"); a word repeated where two
+  tables meet is collapsed ("em em" -> "em").
+- Portuguese order: the noun comes before the adjective in the NPC, creature and type sentences
+  ("Contrabandista Anão engenhoso", "Morto-vivo Devoto Mutável") and, with a Portuguese interface,
+  in the NPC, character and faction sheet headlines. Adjectives that change with gender read "(a)".
+- Portuguese terminology: "NPC" stays "NPC" (no more "PdM" / "PNJ"), and Insight is "Intuição",
+  in the interface and the tables.
+
 ## 0.13.6 (2026-11-26)
 
 - Quick rerolls fixed on the Faction sheet: its dice did nothing (the faction sheet did not have the

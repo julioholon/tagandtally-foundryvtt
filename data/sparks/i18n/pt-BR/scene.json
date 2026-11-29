@@ -1,0 +1,221 @@
+{
+  "scene-complication": {
+    "throws a wrench into your plan": "atrapalha seus planos",
+    "draws new attention or danger": "atrai nova atenção ou perigo",
+    "entangles you with someone unexpected": "enreda você com alguém inesperado",
+    "changes the stakes dramatically": "muda drasticamente o que está em jogo",
+    "forces you to improvise fast": "força você a improvisar rápido",
+    "delays what felt inevitable": "adia o que parecia inevitável"
+  },
+  "scene-confrontation": {
+    "forces a hard decision": "força uma decisão difícil",
+    "escalates beyond control": "foge do controle",
+    "tests your resolve or principles": "põe à prova sua determinação ou seus princípios",
+    "flips the power dynamic": "inverte a dinâmica de poder",
+    "reveals an unexpected truth": "revela uma verdade inesperada",
+    "leaves scars—physical or emotional": "deixa cicatrizes—físicas ou emocionais"
+  },
+  "scene-connection": {
+    "deepens a bond": "aprofunda um vínculo",
+    "exposes a fracture in trust": "expõe uma fissura na confiança",
+    "sparks something new and uncertain": "desperta algo novo e incerto",
+    "tests loyalty or affection": "põe à prova a lealdade ou o afeto",
+    "offers healing or forgiveness": "oferece cura ou perdão",
+    "puts everything at risk emotionally": "põe tudo em risco emocionalmente"
+  },
+  "scene-descriptor": {
+    "Tense": "Tenso(a)",
+    "Quiet": "Silencioso(a)",
+    "Chaotic": "Caótico(a)",
+    "Melancholy": "Melancólico(a)",
+    "Urgent": "Urgente",
+    "Stark": "Austero(a)",
+    "Dreamlike": "Onírico(a)",
+    "Grim": "Sombrio(a)",
+    "Surreal": "Surreal",
+    "Wistful": "Nostálgico(a)",
+    "Heated": "Acalorado(a)",
+    "Bleak": "Desolador(a)",
+    "Hopeful": "Esperançoso(a)",
+    "Conflicted": "Conflituoso(a)",
+    "Gritty": "Cru(a)",
+    "Haunting": "Assombroso(a)",
+    "Brutal": "Brutal",
+    "Mysterious": "Misterioso(a)",
+    "Isolated": "Isolado(a)",
+    "Joyful": "Alegre",
+    "Foreboding": "Agourento(a)",
+    "Twisted": "Distorcido(a)",
+    "Unsettling": "Perturbador(a)",
+    "Fleeting": "Fugaz",
+    "Reverent": "Reverente",
+    "Personal": "Pessoal",
+    "Cryptic": "Enigmático(a)",
+    "Claustrophobic": "Claustrofóbico(a)",
+    "Disorienting": "Desnorteante",
+    "Poetic": "Poético(a)",
+    "Ominous": "Ominoso(a)",
+    "Bittersweet": "Agridoce",
+    "Triumphant": "Triunfante",
+    "Raw": "Visceral",
+    "Cold": "Frio(a)",
+    "Hollow": "Vazio(a)"
+  },
+  "scene-discovery": {
+    "shifts what you thought you knew": "abala o que você achava que sabia",
+    "reveals a hidden path or opportunity": "revela um caminho ou oportunidade oculta",
+    "raises more questions than answers": "levanta mais perguntas do que respostas",
+    "exposes a secret long buried": "expõe um segredo há muito enterrado",
+    "uncovers a vital insight": "revela uma intuição vital",
+    "changes how you see someone or something": "muda como você vê alguém ou algo"
+  },
+  "scene-flashback": {
+    "reopens an old wound": "reabre uma velha ferida",
+    "explains a present behavior": "explica um comportamento atual",
+    "uncovers a long-held secret": "revela um segredo guardado há muito tempo",
+    "mirrors your current situation": "espelha sua situação atual",
+    "alters how you remember things": "altera como você se lembra das coisas",
+    "ties you to something unresolved": "liga você a algo não resolvido"
+  },
+  "scene-preparation": {
+    "reveals doubt beneath your confidence": "revela dúvidas por trás da sua confiança",
+    "grants an unexpected advantage": "concede uma vantagem inesperada",
+    "exposes a flaw in the plan": "expõe uma falha no plano",
+    "builds tension before the storm": "cria tensão antes da tempestade",
+    "reinforces your focus or drive": "reforça seu foco ou seu ímpeto",
+    "costs you something to be ready": "custa algo para você estar pronto"
+  },
+  "scene-reflection": {
+    "reframes a past event": "ressignifica um evento passado",
+    "reveals internal conflict": "revela um conflito interno",
+    "strengthens your sense of purpose": "fortalece seu senso de propósito",
+    "confronts you with regret": "confronta você com o arrependimento",
+    "brings clarity through memory": "traz clareza por meio da memória",
+    "leaves you changed in subtle ways": "deixa você mudado de formas sutis"
+  },
+  "scene-transition": {
+    "marks the end of something important": "marca o fim de algo importante",
+    "shifts the environment or setting": "muda o ambiente ou o cenário",
+    "tests what you're willing to carry forward": "testa o que você está disposto a levar adiante",
+    "reveals a crossroads or fork in the path": "revela uma encruzilhada ou bifurcação no caminho",
+    "interrupts something mid-motion": "interrompe algo em pleno movimento",
+    "offers a moment of breath before the plunge": "oferece um respiro antes do mergulho"
+  },
+  "scene-type": {
+    "Confrontation": "Confronto",
+    "Discovery": "Descoberta",
+    "Connection": "Conexão",
+    "Reflection": "Reflexão",
+    "Transition": "Transição",
+    "Complication": "Complicação",
+    "Flashback": "Flashback",
+    "Preparation": "Preparação"
+  },
+  "season": {
+    "Spring": "Primavera",
+    "Summer": "Verão",
+    "Fall": "Outono",
+    "Winter": "Inverno",
+    "Natural Disaster": "Desastre natural",
+    "Artificial Disaster": "Desastre artificial"
+  },
+  "time-of-day": {
+    "Dawn": "Alvorada",
+    "Dusk": "Crepúsculo",
+    "Midnight": "Meia-noite",
+    "Highnoon": "Meio-dia",
+    "Twilight": "Lusco-fusco",
+    "Morning": "Manhã",
+    "Afternoon": "Tarde",
+    "Late Night": "Madrugada"
+  },
+  "weather": {
+    "Clear skies": "Céu limpo",
+    "Light clouds": "Poucas nuvens",
+    "Strong winds": "Ventos fortes",
+    "Overcast": "Nublado",
+    "Light rain or drizzle": "Chuva fraca ou garoa",
+    "Heavy rain": "Chuva forte",
+    "Thunderstorm": "Tempestade",
+    "Foggy": "Neblina",
+    "Extreme heat": "Calor extremo",
+    "Sudden cold snap": "Frente fria repentina"
+  },
+  "artificial-disaster": {
+    "Dimensional Tear": "Fenda dimensional",
+    "Environmental Collapse": "Colapso ambiental",
+    "Temporal Anomaly": "Anomalia temporal",
+    "Energy Surge": "Surto de energia",
+    "Memory Distortion": "Distorção de memória",
+    "Mechanical Breakdown": "Pane mecânica",
+    "Biohazard Release": "Vazamento de risco biológico",
+    "Signal Blackout": "Apagão de sinal"
+  },
+  "direction": {
+    "1": "1",
+    "2": "2",
+    "3": "3",
+    "4": "4",
+    "5": "5",
+    "6": "6"
+  },
+  "distance": {
+    "Short": "Curta",
+    "Standard": "Padrão",
+    "Long": "Longa"
+  },
+  "natural-disaster": {
+    "Wildfire": "Incêndio florestal",
+    "Flood": "Enchente",
+    "Drought": "Seca",
+    "Hurriane": "Furacão",
+    "Earthquake": "Terremoto",
+    "Blight": "Praga",
+    "Volcanic Erruption": "Erupção vulcânica",
+    "Blizzard": "Nevasca"
+  },
+  "phase-of-the-moon": {
+    "New Moon": "Lua nova",
+    "Waxing Crescent": "Lua crescente",
+    "First Quarter": "Quarto crescente",
+    "Waxing Gibbous": "Crescente gibosa",
+    "Full Moon": "Lua cheia",
+    "Waning Gibbous": "Minguante gibosa",
+    "Last Quarter": "Quarto minguante",
+    "Waning Crescent": "Lua minguante"
+  },
+  "tier1-scene": {
+    "Demanding": "Exigente",
+    "Difficult": "Difícil",
+    "Challenging": "Desafiador",
+    "Intimidating": "Intimidador"
+  },
+  "tier2-scene": {
+    "Demanding": "Exigente",
+    "Difficult": "Difícil",
+    "Challenging": "Desafiador",
+    "Intimidating": "Intimidador",
+    "Formidable": "Formidável",
+    "Heroic": "Heroico"
+  },
+  "tier3-scene": {
+    "Demanding": "Exigente",
+    "Difficult": "Difícil",
+    "Challenging": "Desafiador",
+    "Intimidating": "Intimidador",
+    "Formidable": "Formidável",
+    "Heroic": "Heroico",
+    "Immortal": "Imortal",
+    "Divine": "Divino"
+  },
+  "tier4-scene": {
+    "Demanding": "Exigente",
+    "Difficult": "Difícil",
+    "Challenging": "Desafiador",
+    "Intimidating": "Intimidador",
+    "Formidable": "Formidável",
+    "Heroic": "Heroico",
+    "Immortal": "Imortal",
+    "Divine": "Divino"
+  }
+}

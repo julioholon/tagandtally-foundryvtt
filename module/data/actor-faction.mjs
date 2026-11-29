@@ -1,5 +1,5 @@
 import { TAGANDTALLY } from "../config.mjs";
-import { htmlField, word, tidy } from "./shared.mjs";
+import { htmlField, word, tidy, nounFirst } from "./shared.mjs";
 
 const fields = foundry.data.fields;
 
@@ -66,7 +66,7 @@ export default class FactionData extends foundry.abstract.TypeDataModel {
     const name = this.parent?.name ?? "This faction";
     const t = (v) => (v ? `[${v}]` : "");
     const s = this.sentence;
-    const head = [s.descriptor, s.organizationType].map(t).filter(Boolean).join(" ");
+    const head = (nounFirst() ? [s.organizationType, s.descriptor] : [s.descriptor, s.organizationType]).map(t).filter(Boolean).join(" ");
     let text = `${name} ${word("IsA", "is a")} ${head}`;
     if (s.coreFunction) text += ` ${word("That", "that")} ${t(s.coreFunction)}`;
     if (s.goal && !hideGoal) text += ` ${word("And", "and")} ${t(s.goal)}`;

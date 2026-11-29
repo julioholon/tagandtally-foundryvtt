@@ -85,9 +85,13 @@ export class TarotApp extends HandlebarsApplicationMixin(ApplicationV2) {
     return out;
   }
 
+  /** Card texts in the Sparks language (data/sparks/i18n/<lang>/tarot.json); ids and groups stay as they are. */
+  static tr(text) { return text ? sparkTables.translate("tarot", text) : text; }
+
   static face(entry) {
     const side = entry.reversed ? entry.card.reversed : entry.card.upright;
-    return { ...entry, word: side.word, text: side.text, flaw: side.flaw ?? "", orientation: L(entry.reversed ? "Reversed" : "Upright") };
+    const tr = TarotApp.tr;
+    return { ...entry, card: { ...entry.card, name: tr(entry.card.name), suit: tr(entry.card.suit) }, word: tr(side.word), text: tr(side.text), flaw: tr(side.flaw ?? ""), orientation: L(entry.reversed ? "Reversed" : "Upright") };
   }
 
   /** One flaw from the SRD tarot flaws: any card, either side. */
@@ -96,7 +100,7 @@ export class TarotApp extends HandlebarsApplicationMixin(ApplicationV2) {
     for (let i = 0; i < 8; i++) {
       const card = TarotApp.cards[Math.floor(Math.random() * TarotApp.cards.length)];
       const flaw = (Math.random() < 0.5 ? card.reversed : card.upright).flaw;
-      if (flaw && !exclude.includes(flaw)) return flaw;
+      if (flaw && !exclude.includes(TarotApp.tr(flaw)) && !exclude.includes(flaw)) return TarotApp.tr(flaw);
     }
     return "";
   }

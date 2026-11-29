@@ -1,0 +1,91 @@
+{
+  "spell-artifact": {
+    "Manifestation": "Manifestação",
+    "Lexicon Rune": "Runa Léxica",
+    "Proto Rune": "Proto-Runa",
+    "Incantation": "Encantamento",
+    "Somatic": "Somática",
+    "Ritual": "Ritual",
+    "Science": "Ciência"
+  },
+  "spell-aspect": {
+    "Earth": "Terra",
+    "Air": "Ar",
+    "Water": "Água",
+    "Death": "Morte",
+    "Illusion": "Ilusão",
+    "Fire": "Fogo",
+    "Mind": "Mente",
+    "Light": "Luz",
+    "Sound": "Som",
+    "Shadow": "Sombra",
+    "Time": "Tempo",
+    "Life": "Vida",
+    "Space": "Espaço"
+  },
+  "spell-base": {
+    "Order": "Ordem",
+    "Spirit": "Espírito",
+    "Chaos": "Caos",
+    "Void": "Vazio"
+  },
+  "spell-effect-scope": {
+    "minor": "mínimo",
+    "small": "pequeno",
+    "medium": "médio",
+    "large": "grande",
+    "extreme": "extremo",
+    "world": "mundial"
+  },
+  "spell-level-ranges": {
+    "config": "config"
+  },
+  "spell-mishap-noun": {
+    "Caster": "Conjurador",
+    "Target": "Alvo",
+    "Environment": "Ambiente",
+    "Connection": "Conexão",
+    "Senses": "Sentidos",
+    "Essence": "Essência",
+    "Timeline": "Linha do Tempo",
+    "Mind": "Mente",
+    "Random": "Aleatório",
+    "Veil": "Véu"
+  },
+  "spell-mishap-verb": {
+    "Invert": "Inverter",
+    "Amplify": "Amplificar",
+    "Delay": "Atrasar",
+    "Fracture": "Fraturar",
+    "Siphon": "Drenar",
+    "Echo": "Ecoar",
+    "Mutate": "Mutar",
+    "Bind": "Vincular",
+    "Erase": "Apagar",
+    "Surge": "Irromper"
+  },
+  "spell-target": {
+    "Self, 1-2 targets": "Si mesmo, 1-2 alvos",
+    "3-5 targets": "3-5 alvos",
+    "6-10 targets": "6-10 alvos",
+    "AoE / large scale": "Área / grande escala"
+  },
+  "spell-tier-ranges": {
+    "config": "config"
+  },
+  "spell-type": {
+    "Damage": "Dano",
+    "Control": "Controle",
+    "Summon": "Invocação",
+    "Ward": "Proteção",
+    "Counter": "Contramagia"
+  },
+  "spell-effect-scope.label": {
+    "Minor / localized (touch, single object)": "Mínimo / localizado (toque, um único objeto)",
+    "Small area / short range (room, few meters)": "Área pequena / curto alcance (sala, poucos metros)",
+    "Medium distance / wider effect (street, hill)": "Distância média / efeito mais amplo (rua, colina)",
+    "Large distance / major area (town, city)": "Grande distância / área ampla (vila, cidade)",
+    "Extreme distance / affects region, realm, or dimension": "Distância extrema / afeta região, reino ou dimensão",
+    "World-altering / nearly impossible (other plane, planet)": "Altera o mundo / quase impossível (outro plano, planeta)"
+  }
+}

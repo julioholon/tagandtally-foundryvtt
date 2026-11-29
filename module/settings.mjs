@@ -18,6 +18,12 @@ export function registerSettings() {
     scope: "world", config: true, type: String, default: "fantasy",
     choices: { fantasy: "TAGANDTALLY.Theme.Fantasy", modern: "TAGANDTALLY.Theme.Modern", "monster-hunter": "TAGANDTALLY.Theme.MonsterHunter" }
   });
+  game.settings.register(SYSTEM_ID, "sparkLanguage", {
+    name: "TAGANDTALLY.Settings.SparkLanguage.Name",
+    hint: "TAGANDTALLY.Settings.SparkLanguage.Hint",
+    scope: "world", config: true, type: String, default: "en",
+    choices: { en: "English", "pt-BR": "Português (Brasil)" }
+  });
   game.settings.register(SYSTEM_ID, "soloVeil", {
     name: "TAGANDTALLY.Settings.SoloVeil.Name",
     hint: "TAGANDTALLY.Settings.SoloVeil.Hint",

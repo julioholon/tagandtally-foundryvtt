@@ -1,0 +1,29 @@
+{
+  "npc-approach-pathways": {
+    "Cold Call: Can you help me?": "Pedido inesperado: Pode me ajudar?",
+    "Ambush: I'm going to hurt you!": "Emboscada: Vou te machucar!",
+    "Debt Collector: You owe me!": "Cobrador: Você me deve!",
+    "Fan: Oh, hey, I know you!": "Fã: Ei, eu conheço você!",
+    "Warning: There's trouble ahead.": "Aviso: Tem problema à frente.",
+    "Mistaken Identity: I thought you were someone else.": "Engano: Achei que fosse outra pessoa."
+  },
+  "npc-interaction-drift": {
+    "Down 2 steps": "Desce 2 passos",
+    "Down 1 step": "Desce 1 passo",
+    "No change": "Sem mudança",
+    "Up 1 step": "Sobe 1 passo",
+    "Up 2 steps": "Sobe 2 passos"
+  },
+  "you-approach-pathways": {
+    "Offering Aid: Can I help you (the NPC) with something?": "Oferecer ajuda: Posso ajudar você (o NPC) com alguma coisa?",
+    "Trade: Do you have wares or goods to sell?": "Comércio: Você tem mercadorias para vender?",
+    "Streetwise: Have you heard any rumors?": "Malandragem: Ouviu algum boato?",
+    "Interrogation: Do you know anything about a specific topic?": "Interrogatório: Sabe alguma coisa sobre um assunto específico?",
+    "Eavesdropping: Listen in on a conversation.": "Escutar escondido: Ouvir uma conversa alheia.",
+    "Networking: Can you introduce me to ...?": "Contatos: Pode me apresentar a ...?",
+    "Intimidation: Try to forcibly make an NPC do something.": "Intimidação: Tentar forçar um NPC a fazer algo.",
+    "Contracting: I want to hire/consult with you.": "Contratação: Quero contratar/consultar você.",
+    "Restoration: Trying to get into their good graces.": "Reconciliação: Tentar voltar às boas graças.",
+    "Advisor: What would you do in ...?": "Conselho: O que você faria em ...?"
+  }
+}

@@ -20,10 +20,20 @@ export class SparkGenerator {
    */
   constructor({ theme = "fantasy", values = {} } = {}) {
     this.theme = theme;
+    /** English values: they name dependent tables (type-[type-option] -> type-warrior). */
     this.cache = new Map();
+    /** The same values as written, in the Sparks language. */
+    this.shown = new Map();
     this.rows = new Map();
     this.used = [];
-    for (const [k, v] of Object.entries(values)) if (v) { this.cache.set(k, String(v)); this.rows.set(k, { value: String(v) }); }
+    for (const [k, v] of Object.entries(values)) {
+      if (!v) continue;
+      // A preset may come in either language: cache it in English, show it in the Sparks language.
+      const source = String(sparkTables.toSource(String(v)));
+      this.cache.set(k, source);
+      this.shown.set(k, source === String(v) ? sparkTables.translate(k, source) : String(v));
+      this.rows.set(k, { value: String(v) });
+    }
   }
 
   static slug(value) {
@@ -54,7 +64,7 @@ export class SparkGenerator {
         const depTable = this.resolveName(dep);
         if (depTable) {
           const r = await this.rollTable(depTable, dep);
-          value = r?.value;
+          value = r?.english ?? r?.value; // dependent tables are named by the English value
         }
       }
       if (value === undefined) {
@@ -83,10 +93,17 @@ export class SparkGenerator {
   async rollTable(tableId, cacheKey) {
     const result = await sparkTables.roll(tableId);
     if (!result) return null;
-    // Rendered recursively: name patterns reference other tables.
-    result.value = await this.render(result.value);
-    if (cacheKey) { this.cache.set(cacheKey, result.value); this.rows.set(cacheKey, result.row); }
-    this.cache.set(tableId, result.value);
+    // Rendered recursively: name patterns reference other tables. A translated row is written in
+    // the Sparks language but cached in English, since English values name the dependent tables.
+    const english = result.english ?? result.value;
+    let source;
+    if (result.value === english) source = result.value = await this.render(english);
+    else if (english.includes("{")) source = result.value = await this.render(result.value);
+    else { source = english; result.value = await this.render(result.value); }
+    result.english = source;
+    if (cacheKey) { this.cache.set(cacheKey, source); this.shown.set(cacheKey, result.value); this.rows.set(cacheKey, result.row); }
+    this.cache.set(tableId, source);
+    this.shown.set(tableId, result.value);
     this.rows.set(tableId, result.row);
     this.used.push({ table: tableId, value: result.value, total: result.total });
     return result;
@@ -104,15 +121,15 @@ export class SparkGenerator {
       if (dot > 0) { field = ref.slice(dot + 1); ref = ref.slice(0, dot); }
 
       let value;
-      if (reuse && this.cache.has(ref) && !field) value = this.cache.get(ref);
-      else if (reuse && this.rows.has(ref) && field) value = this.readField(this.rows.get(ref), field);
+      if (reuse && this.cache.has(ref) && !field) value = this.shown.get(ref) ?? this.cache.get(ref);
+      else if (reuse && this.rows.has(ref) && field) value = sparkTables.translate(`${ref}.${field}`, this.readField(this.rows.get(ref), field));
       else {
         const logical = ref.includes("[") ? await this.resolveDependentName(ref) : ref;
         const tableId = this.resolveName(logical) ?? (sparkTables.has(logical) ? logical : null);
         if (!tableId) continue;
         const r = await this.rollTable(tableId, ref);
         if (!r) continue;
-        value = field ? this.readField(r.row, field) : r.value;
+        value = field ? sparkTables.translate(`${ref}.${field}`, this.readField(r.row, field)) : r.value;
       }
       if (value === undefined || value === null) continue;
       return this.applyMods(String(value), mods);
@@ -133,7 +150,12 @@ export class SparkGenerator {
         case "tag": value = `[${value}]`; break;
         case "lower": value = value.toLowerCase(); break;
         case "upper": value = value.toUpperCase(); break;
-        case "title": value = value.replace(/(^|[\s-])(\w)/g, (m, sep, c) => sep + c.toUpperCase()); break;
+        case "title": {
+          value = value.replace(/(^|[\s-])(\p{L})/gu, (m, sep, c) => sep + c.toUpperCase());
+          // Portuguese keeps its joining words lowercase in titles ("Lança do Abismo").
+          if (/^pt/.test(sparkTables.language)) value = value.replace(/(?<=\s)(De|Do|Da|Dos|Das|E|Em|No|Na|Nos|Nas|Com|Por|Pelo|Pela|O|A|Os|As|Ao|Aos|Um|Uma)(?=\s)/g, (w) => w.toLowerCase());
+          break;
+        }
         default: break;
       }
     }
@@ -186,9 +208,9 @@ export async function loadGeneratorDefs() {
   return generatorDefs;
 }
 
-/** Template for the current language (template_<lang>), falling back to English. */
+/** Template in the Sparks language (world setting) so the sentence matches its tables, falling back to English. */
 export function localizedTemplate(generator) {
-  const lang = globalThis.game?.i18n?.lang ?? "en";
+  const lang = sparkTables.language;
   return generator[`template_${lang}`] ?? generator.template;
 }
 
@@ -215,9 +237,12 @@ export async function generate(id, { theme = "fantasy", values = {} } = {}) {
   const generator = findGenerator(id);
   if (!generator) throw new Error(`Unknown generator ${id}`);
   const engine = new SparkGenerator({ theme, values });
-  const text = await engine.render(localizedTemplate(generator));
+  const text = sparkTables.polish(await engine.render(localizedTemplate(generator)));
+  for (const [k, v] of engine.shown) engine.shown.set(k, sparkTables.polish(v));
   return {
     text, html: SparkGenerator.toHTML(text), tags: SparkGenerator.extractTags(text),
-    name: SparkGenerator.extractName(text), generator, used: engine.used, values: Object.fromEntries(engine.cache)
+    name: SparkGenerator.extractName(text), generator, used: engine.used,
+    // values as written (Sparks language); sourceValues in English, for code that matches table rows.
+    values: Object.fromEntries(new Map([...engine.cache, ...engine.shown])), sourceValues: Object.fromEntries(engine.cache)
   };
 }

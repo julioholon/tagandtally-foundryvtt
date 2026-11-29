@@ -1,0 +1,74 @@
+{
+  "quest-objective-build": {
+    "A Place": "Uma Base",
+    "A Faction": "Uma Facção",
+    "An Artifact/Device": "Um Artefato/Dispositivo",
+    "A Relationship": "Uma Relação"
+  },
+  "quest-objective-collect": {
+    "Objects": "Objetos",
+    "Resources": "Recursos",
+    "Information": "Informações",
+    "Contacts": "Contatos"
+  },
+  "quest-objective-deliver": {
+    "A Person": "Uma Pessoa",
+    "An Object": "Um Objeto",
+    "A Message": "Uma Mensagem",
+    "A Creature": "Uma Criatura"
+  },
+  "quest-objective-destroy": {
+    "A Person": "Uma Pessoa",
+    "A Creature": "Uma Criatura",
+    "A Location": "Um Local",
+    "A Faction": "Uma Facção"
+  },
+  "quest-objective-explore": {
+    "The Region": "A Região",
+    "A Place": "Um Lugar",
+    "A Secret": "Um Segredo",
+    "A Phenomenon": "Um Fenômeno"
+  },
+  "quest-objective-find": {
+    "An Object": "Um Objeto",
+    "A Person": "Uma Pessoa",
+    "A Place": "Um Lugar",
+    "Information": "Informações"
+  },
+  "quest-objective-hunt": {
+    "A Person": "Uma Pessoa",
+    "A Faction": "Uma Facção",
+    "A Creature": "Uma Criatura",
+    "A Threat": "Uma Ameaça"
+  },
+  "quest-objective-infiltrate": {
+    "A Place": "Um Lugar",
+    "A Faction": "Uma Facção",
+    "An Operation": "Uma Operação",
+    "A System": "Um Sistema"
+  },
+  "quest-objective-influence": {
+    "A Person": "Uma Pessoa",
+    "A Faction": "Uma Facção",
+    "An Outcome": "Um Desfecho",
+    "A Relationship": "Uma Relação"
+  },
+  "quest-objective-investigate": {
+    "A Mystery": "Um Mistério",
+    "A Place": "Um Lugar",
+    "A Secret": "Um Segredo",
+    "A Phenomenon": "Um Fenômeno"
+  },
+  "quest-type": {
+    "Find": "Encontrar",
+    "Collect": "Coletar",
+    "Hunt": "Caçar",
+    "Investigate": "Investigar",
+    "Deliver": "Entregar",
+    "Destroy": "Destruir",
+    "Explore": "Explorar",
+    "Build": "Construir",
+    "Influence": "Influenciar",
+    "Infiltrate": "Infiltrar"
+  }
+}

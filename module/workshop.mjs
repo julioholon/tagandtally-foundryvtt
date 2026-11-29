@@ -261,10 +261,10 @@ export class WorkshopApp extends HandlebarsApplicationMixin(ApplicationV2) {
       const itemLevel = Math.clamp(level + (band === "successBut" ? -1 : band === "successAnd" ? 1 : 0), 1, 10);
       const row = randomResourceRow(f.type);
       const rarity = Number(f.rarity) || 1;
-      const name = row?.value ? String(row.value) : `${typeLabel} L${itemLevel}`;
+      const name = row?.value ? sparkTables.translate("resource", String(row.value)) : `${typeLabel} L${itemLevel}`;
       const [item] = await this.actor.createEmbeddedDocuments("Item", [{
         name, type: "gear", img: "icons/svg/item-bag.svg",
-        system: { gearType: "resource", kind: "functional", level: itemLevel, rarity, cost: Math.min(6, Math.max(0, Math.ceil(itemLevel / 2))), descriptor: row?.descriptor ?? "", subtype: typeLabel.toLowerCase(), special: row?.special ?? "", source: "resource" }
+        system: { gearType: "resource", kind: "functional", level: itemLevel, rarity, cost: Math.min(6, Math.max(0, Math.ceil(itemLevel / 2))), descriptor: sparkTables.translate("resource.descriptor", row?.descriptor ?? ""), subtype: typeLabel.toLowerCase(), special: sparkTables.translate("resource.special", row?.special ?? ""), source: "resource" }
       }]);
       lines.push(`<i class="fa-solid fa-leaf"></i> ${esc(W("Harvested", { name: item.name, level: itemLevel, rarity: game.i18n.localize(C.rarities[rarity].label) }))}`);
     }

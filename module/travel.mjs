@@ -24,6 +24,11 @@ export async function rollHexLevel(fromLevel) {
 
 /** Roll the table, or null when it is missing. Inline dice in the row ("`1d6+4` Room Dungeon") are rolled. */
 async function draw(name) {
+  return (await drawBoth(name))?.value ?? null;
+}
+
+/** The rolled row as written (Sparks language) and in English (rows are matched and tables named in English). */
+async function drawBoth(name) {
   if (!sparkTables.has(name) && !sparkTables.worldOverride(name)) return null;
   const r = await sparkTables.roll(name);
   if (!r) return null;
@@ -33,17 +38,17 @@ async function draw(name) {
     const roll = await new Roll(m[1]).evaluate();
     value = value.replace(m[0], String(Math.max(0, roll.total)));
   }
-  return value;
+  return { value, english: r.english ?? r.value };
 }
 
 /** A biome / district event sentence (verb adjective noun) for the terrain or district the party is in. */
 async function rollAreaEvent(mode, terrain) {
   if (mode === "urban") {
     let district = slug(terrain);
-    if (!district || !sparkTables.has(`district-${district}-noun`)) district = slug(await draw(theme() === "modern" ? "districts" : "fantasy-districts"));
+    if (!district || !sparkTables.has(`district-${district}-noun`)) district = slug((await drawBoth(theme() === "modern" ? "districts" : "fantasy-districts"))?.english);
     if (sparkTables.has(`district-${district}-noun`)) {
-      const parts = await Promise.all(["verb", "adjective", "noun"].map((k) => draw(`district-${district}-${k}`)));
-      return parts.filter(Boolean).join(" ");
+      const [verb, adjective, noun] = await Promise.all(["verb", "adjective", "noun"].map((k) => draw(`district-${district}-${k}`)));
+      return [verb, sparkTables.adjectiveNoun(adjective, noun)].filter(Boolean).join(" ");
     }
   }
   return rollDiscovery(terrain);
@@ -62,8 +67,9 @@ export async function rollHexField(mode, field, { fromLevel, terrain } = {}) {
   switch (field) {
     case "level": { const r = await rollHexLevel(fromLevel); return { value: r.level, detail: `${r.formula} = ${r.roll.total}` }; }
     case "event": {
-      const value = await draw(modern ? "modern-event-type" : "event-type");
-      if (!/biome\/district event/i.test(value ?? "")) return { value };
+      const r = await drawBoth(modern ? "modern-event-type" : "event-type");
+      const value = r?.value ?? null;
+      if (!/biome\/district event/i.test(r?.english ?? "")) return { value };
       const detail = await rollAreaEvent(mode, terrain);
       return { value: detail ? `${value}: ${detail}` : value };
     }
@@ -94,8 +100,8 @@ export async function rollHex({ mode = "wilderness", fromLevel, terrain = "" } =
 export async function rollDiscovery(terrain) {
   const t = slug(terrain);
   const prefix = theme() !== "modern" && TAGANDTALLY.travel.discoveryTerrains.includes(t) ? `discovery-${t}` : theme() === "modern" ? "modern-discovery" : "fantasy-discovery";
-  const parts = await Promise.all(["verb", "adjective", "noun"].map((k) => draw(`${prefix}-${k}`)));
-  return parts.filter(Boolean).join(" ");
+  const [verb, adjective, noun] = await Promise.all(["verb", "adjective", "noun"].map((k) => draw(`${prefix}-${k}`)));
+  return [verb, sparkTables.adjectiveNoun(adjective, noun)].filter(Boolean).join(" ");
 }
 
 /* -------------------------------- The app -------------------------------- */

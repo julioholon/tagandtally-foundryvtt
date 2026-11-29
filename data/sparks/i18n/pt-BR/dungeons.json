@@ -1,0 +1,27 @@
+{
+  "dungeon-contents": {
+    "Nothing": "Nada",
+    "Trap": "Armadilha",
+    "1d4 Level 3 Creatures": "1d4 Criaturas de Nível 3",
+    "Ally NPC": "NPC Aliado",
+    "Rival NPC": "NPC Rival",
+    "Trick/First Encounter": "Truque/Primeiro Encontro",
+    "Survivor": "Sobrevivente"
+  },
+  "dungeon-door": {
+    "Regular unlocked door": "Porta comum destrancada",
+    "Regular locked door": "Porta comum trancada",
+    "Trapped regular door": "Porta comum com armadilha",
+    "Reinforced unlocked door": "Porta reforçada destrancada",
+    "Reinforced locked door": "Porta reforçada trancada",
+    "Trapped reinforced door": "Porta reforçada com armadilha"
+  },
+  "dungeon-secrets": {
+    "Hidden Door": "Porta Oculta",
+    "Hidden Chest": "Baú Oculto",
+    "Hidden Room": "Sala Oculta",
+    "Nothing": "Nada",
+    "Dungeon Secret": "Segredo da Masmorra",
+    "World Secret": "Segredo do Mundo"
+  }
+}
