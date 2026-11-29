@@ -216,7 +216,7 @@ export async function inspireQuest(data) {
       sys.locationRevealed = false;
     } catch (err) { console.warn(`${SYSTEM_ID} | quest location not rolled`, err); }
   }
-  const spark = [verb, adjective, noun].filter(Boolean).join(" ");
+  const spark = [verb, sparkTables.adjectiveNoun(adjective, noun)].filter(Boolean).join(" ");
   if (spark || emotion) {
     const line = `<p><strong>${game.i18n.localize("TAGANDTALLY.Quest.Inspiration")}:</strong> ${foundry.utils.escapeHTML(spark)}${emotion ? ` <em>(${foundry.utils.escapeHTML(emotion)})</em>` : ""}</p>`;
     sys.description = `${sys.description ?? ""}${line}`;

@@ -63,6 +63,14 @@ class SparkTableStore {
     try { return game.settings.get(SYSTEM_ID, "sparkLanguage") || "en"; } catch { return "en"; }
   }
 
+  /** Languages that put the adjective after the noun ("livro-razão oculto"). */
+  get adjectiveAfterNoun() { return /^(pt|es|fr|it)/.test(this.language); }
+
+  /** "adjective noun" in the Sparks language's word order. */
+  adjectiveNoun(adjective, noun) {
+    return (this.adjectiveAfterNoun ? [noun, adjective] : [adjective, noun]).filter(Boolean).join(" ");
+  }
+
   /** A table row in the Sparks language; untranslated rows stay in English. */
   translate(table, text) {
     if (!text || this.language === "en") return text;

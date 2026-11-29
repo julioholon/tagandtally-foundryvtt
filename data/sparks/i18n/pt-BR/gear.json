@@ -1,12 +1,12 @@
 {
   "damage-type": {
-    "Physical": "",
-    "Psychic": "",
-    "Elemental": "",
-    "Necrotic": "",
-    "Radiant": "",
-    "Shadow": "",
-    "Chaos": "",
-    "Toxic": ""
+    "Physical": "Físico",
+    "Psychic": "Psíquico",
+    "Elemental": "Elemental",
+    "Necrotic": "Necrótico",
+    "Radiant": "Radiante",
+    "Shadow": "Sombra",
+    "Chaos": "Caos",
+    "Toxic": "Tóxico"
   }
 }

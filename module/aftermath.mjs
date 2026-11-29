@@ -176,7 +176,7 @@ async function tagKind(kind, actor, named = "") {
     else if (def.table) name = plain((await sparkTables.roll(def.table))?.value);
     else {
       const [adjective, noun] = await Promise.all(["inspiration-adjective", "inspiration-noun"].map(async (t) => plain((await sparkTables.roll(t))?.value)));
-      name = `${adjective} ${noun}`.trim().toLowerCase().replace(/^./, (c) => c.toUpperCase());
+      name = sparkTables.adjectiveNoun(adjective, noun).trim().toLowerCase().replace(/^./, (c) => c.toUpperCase());
     }
     if (!name) continue;
     const existing = actor.items.find((x) => x.type === "tag" && x.system.tagType === def.tagType && x.name.toLowerCase() === name.toLowerCase());
