@@ -122,14 +122,14 @@ export class SparkGenerator {
 
       let value;
       if (reuse && this.cache.has(ref) && !field) value = this.shown.get(ref) ?? this.cache.get(ref);
-      else if (reuse && this.rows.has(ref) && field) value = this.readField(this.rows.get(ref), field);
+      else if (reuse && this.rows.has(ref) && field) value = sparkTables.translate(`${ref}.${field}`, this.readField(this.rows.get(ref), field));
       else {
         const logical = ref.includes("[") ? await this.resolveDependentName(ref) : ref;
         const tableId = this.resolveName(logical) ?? (sparkTables.has(logical) ? logical : null);
         if (!tableId) continue;
         const r = await this.rollTable(tableId, ref);
         if (!r) continue;
-        value = field ? this.readField(r.row, field) : r.value;
+        value = field ? sparkTables.translate(`${ref}.${field}`, this.readField(r.row, field)) : r.value;
       }
       if (value === undefined || value === null) continue;
       return this.applyMods(String(value), mods);

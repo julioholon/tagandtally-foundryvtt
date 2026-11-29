@@ -18,6 +18,12 @@
 - Portuguese word order and joins: quest tasks and reputation tags put the adjective after the noun,
   and pieces joined across tables are contracted (de + o = do, em + a = na, por + o = pelo).
 - What was already rolled keeps its language: reroll a field (dice icon) to get it in Portuguese.
+- Phase 2 translation (draft): gear (weapons, armour, items, traps, consumables), wounds, spells,
+  places (location, lair, room, dungeon) and hex / urban / dungeon exploration (another 1,818 entries).
+  Spell keys, armour weight, travel events and districts are still read from the English rows.
+- Portuguese order: the noun comes before the adjective in the NPC, creature and type sentences
+  ("Contrabandista Anão engenhoso", "Morto-vivo Devoto Mutável") and, with a Portuguese interface,
+  in the NPC, character and faction sheet headlines. Adjectives that change with gender read "(a)".
 - Portuguese terminology: "NPC" stays "NPC" (no more "PdM" / "PNJ"), and Insight is "Intuição",
   in the interface and the tables.
 
