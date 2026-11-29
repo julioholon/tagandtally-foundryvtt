@@ -27,6 +27,7 @@ export async function startCampaign() {
   if (!game.user.isGM) return ui.notifications.warn(game.i18n.localize("TAGANDTALLY.Downtime.GmOnly"));
   const ongoing = currentCampaign();
   const themes = Object.entries(game.settings.settings.get(`${SYSTEM_ID}.sparkTheme`).choices).map(([v, l]) => `<option value="${v}" ${v === game.settings.get(SYSTEM_ID, "sparkTheme") ? "selected" : ""}>${game.i18n.localize(l)}</option>`).join("");
+  const languages = Object.entries(game.settings.settings.get(`${SYSTEM_ID}.sparkLanguage`).choices).map(([v, l]) => `<option value="${v}" ${v === game.settings.get(SYSTEM_ID, "sparkLanguage") ? "selected" : ""}>${l}</option>`).join("");
   const row = (label, field) => `<div class="form-group"><label>${label}</label><div class="form-fields">${field}</div></div>`;
   const check = (name, label, on = true) => `<label class="tt-toggle"><input type="checkbox" name="${name}" ${on ? "checked" : ""} /> <span>${label}</span></label>`;
   const now = calendarNow();
@@ -35,6 +36,7 @@ export async function startCampaign() {
     ${ongoing ? `<p class="notification warning">${L("OngoingWarning", { name: esc(ongoing.name) })}</p>` : ""}
     ${row(L("Name"), `<input type="text" name="name" placeholder="${L("NamePlaceholder")}" autofocus />`)}
     ${row(L("Theme"), `<select name="theme">${themes}</select>`)}
+    ${row(L("Language"), `<select name="language" title="${L("LanguageHint")}">${languages}</select>`)}
     ${row(L("Characters"), `<input type="number" name="characters" value="1" min="0" max="4" />`)}
     ${dateRow}
     <fieldset class="tt-campaign-steps"><legend>${L("Steps")}</legend>
@@ -47,7 +49,7 @@ export async function startCampaign() {
   const data = await DialogV2.prompt({
     window: { title: L("Title"), icon: "fa-solid fa-flag-checkered" }, classes: ["tagandtally", "tt-campaign-dialog"], position: { width: 520 },
     content,
-    ok: { label: L("Start"), icon: "fa-solid fa-check", callback: (ev, button) => { const f = button.form.elements; return { name: f.name.value.trim(), theme: f.theme.value, characters: Number(f.characters.value) || 0, chronicle: f.chronicle.checked, prophecy: f.prophecy.checked, scene: f.scene.checked, quest: f.quest.checked, date: now ? { year: Number(f.year.value), month: Number(f.month.value) - 1, day: Number(f.day.value) - 1, hour: Number(f.hour.value) || 0, minute: 0 } : null }; } },
+    ok: { label: L("Start"), icon: "fa-solid fa-check", callback: (ev, button) => { const f = button.form.elements; return { name: f.name.value.trim(), theme: f.theme.value, language: f.language.value, characters: Number(f.characters.value) || 0, chronicle: f.chronicle.checked, prophecy: f.prophecy.checked, scene: f.scene.checked, quest: f.quest.checked, date: now ? { year: Number(f.year.value), month: Number(f.month.value) - 1, day: Number(f.day.value) - 1, hour: Number(f.hour.value) || 0, minute: 0 } : null }; } },
     rejectClose: false
   });
   if (!data) return null;
@@ -72,9 +74,10 @@ export async function cleanupCampaign(campaign) {
   await game.settings.set(SYSTEM_ID, "campaign", {});
 }
 
-export async function runCampaignStart({ name = "", theme = "fantasy", characters = 1, chronicle = true, prophecy = true, scene = true, quest = true, date = null } = {}) {
+export async function runCampaignStart({ name = "", theme = "fantasy", language = null, characters = 1, chronicle = true, prophecy = true, scene = true, quest = true, date = null } = {}) {
   const done = [];
   await game.settings.set(SYSTEM_ID, "sparkTheme", theme);
+  if (language) await game.settings.set(SYSTEM_ID, "sparkLanguage", language);
   const { GameLoopApp } = await import("./game-loop.mjs");
   const { PartyOverview } = await import("./integrations/party.mjs");
   // A fresh start: day 1, no scene history (the loop's scene number restarts too).

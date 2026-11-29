@@ -1,0 +1,144 @@
+{
+  "scene-complication": {
+    "throws a wrench into your plan": "",
+    "draws new attention or danger": "",
+    "entangles you with someone unexpected": "",
+    "changes the stakes dramatically": "",
+    "forces you to improvise fast": "",
+    "delays what felt inevitable": ""
+  },
+  "scene-confrontation": {
+    "forces a hard decision": "",
+    "escalates beyond control": "",
+    "tests your resolve or principles": "",
+    "flips the power dynamic": "",
+    "reveals an unexpected truth": "",
+    "leaves scars—physical or emotional": ""
+  },
+  "scene-connection": {
+    "deepens a bond": "",
+    "exposes a fracture in trust": "",
+    "sparks something new and uncertain": "",
+    "tests loyalty or affection": "",
+    "offers healing or forgiveness": "",
+    "puts everything at risk emotionally": ""
+  },
+  "scene-descriptor": {
+    "Tense": "",
+    "Quiet": "",
+    "Chaotic": "",
+    "Melancholy": "",
+    "Urgent": "",
+    "Stark": "",
+    "Dreamlike": "",
+    "Grim": "",
+    "Surreal": "",
+    "Wistful": "",
+    "Heated": "",
+    "Bleak": "",
+    "Hopeful": "",
+    "Conflicted": "",
+    "Gritty": "",
+    "Haunting": "",
+    "Brutal": "",
+    "Mysterious": "",
+    "Isolated": "",
+    "Joyful": "",
+    "Foreboding": "",
+    "Twisted": "",
+    "Unsettling": "",
+    "Fleeting": "",
+    "Reverent": "",
+    "Personal": "",
+    "Cryptic": "",
+    "Claustrophobic": "",
+    "Disorienting": "",
+    "Poetic": "",
+    "Ominous": "",
+    "Bittersweet": "",
+    "Triumphant": "",
+    "Raw": "",
+    "Cold": "",
+    "Hollow": ""
+  },
+  "scene-discovery": {
+    "shifts what you thought you knew": "",
+    "reveals a hidden path or opportunity": "",
+    "raises more questions than answers": "",
+    "exposes a secret long buried": "",
+    "uncovers a vital insight": "",
+    "changes how you see someone or something": ""
+  },
+  "scene-flashback": {
+    "reopens an old wound": "",
+    "explains a present behavior": "",
+    "uncovers a long-held secret": "",
+    "mirrors your current situation": "",
+    "alters how you remember things": "",
+    "ties you to something unresolved": ""
+  },
+  "scene-preparation": {
+    "reveals doubt beneath your confidence": "",
+    "grants an unexpected advantage": "",
+    "exposes a flaw in the plan": "",
+    "builds tension before the storm": "",
+    "reinforces your focus or drive": "",
+    "costs you something to be ready": ""
+  },
+  "scene-reflection": {
+    "reframes a past event": "",
+    "reveals internal conflict": "",
+    "strengthens your sense of purpose": "",
+    "confronts you with regret": "",
+    "brings clarity through memory": "",
+    "leaves you changed in subtle ways": ""
+  },
+  "scene-transition": {
+    "marks the end of something important": "",
+    "shifts the environment or setting": "",
+    "tests what you're willing to carry forward": "",
+    "reveals a crossroads or fork in the path": "",
+    "interrupts something mid-motion": "",
+    "offers a moment of breath before the plunge": ""
+  },
+  "scene-type": {
+    "Confrontation": "",
+    "Discovery": "",
+    "Connection": "",
+    "Reflection": "",
+    "Transition": "",
+    "Complication": "",
+    "Flashback": "",
+    "Preparation": ""
+  },
+  "season": {
+    "Spring": "",
+    "Summer": "",
+    "Fall": "",
+    "Winter": "",
+    "Natural Disaster": "",
+    "Artificial Disaster": ""
+  },
+  "time-of-day": {
+    "Dawn": "",
+    "Dusk": "",
+    "Midnight": "",
+    "Highnoon": "",
+    "Twilight": "",
+    "Morning": "",
+    "Afternoon": "",
+    "Late Night": ""
+  },
+  "weather": {
+    "Clear skies": "",
+    "Light clouds": "",
+    "Strong winds": "",
+    "Overcast": "",
+    "Light rain or drizzle": "",
+    "Heavy rain": "",
+    "Thunderstorm": "",
+    "Foggy": "",
+    "Extreme heat": "",
+    "Sudden cold snap": ""
+  }
+}

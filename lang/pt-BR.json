@@ -582,6 +582,10 @@
       "LoopChronicle": {
         "Name": "O Ciclo de jogo escreve uma Crônica",
         "Hint": "Cada cena encerrada vira uma página do diário Crônica da campanha (intenção, riscos, missão e as ações feitas)."
+      },
+      "SparkLanguage": {
+        "Name": "Idioma do Sparks",
+        "Hint": "O idioma em que as tabelas aleatórias e as frases geradas são escritas, para todos no mundo. Tabelas ainda sem tradução continuam em inglês. O que já foi rolado mantém o idioma: role o campo de novo (ícone de dado) para obtê-lo no novo idioma."
       }
     },
     "Welcome": {
@@ -1509,7 +1513,9 @@
       "Hour": "Hora",
       "OngoingWarning": "Há uma campanha em andamento: {name}. Começar outra apaga os diários dela (Crônica, profecia) e zera o Ciclo de jogo. Os atores ficam.",
       "CleanupConfirm": "Apagar os diários de \"{name}\" e zerar o Ciclo de jogo antes de começar? Os atores não são removidos.",
-      "DoneDate": "Calendário ajustado para {date}"
+      "DoneDate": "Calendário ajustado para {date}",
+      "Language": "Idioma do Sparks",
+      "LanguageHint": "Idioma das tabelas roladas e das frases (configuração do mundo)"
     },
     "Build": {
       "Species": "Construtor de espécie",

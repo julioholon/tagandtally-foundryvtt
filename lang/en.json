@@ -582,6 +582,10 @@
       "LoopChronicle": {
         "Name": "Game loop writes a Chronicle",
         "Hint": "Every closed scene becomes a page of the Campaign Chronicle journal (intent, stakes, quest and the actions taken)."
+      },
+      "SparkLanguage": {
+        "Name": "Sparks language",
+        "Hint": "The language random tables and generated sentences are written in, for everyone in the world. Tables without a translation stay in English. What was already rolled keeps its language: reroll a field (dice icon) to get it in the new one."
       }
     },
     "Welcome": {
@@ -1509,7 +1513,9 @@
       "Hour": "Hour",
       "OngoingWarning": "A campaign is ongoing: {name}. Starting a new one deletes its journals (Chronicle, prophecy) and resets the Game loop. Actors are kept.",
       "CleanupConfirm": "Delete the journals of \"{name}\" and reset the Game loop before starting? Actors are not removed.",
-      "DoneDate": "Calendar set to {date}"
+      "DoneDate": "Calendar set to {date}",
+      "Language": "Sparks language",
+      "LanguageHint": "Language of the rolled tables and sentences (world setting)"
     },
     "Build": {
       "Species": "Species builder",

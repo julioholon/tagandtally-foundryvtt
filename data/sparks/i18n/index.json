@@ -1,0 +1,14 @@
+{
+  "pt-BR": [
+    "character.json",
+    "creature.json",
+    "gear.json",
+    "inspiration.json",
+    "lore.json",
+    "quest.json",
+    "resolution.json",
+    "scene.json",
+    "settings/fantasy/npc.json",
+    "wounds.json"
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "quest-objective-build": {
+    "A Place": "",
+    "A Faction": "",
+    "An Artifact/Device": "",
+    "A Relationship": ""
+  },
+  "quest-objective-collect": {
+    "Objects": "",
+    "Resources": "",
+    "Information": "",
+    "Contacts": ""
+  },
+  "quest-objective-deliver": {
+    "A Person": "",
+    "An Object": "",
+    "A Message": "",
+    "A Creature": ""
+  },
+  "quest-objective-destroy": {
+    "A Person": "",
+    "A Creature": "",
+    "A Location": "",
+    "A Faction": ""
+  },
+  "quest-objective-explore": {
+    "The Region": "",
+    "A Place": "",
+    "A Secret": "",
+    "A Phenomenon": ""
+  },
+  "quest-objective-find": {
+    "An Object": "",
+    "A Person": "",
+    "A Place": "",
+    "Information": ""
+  },
+  "quest-objective-hunt": {
+    "A Person": "",
+    "A Faction": "",
+    "A Creature": "",
+    "A Threat": ""
+  },
+  "quest-objective-infiltrate": {
+    "A Place": "",
+    "A Faction": "",
+    "An Operation": "",
+    "A System": ""
+  },
+  "quest-objective-influence": {
+    "A Person": "",
+    "A Faction": "",
+    "An Outcome": "",
+    "A Relationship": ""
+  },
+  "quest-objective-investigate": {
+    "A Mystery": "",
+    "A Place": "",
+    "A Secret": "",
+    "A Phenomenon": ""
+  },
+  "quest-type": {
+    "Find": "",
+    "Collect": "",
+    "Hunt": "",
+    "Investigate": "",
+    "Deliver": "",
+    "Destroy": "",
+    "Explore": "",
+    "Build": "",
+    "Influence": "",
+    "Infiltrate": ""
+  }
+}

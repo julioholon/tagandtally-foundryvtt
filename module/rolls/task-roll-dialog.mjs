@@ -125,7 +125,7 @@ export class TaskRollDialog extends HandlebarsApplicationMixin(ApplicationV2) {
       mode: this.rollState.selection[i.id] ?? "", ignored: ignoredIds.has(i.id)
     }));
     const levels = Object.entries(TAGANDTALLY.levels).map(([v, label]) => ({ value: Number(v), label: `${v}: ${game.i18n.localize(label)} (DC ${3 * v})`, selected: Number(v) === Number(this.rollState.level) }));
-    const rollTypes = sparkTables.resolutionTypes.filter((t) => !["yes no"].includes(t.id)).map((t) => ({ ...t, selected: t.id === this.rollState.rollType }));
+    const rollTypes = sparkTables.resolutionTypes.filter((t) => !["yes no"].includes(t.id)).map((t) => ({ ...t, label: sparkTables.resolutionLabel(t.id), selected: t.id === this.rollState.rollType }));
     return {
       actor: this.actor, state: this.rollState, tags, gear, levels, rollTypes, calc,
       fixedEases: this.fixedEases, fixedHinders: this.fixedHinders,
