@@ -21,6 +21,13 @@
 - Phase 2 translation (draft): gear (weapons, armour, items, traps, consumables), wounds, spells,
   places (location, lair, room, dungeon) and hex / urban / dungeon exploration (another 1,818 entries).
   Spell keys, armour weight, travel events and districts are still read from the English rows.
+- Phase 3 translation (draft): character appearance, species builder, life stages, names built from
+  words (factions, dungeons, lairs, spells, creatures, noun first), creature attacks, NPC interaction
+  tables, the Workshop resource catalogue (harvested items get Portuguese names), the tarot deck
+  (traditional Brazilian card names), the keyword list, and the modern and monster-hunter themes.
+  Every Sparks table now has a pt-BR translation (7,902 entries); personal names stay as they are.
+- Portuguese titles keep joining words lowercase ("Lança do Abismo"); a word repeated where two
+  tables meet is collapsed ("em em" -> "em").
 - Portuguese order: the noun comes before the adjective in the NPC, creature and type sentences
   ("Contrabandista Anão engenhoso", "Morto-vivo Devoto Mutável") and, with a Portuguese interface,
   in the NPC, character and faction sheet headlines. Adjectives that change with gender read "(a)".

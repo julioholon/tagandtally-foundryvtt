@@ -75,6 +75,8 @@ class SparkTableStore {
   polish(text) {
     if (typeof text !== "string" || !/^pt/.test(this.language)) return text;
     const join = { de: { o: "do", a: "da", os: "dos", as: "das", um: "de um", uma: "de uma" }, em: { o: "no", a: "na", os: "nos", as: "nas" }, por: { o: "pelo", a: "pela", os: "pelos", as: "pelas" }, a: { o: "ao", os: "aos" } };
+    // Two pieces that both carry the joining word: "transformando em em busca" -> "em".
+    text = text.replace(/\b(em|de|do|da|a|o|com|por|que|para)(\s*\]?\s*\[?\s*)\1\b/gi, (m, w, gap) => (/[\[\]]/.test(gap) ? m : w));
     // "em [o quadril]" -> "no [quadril]": the article moves out of the tag into the contraction.
     text = text.replace(/\b(de|em|por|a)\s+\[(o|a|os|as)\s+/gi, (m, prep, art) => {
       const out = join[prep.toLowerCase()]?.[art.toLowerCase()];
