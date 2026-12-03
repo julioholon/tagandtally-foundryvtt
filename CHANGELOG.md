@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.14.3 (2026-12-03)
+
+- Tarot in Portuguese, noun before adjective: the Prophecy's opposition ("Um(a) [Guerreiro]
+  [independente] que ...") and finale ("[Defender] o(a) [Mercador] [Sussurrante] ...") verses, the
+  prophecy's name ("Profecia do Guerreiro independente"), its first grand quest ("Desmascarar o(a)
+  Guerreiro independente"), and the tarot character sentence, which also says "que" instead of "who".
+- Release workflow: each release is also registered on foundryvtt.com (Package Release API, needs the
+  FOUNDRY_RELEASE_TOKEN repository secret); the workflow file no longer reads a secret in a step's `if:`,
+  which GitHub rejected.
+
 ## 0.14.2 (2026-11-30)
 
 - Character sheet header: with a Portuguese interface the editable sentence reads noun first, like the
