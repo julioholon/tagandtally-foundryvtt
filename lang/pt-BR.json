@@ -1474,10 +1474,10 @@
         "finale": "Como tudo termina"
       },
       "VerseLine": {
-        "opposition": "Um(a) {descriptor} {type} que {does} se ergue contra vocês.",
+        "opposition": "Um(a) {type} {descriptor} que {does} se ergue contra vocês.",
         "escalation": "{emotion} e {motivation}, sua sombra se espalha.",
         "trigger": "Quando {environment}, {complication}.",
-        "finale": "{verb} o(a) {adjective} {noun} para alcançar {benefit}."
+        "finale": "{verb} o(a) {noun} {adjective} para alcançar {benefit}."
       },
       "Bit": {
         "descriptor": "Descritor",
@@ -1493,7 +1493,7 @@
         "benefit": "Benefício"
       },
       "VerseQuest": {
-        "opposition": "Desmascarar o(a) {descriptor} {type}",
+        "opposition": "Desmascarar o(a) {type} {descriptor}",
         "escalation": "Impedir a escalada",
         "trigger": "Deter o gatilho",
         "finale": "Alcançar o desfecho"

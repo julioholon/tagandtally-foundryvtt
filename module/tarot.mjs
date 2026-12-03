@@ -1,6 +1,7 @@
 import { TAGANDTALLY, SYSTEM_ID } from "./config.mjs";
 import { SparkGenerator } from "./sparks/engine.mjs";
 import { sparkTables } from "./sparks/tables.mjs";
+import { nounFirst, word } from "./data/shared.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin, DialogV2 } = foundry.applications.api;
 
@@ -132,7 +133,7 @@ export class TarotApp extends HandlebarsApplicationMixin(ApplicationV2) {
 
   static prophecyName(verses) {
     const opp = verses.find((v) => v.id === "opposition")?.bits ?? {};
-    return L("ProphecyName", { word: `${opp.descriptor ?? ""} ${opp.type ?? ""}`.trim() });
+    return L("ProphecyName", { word: sparkTables.adjectiveNoun(opp.descriptor ?? "", opp.type ?? "").trim() });
   }
 
   /** The four grand quests the prophecy implies, as quest item data. */
@@ -160,7 +161,7 @@ export class TarotApp extends HandlebarsApplicationMixin(ApplicationV2) {
     })) : [];
     return {
       kind: spread?.kind ?? "", cards, sentence, verses,
-      sentenceText: sentence ? `[${sentence.descriptor}] [${sentence.type}] who [${sentence.specialty}]` : "",
+      sentenceText: sentence ? `${nounFirst() ? `[${sentence.type}] [${sentence.descriptor}]` : `[${sentence.descriptor}] [${sentence.type}]`} ${word("Who", "who")} [${sentence.specialty}]` : "",
       isProphecy: spread?.kind === "prophecy", isSentence: spread?.kind === "sentence", isGM: game.user.isGM
     };
   }
