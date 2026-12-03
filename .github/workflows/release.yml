@@ -18,6 +18,9 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
+    # Secrets cannot be read in an `if:`; the token goes through the job's environment instead.
+    env:
+      FOUNDRY_RELEASE_TOKEN: ${{ secrets.FOUNDRY_RELEASE_TOKEN }}
     steps:
       - uses: actions/checkout@v4
 
@@ -74,9 +77,8 @@ jobs:
       # The versioned manifest URL is required (the "latest" one is refused); a dry run
       # validates first so a bad payload never half-publishes.
       - name: Publish to foundryvtt.com
-        if: ${{ secrets.FOUNDRY_RELEASE_TOKEN != '' }}
+        if: ${{ env.FOUNDRY_RELEASE_TOKEN != '' }}
         env:
-          FOUNDRY_RELEASE_TOKEN: ${{ secrets.FOUNDRY_RELEASE_TOKEN }}
           VERSION: ${{ steps.version.outputs.version }}
           REPO: ${{ github.repository }}
         run: |
