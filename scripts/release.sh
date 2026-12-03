@@ -40,7 +40,7 @@ if [ "$WATCH" = 1 ] && command -v gh >/dev/null; then
   sleep 5
   RUN_ID="$(gh run list --workflow=release.yml --event=push --limit 10 --json databaseId,headBranch -q ".[] | select(.headBranch==\"v$VERSION\") | .databaseId" | head -n1)"
   if [ -n "$RUN_ID" ]; then
-    gh run watch "$RUN_ID" --exit-status && echo "Release v$VERSION published: $(gh release view "v$VERSION" --json url -q .url)"
+    gh run watch "$RUN_ID" --exit-status && echo "Release v$VERSION published: $(gh release view "v$VERSION" --json url -q .url) (and sent to foundryvtt.com when FOUNDRY_RELEASE_TOKEN is set)"
   else
     echo "Could not find the workflow run yet; check: gh run list --workflow=release.yml"
   fi

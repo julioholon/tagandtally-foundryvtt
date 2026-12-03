@@ -165,7 +165,11 @@ and `CHANGELOG.md`, commits, tags `v0.3.0`, pushes branch and tag, and watches t
 Action until the release is published (`--no-watch` to skip). Then update the system from
 Foundry's setup screen. Edit, reload Foundry. `node --check` the modules and run
 `scripts/sync-sparks.sh [vault-path]` to refresh table data. Releases are built by the
-GitHub Action on a `v*` tag.
+GitHub Action on a `v*` tag, which also registers the version on foundryvtt.com through the
+[Package Release API](https://foundryvtt.com/article/package-release-api/) when the repository
+secret `FOUNDRY_RELEASE_TOKEN` holds the package's release token (the "Package Release Token"
+field on the package's edit page; refreshing it there revokes the old one). The step runs a
+dry run first and is skipped when the secret is missing.
 
 ## License and attribution
 

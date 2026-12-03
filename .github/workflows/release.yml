@@ -68,3 +68,45 @@ jobs:
           files: |
             system.json
             tagandtally.zip
+
+      # Tell foundryvtt.com about the new version (Package Release API). Needs the repository
+      # secret FOUNDRY_RELEASE_TOKEN: the "Package Release Token" on the package's edit page.
+      # The versioned manifest URL is required (the "latest" one is refused); a dry run
+      # validates first so a bad payload never half-publishes.
+      - name: Publish to foundryvtt.com
+        if: ${{ secrets.FOUNDRY_RELEASE_TOKEN != '' }}
+        env:
+          FOUNDRY_RELEASE_TOKEN: ${{ secrets.FOUNDRY_RELEASE_TOKEN }}
+          VERSION: ${{ steps.version.outputs.version }}
+          REPO: ${{ github.repository }}
+        run: |
+          python3 - <<'PY'
+          import json, os, sys, time, urllib.request, urllib.error
+          version, repo, token = os.environ["VERSION"], os.environ["REPO"], os.environ["FOUNDRY_RELEASE_TOKEN"]
+          manifest = json.load(open("system.json"))
+          compat = manifest.get("compatibility", {})
+          body = {
+              "id": manifest["id"],
+              "release": {
+                  "version": version,
+                  "manifest": f"https://github.com/{repo}/releases/download/v{version}/system.json",
+                  "notes": f"https://github.com/{repo}/releases/tag/v{version}",
+                  "compatibility": {k: str(compat[k]) for k in ("minimum", "verified", "maximum") if compat.get(k)}
+              }
+          }
+          def post(payload):
+              req = urllib.request.Request("https://foundryvtt.com/_api/packages/release_version/", data=json.dumps(payload).encode(), method="POST",
+                                           headers={"Content-Type": "application/json", "Authorization": token})
+              for attempt in range(3):
+                  try:
+                      with urllib.request.urlopen(req) as r: return r.status, json.loads(r.read() or b"{}")
+                  except urllib.error.HTTPError as e:
+                      text = e.read().decode(errors="replace")
+                      if e.code == 429 and attempt < 2:
+                          wait = int(e.headers.get("Retry-After", "60")); print(f"rate limited, waiting {wait}s"); time.sleep(wait); continue
+                      return e.code, text
+          for dry in (True, False):
+              status, resp = post({**body, "dry-run": True} if dry else body)
+              print(("dry run" if dry else "release"), status, resp)
+              if status != 200: sys.exit(1)
+          PY
