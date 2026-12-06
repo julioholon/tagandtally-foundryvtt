@@ -120,12 +120,12 @@
       "Species": "Espécie",
       "Type": "Tipo",
       "Specialty": "Especialidade",
-      "Skill": "Perícia / Habilidade",
+      "Skill": "Perícia",
       "Background": "Antecedente",
       "Trait": "Traço",
       "Occupation": "Ocupação",
       "Experience": "Experiência",
-      "Flaw": "Defeito / Fraqueza",
+      "Flaw": "Fraqueza",
       "Reputation": "Reputação",
       "Condition": "Condição",
       "Scene": "Cena",
@@ -147,7 +147,8 @@
       "Empty": "Nenhuma tag ainda. Adicione perícias, antecedentes, defeitos e condições.",
       "RollTemporary": "Teste de cena: role um dado, par remove a tag",
       "TemporaryCleared": "{name} se desfaz.",
-      "TemporaryStays": "{name} persiste por mais uma cena."
+      "TemporaryStays": "{name} persiste por mais uma cena.",
+      "RollRandom": "Trocar por uma aleatória deste tipo"
     },
     "Roll": {
       "Task": "Rolagem de tarefa",

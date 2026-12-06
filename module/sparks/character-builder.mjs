@@ -64,6 +64,17 @@ async function rollUnique(logical, used, t) {
   return plain(await engine.render(`{${logical}}`));
 }
 
+/** A tag name from its table; "reputation" is an inspiration adjective + noun in the Sparks word order. */
+async function rollTagName(table, used, t) {
+  if (table !== "reputation") return rollUnique(table, used, t);
+  for (let i = 0; i < 6; i++) {
+    const [adjective, noun] = await Promise.all(["inspiration-adjective", "inspiration-noun"].map(async (n) => plain((await sparkTables.roll(n))?.value)));
+    const name = sparkTables.adjectiveNoun(adjective, noun).trim().replace(/^./, (c) => c.toUpperCase());
+    if (name && !used.has(name.toLowerCase())) { used.add(name.toLowerCase()); return name; }
+  }
+  return "";
+}
+
 /**
  * Replace the actor's content with a complete random character.
  * @param {Actor} actor
@@ -145,12 +156,14 @@ export async function rerollSlot(actor, slot) {
 
 /** Reroll a tag/gear/quest created by the builder, using its recorded source table. */
 export async function rerollItem(item) {
-  const source = item.system.source;
+  // A tag without a recorded table rolls from its type's table (manual tags too).
+  const source = item.type === "tag" ? item.system.rollTable : item.system.source;
   if (!source) return item;
   const actor = item.actor;
   if (item.type === "tag") {
     const used = new Set(actor?.items.filter((i) => i.type === "tag").map((i) => i.name.toLowerCase()) ?? [item.name.toLowerCase()]);
-    const name = await rollUnique(source, used, theme());
+    const name = await rollTagName(source, used, theme());
+    if (!name) return item;
     await item.update({ name });
     // Umbrella tags also live in the sentence.
     if (actor && TAGANDTALLY.umbrellaTagTypes.includes(item.system.tagType)) await actor.update({ [`system.sentence.${item.system.tagType}`]: name }, { ttSentenceSync: false });
@@ -169,8 +182,10 @@ export async function rerollItem(item) {
 
 /** Add one random tag of a given spec to a life stage. */
 export async function addRandomStageTag(actor, stage, tagType = "skill") {
-  const spec = LIFE_STAGE_PLAN[stage]?.find((s) => s.tagType === tagType) ?? { tagType, table: tagType === "flaw" ? "life-flaw" : tagType === "occupation" ? "life-occupation" : tagType === "trait" ? "life-trait" : tagType === "background" ? `life-background-${stage === "youngAdult" ? "young-adult" : stage}` : "life-skill" };
+  const spec = LIFE_STAGE_PLAN[stage]?.find((s) => s.tagType === tagType) ?? { tagType, table: TAGANDTALLY.tagTableFor(tagType, stage) };
+  if (!spec.table) return null;
   const used = new Set(actor.items.filter((i) => i.type === "tag").map((i) => i.name.toLowerCase()));
-  const name = await rollUnique(spec.table, used, theme());
+  const name = await rollTagName(spec.table, used, theme());
+  if (!name) return null;
   return actor.createEmbeddedDocuments("Item", [{ name, type: "tag", system: { tagType: spec.tagType, lifeStage: stage, source: spec.table, tier: spec.tier ?? 1, hinders: TAGANDTALLY.hinderingTagTypes.includes(spec.tagType) } }]);
 }
