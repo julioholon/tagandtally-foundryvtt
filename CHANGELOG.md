@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.14.4 (2026-12-06)
+
+- Life stages: besides Background, Skill, Flaw and Occupation, each stage can roll a random **Trait**,
+  **Experience** and **Reputation** (an inspiration adjective + noun). Adult and elder backgrounds roll
+  from the young-adult table.
+- Every tag whose type has a table can be rerolled, including tags added by hand with "+": the dice
+  use the table the tag came from, else its type's table (Background, Skill, Flaw, Trait, Occupation,
+  Experience, Reputation; Condition, Scene and Other have none). Shown on the Life stages and Tags
+  tabs and, new, beside the type on the tag's own sheet.
+- Portuguese tag types: "Perícia" (was "Perícia / Habilidade") and "Fraqueza" (was "Defeito / Fraqueza").
+
 ## 0.14.3 (2026-12-03)
 
 - Tarot in Portuguese, noun before adjective: the Prophecy's opposition ("Um(a) [Guerreiro]
