@@ -147,7 +147,8 @@
       "Empty": "No tags yet. Add skills, backgrounds, flaws and conditions.",
       "RollTemporary": "Scene check: roll a die, even clears the tag",
       "TemporaryCleared": "{name} fades away.",
-      "TemporaryStays": "{name} lingers for another scene."
+      "TemporaryStays": "{name} lingers for another scene.",
+      "RollRandom": "Replace with a random one of this type"
     },
     "Roll": {
       "Task": "Task roll",

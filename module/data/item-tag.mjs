@@ -66,6 +66,9 @@ export default class TagData extends foundry.abstract.TypeDataModel {
     this.tierLabel = TAGANDTALLY.tiers[this.tier];
     this.talliesMax = TAGANDTALLY.talliesPerTier;
     this.tallyBoxes = Array.from({ length: TAGANDTALLY.talliesPerTier }, (_, i) => i < this.tallies);
+    /** The table a reroll uses: the one recorded at creation, else the tag type's own. */
+    this.rollTable = this.source || TAGANDTALLY.tagTableFor(this.tagType, this.lifeStage);
+    this.canReroll = Boolean(this.rollTable) && !this.isUmbrella;
     this.notation = this.buildNotation();
     /** Species and type umbrella tags carry the SRD builder sheet. */
     this.isBuilder = this.isUmbrella && BUILDER_KINDS.includes(this.tagType);

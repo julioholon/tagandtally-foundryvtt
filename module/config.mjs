@@ -81,6 +81,16 @@ TAGANDTALLY.tagTypes = {
 TAGANDTALLY.umbrellaTagTypes = ["descriptor", "species", "type", "specialty"];
 /** Tag types that are static (cannot gain tiers). */
 TAGANDTALLY.staticTagTypes = ["background", "trait", "flaw", "experience", "scene", "condition"];
+/**
+ * The Sparks table a tag type rolls from ("reputation" is built from the inspiration adjective and
+ * noun); backgrounds follow the life stage (adult and elder use the young-adult table). Null: no table.
+ */
+TAGANDTALLY.tagTableFor = (tagType, stage = "") => ({
+  background: `life-background-${{ childhood: "childhood", adolescence: "adolescence" }[stage] ?? "young-adult"}`,
+  skill: "life-skill", flaw: "life-flaw", trait: "life-trait", occupation: "life-occupation",
+  experience: "life-experience", reputation: "reputation"
+})[tagType] ?? null;
+
 /** Tag types that normally hinder rather than ease. */
 TAGANDTALLY.hinderingTagTypes = ["flaw", "condition"];
 

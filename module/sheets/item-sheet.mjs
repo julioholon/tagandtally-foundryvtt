@@ -14,6 +14,7 @@ export default class TagAndTallyItemSheet extends HandlebarsApplicationMixin(Ite
       toChat: TagAndTallyItemSheet.#onToChat,
       toggleAxis: TagAndTallyItemSheet.#onToggleAxis,
       rerollField: TagAndTallyItemSheet.#onRerollField,
+      rerollTag: TagAndTallyItemSheet.#onRerollTag,
       addStep: TagAndTallyItemSheet.#onAddStep,
       removeStep: TagAndTallyItemSheet.#onRemoveStep,
       rerollStep: TagAndTallyItemSheet.#onRerollStep,
@@ -145,6 +146,13 @@ export default class TagAndTallyItemSheet extends HandlebarsApplicationMixin(Ite
       list.push(key);
     }
     return this.item.update({ [`system.${axis}`]: list });
+  }
+
+  /** Replace the tag with a random one of its type (its recorded table, else the type's table). */
+  static async #onRerollTag() {
+    if (!this.item.isOwner) return;
+    const { rerollItem } = await import("../sparks/character-builder.mjs");
+    return rerollItem(this.item);
   }
 
   /** Reroll one tag-like field from its Sparks tables. */

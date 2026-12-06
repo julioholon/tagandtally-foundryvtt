@@ -1,5 +1,5 @@
 <section class="tab {{tab.cssClass}} tt-grid two" data-tab="{{tab.id}}" data-group="{{tab.group}}">
-  <div class="form-group"><label>{{localize "TAGANDTALLY.TagType.TagType"}}</label><select name="system.tagType">{{selectOptions tagTypes selected=system.tagType localize=true}}</select></div>
+  <div class="form-group"><label>{{localize "TAGANDTALLY.TagType.TagType"}}</label><div class="tt-with-reroll"><select name="system.tagType">{{selectOptions tagTypes selected=system.tagType localize=true}}</select>{{#if (tt-and system.canReroll item.isOwner)}}<a class="tt-reroll" data-action="rerollTag" title="{{localize 'TAGANDTALLY.Tag.RollRandom'}}"><i class="fa-solid fa-dice"></i></a>{{/if}}</div></div>
   <div class="form-group"><label>{{localize "TAGANDTALLY.Tag.Category"}}</label>
     <select name="system.category"><option value="tiered" {{#if (tt-eq system.category "tiered")}}selected{{/if}}>{{localize "TAGANDTALLY.Tag.Tiered"}}</option><option value="static" {{#if (tt-eq system.category "static")}}selected{{/if}}>{{localize "TAGANDTALLY.Tag.Static"}}</option><option value="umbrella" {{#if (tt-eq system.category "umbrella")}}selected{{/if}}>{{localize "TAGANDTALLY.Tag.Umbrella"}}</option></select></div>
   {{#if system.canTier}}
