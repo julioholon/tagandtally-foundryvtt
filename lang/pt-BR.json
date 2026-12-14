@@ -611,6 +611,10 @@
       "SparkLanguage": {
         "Name": "Idioma do Sparks",
         "Hint": "O idioma em que as tabelas aleatórias e as frases geradas são escritas, para todos no mundo. Tabelas ainda sem tradução continuam em inglês. O que já foi rolado mantém o idioma: role o campo de novo (ícone de dado) para obtê-lo no novo idioma."
+      },
+      "PhoneHotbar": {
+        "Name": "Celular: colocar as ferramentas na minha barra de macros",
+        "Hint": "Com o Swipe VTT no celular, os botões de ferramentas do Foundry ficam escondidos. As macros do Ciclo de jogo e do Sparks são colocadas uma vez na barra de macros deste usuário (a gaveta </> do Swipe), em espaços vazios."
       }
     },
     "Welcome": {

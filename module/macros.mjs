@@ -22,6 +22,12 @@ const MACROS = [
   { key: "ImportAugur", icon: "icons/svg/direction.svg", command: "game.tagandtally.macros.importAugur();" }
 ];
 
+/**
+ * Tools players use too. They are shared at Limited, the level Foundry needs to run a macro, so a
+ * player can run them from the hotbar (also Swipe's phone drawer); the GM-only tools stay private.
+ */
+export const PLAYER_MACROS = new Set(["RollTask", "Oracle", "Sparks", "CombatFlow", "RollInjury", "Party", "Barter", "Travel", "GameLoop", "Tarot", "Downtime", "Workshop"]);
+
 export async function createDefaultMacros({ force = false } = {}) {
   if (!game.user.isGM) return 0;
   // Existing worlds still receive macros added in later releases: the per-key check below skips the ones they already have.
@@ -31,9 +37,15 @@ export async function createDefaultMacros({ force = false } = {}) {
   const data = MACROS.filter((m) => !game.macros.find((x) => x.folder?.id === folder.id && x.getFlag(SYSTEM_ID, "key") === m.key)).map((m) => ({
     name: game.i18n.localize(`TAGANDTALLY.Macros.${m.key}`),
     type: "script", img: m.icon, command: m.command, folder: folder.id,
-    flags: { [SYSTEM_ID]: { key: m.key } }
+    flags: { [SYSTEM_ID]: { key: m.key } },
+    ...(PLAYER_MACROS.has(m.key) ? { ownership: { default: CONST.DOCUMENT_OWNERSHIP_LEVELS.LIMITED } } : {})
   }));
   if (data.length) await Macro.createDocuments(data);
+  // Macros made before they were shared: open the player tools at Limited (never lowers a level the GM set).
+  const LIMITED = CONST.DOCUMENT_OWNERSHIP_LEVELS.LIMITED;
+  const share = game.macros.filter((m) => m.folder?.id === folder.id && PLAYER_MACROS.has(m.getFlag(SYSTEM_ID, "key")) && (m.ownership.default ?? 0) < LIMITED)
+    .map((m) => ({ _id: m.id, "ownership.default": LIMITED }));
+  if (share.length) await Macro.updateDocuments(share);
   await game.settings.set(SYSTEM_ID, "macrosCreated", true);
   return data.length;
 }

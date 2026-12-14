@@ -611,6 +611,10 @@
       "SparkLanguage": {
         "Name": "Sparks language",
         "Hint": "The language random tables and generated sentences are written in, for everyone in the world. Tables without a translation stay in English. What was already rolled keeps its language: reroll a field (dice icon) to get it in the new one."
+      },
+      "PhoneHotbar": {
+        "Name": "Phone: put the tools on my hotbar",
+        "Hint": "With Swipe VTT on a phone, Foundry's tool buttons are hidden. The Game loop and Sparks macros are put once on this user's hotbar (Swipe's </> drawer), in empty slots."
       }
     },
     "Welcome": {
