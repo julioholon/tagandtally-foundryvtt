@@ -43,6 +43,7 @@ import { PartyOverview, registerPartyOverview } from "./module/integrations/part
 import { BarterApp } from "./module/integrations/barter.mjs";
 import { importAugurPerson, hasAugurPerson, findAugurPerson, mapAugurPerson } from "./module/integrations/augur.mjs";
 import { createDefaultMacros } from "./module/macros.mjs";
+import { registerMobile, placePhoneMacros } from "./module/mobile.mjs";
 
 Hooks.once("init", () => {
   console.log(`${SYSTEM_ID} | Initializing Tag & Tally`);
@@ -81,6 +82,7 @@ Hooks.once("init", () => {
   registerChatHooks();
   registerJournalLog();
   registerInteractions();
+  registerMobile();
   registerAftermath();
   registerDowntime();
   registerGameLoop();
@@ -128,6 +130,8 @@ Hooks.once("init", () => {
       /** Build a complete random character on the selected token's actor or your character. */
       importAugur: () => importAugurPerson(canvas.tokens?.controlled[0]?.actor ?? game.user.character),
       createDefaultMacros: () => createDefaultMacros({ force: true }),
+      /** Put the Game loop and Sparks macros on this user's hotbar again (done once automatically on a phone). */
+      placePhoneMacros: () => game.user.unsetFlag("tagandtally", "phoneHotbarPlaced").then(() => placePhoneMacros()),
       randomCharacter: (options) => import("./module/sparks/character-builder.mjs").then((m) => m.buildRandomCharacter(canvas.tokens?.controlled[0]?.actor ?? game.user.character, options)),
       rollInjury: (level) => CombatFlow.rollInjury(canvas.tokens?.controlled[0]?.actor ?? game.user.character, { level }),
       resetBarBrawlDefaults,

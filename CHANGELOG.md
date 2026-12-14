@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.14.5 (2026-12-14)
+
+Phones, with the [Swipe VTT](https://github.com/crlngn/swipe-vtt) module (checked live with Swipe 2.14.2
+on an emulated iPhone):
+- **Tools on the phone:** Swipe hides Foundry's scene controls, where the Tag & Tally buttons live, but
+  keeps the macro hotbar (its </> drawer). On a phone, the Game loop and Sparks macros are put once on
+  the user's hotbar, in empty slots (client setting "Phone: put the tools on my hotbar", on by default;
+  `game.tagandtally.macros.placePhoneMacros()` puts them back).
+- **Players can run the tool macros:** the macros players use (Game loop, Sparks, Roll task, Oracle,
+  Combat flow, Roll injury, Party, Barter, Travel, Tarot, Downtime, Workshop) are now shared at
+  Limited, the level Foundry needs to run a macro. They were private to the GM; the GM's client updates
+  existing worlds on its next start. GM tools (Campaign start, Factions, generators, Augur import) stay
+  private.
+- **Windows laid out for the phone instead of shrunk:** Swipe scales any window wider than the screen
+  (ours came out at half size). Tag & Tally windows are now marked phone-ready on a phone and take the
+  whole screen width: the Game loop, Sparks and the character sheet (header scrolls away with the page,
+  tabs scroll sideways, one column, item lists on two lines: name and sentence, then values and buttons).
+  Desktop is unchanged.
+
 ## 0.14.4 (2026-12-06)
 
 - Life stages: besides Background, Skill, Flaw and Occupation, each stage can roll a random **Trait**,
