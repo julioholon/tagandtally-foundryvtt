@@ -104,6 +104,8 @@
 .tagandtally .tt-col-tallies { width: 7em; text-align: center; }
 .tagandtally .tt-col-level, .tagandtally .tt-col-dc, .tagandtally .tt-col-cost { width: 3.5em; text-align: center; }
 .tagandtally .tt-col-qty { width: 5.5em; text-align: center; white-space: nowrap; }
+/* The buttons column has the same width in the header and every row, so the value columns line up under their headings. */
+.tagandtally .tt-item-list .tt-item > .tt-controls, .tagandtally .tt-item-list .tt-list-header > span:last-child:not(:first-child) { flex: 0 0 6em; text-align: right; white-space: nowrap; }
 .tagandtally .tt-mastered { color: var(--tt-accent); }
 .tagandtally .tt-quest-tallies { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.2rem; }
 .tagandtally .tt-tally label { font-size: 0.8em; margin-right: 0.3rem; }
@@ -629,7 +631,7 @@ body.swipe-vtt-phone .tagandtally .tt-item-list .tt-item { flex-wrap: wrap; row-
 body.swipe-vtt-phone .tagandtally .tt-item-list .tt-item > .tt-item-body { flex: 1 1 calc(100% - 40px); min-width: 0; }
 body.swipe-vtt-phone .tagandtally .tt-item-list .tt-item > [class*="tt-col-"] { width: auto; flex: 0 0 auto; }
 body.swipe-vtt-phone .tagandtally .tt-item-list .tt-item > span[class*="tt-col-"]:first-of-type { margin-left: 34px; }
-body.swipe-vtt-phone .tagandtally .tt-item-list .tt-item > .tt-controls { margin-left: auto; }
+body.swipe-vtt-phone .tagandtally .tt-item-list .tt-item > .tt-controls { margin-left: auto; flex: 0 0 auto; }
 body.swipe-vtt-phone .tagandtally .tt-item-list .tt-list-header > span:not(:first-child) { display: none; }
 body.swipe-vtt-phone .tagandtally .tt-stage header .tt-controls { flex: 1 1 100%; flex-wrap: wrap; }
 body.swipe-vtt-phone .tagandtally .tt-tag { white-space: normal; max-width: 100%; overflow-wrap: anywhere; }

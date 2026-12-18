@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.14.7 (2026-12-18)
+
+- **Inventory columns line up again:** on character and NPC sheets the Level / Qty / Cost headings sat
+  one column to the right of their values (Level showed over the quantity), because the row's buttons
+  had no matching space in the heading row. The buttons now take the same width in the heading and in
+  every row, also in the Tags and Spells lists. Phones unchanged.
+
 ## 0.14.6 (2026-12-18)
 
 Game loop, players' actions (checked live with two sessions, one acting as a player):
