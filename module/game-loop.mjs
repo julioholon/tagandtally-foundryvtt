@@ -59,6 +59,62 @@ function majority(votes) {
 
 const votesLabel = (votes) => (votes.length ? L("Votes", Object.fromEntries(VERDICTS.map((v) => [v, votes.filter((x) => x === v).length]))) : "");
 
+/** Field edits players may send (scene fields and stake line fields). */
+const SCENE_FIELDS = new Set(["scope", "questUuid", "intent", "stakes"]);
+const STAKE_FIELDS = new Set(["kind", "random", "name"]);
+
+/**
+ * Changes players send to the GM, applied there on the current state (see WorldState.apply),
+ * so two people acting at once never undo each other.
+ */
+const LOOP_OPS = {
+  add(state, { uuids = [] }) {
+    for (const uuid of uuids) state.participants[uuid] ??= { uuid, spent: 0, ready: false };
+  },
+  spend(state, { uuid, log = [] }) {
+    const p = state.participants[uuid];
+    if (!p) return;
+    p.spent += 1;
+    state.scene.log.push(...log);
+  },
+  refund(state, { uuid, name }) {
+    const p = state.participants[uuid];
+    if (!p || p.spent <= 0) return;
+    p.spent -= 1;
+    const idx = state.scene.log.map((l) => l.actor).lastIndexOf(name);
+    if (idx >= 0) state.scene.log.splice(idx, 1);
+  },
+  vote(state, { uuid, vote }) {
+    const p = state.participants[uuid];
+    if (!p) return;
+    // Ready is the vote: picking Good / Mixed / Bad marks the character ready; picking it again un-readies.
+    const same = p.ready && p.vote === vote;
+    p.vote = same ? "" : vote;
+    p.ready = !same;
+  },
+  ready(state, { uuid }) {
+    const p = state.participants[uuid];
+    if (p) p.ready = !p.ready;
+  },
+  log(state, { entry }) {
+    if (entry) state.scene.log.push(entry);
+  },
+  scene(state, { field, value }) {
+    if (SCENE_FIELDS.has(field)) state.scene[field] = value;
+  },
+  addStake(state, { id, pol }) {
+    state.scene.stakeLines ??= [];
+    state.scene.stakeLines.push({ id, pol: pol === "-" ? "-" : "+", kind: "", random: true, name: "" });
+  },
+  removeStake(state, { id }) {
+    state.scene.stakeLines = (state.scene.stakeLines ?? []).filter((s) => s.id !== id);
+  },
+  stake(state, { id, field, value }) {
+    const line = (state.scene.stakeLines ?? []).find((s) => s.id === id);
+    if (line && STAKE_FIELDS.has(field)) line[field] = value;
+  }
+};
+
 /**
  * The solo / play-by-post game loop: one shared scene at a time with a time scope, intent,
  * stakes and quest; each party member has 10 actions in it and a Ready flag; advancing time
@@ -66,7 +122,7 @@ const votesLabel = (votes) => (votes.length ? L("Votes", Object.fromEntries(VERD
  */
 export class GameLoopApp extends HandlebarsApplicationMixin(ApplicationV2) {
   static #instance;
-  static state = new WorldState("loop", { scene: blankScene(1), participants: {}, history: [] }, { onChange: () => GameLoopApp.#instance?.render() });
+  static state = new WorldState("loop", { scene: blankScene(1), participants: {}, history: [] }, { onChange: () => GameLoopApp.#instance?.render(), ops: LOOP_OPS });
 
   static DEFAULT_OPTIONS = {
     id: "tt-game-loop",
@@ -113,14 +169,9 @@ export class GameLoopApp extends HandlebarsApplicationMixin(ApplicationV2) {
 
   static async addActors(actors) {
     const state = GameLoopApp.state.get();
-    let added = 0;
-    for (const actor of actors) {
-      if (!actor || actor.type !== "character" || state.participants[actor.uuid]) continue;
-      state.participants[actor.uuid] = { uuid: actor.uuid, spent: 0, ready: false };
-      added += 1;
-    }
-    if (added) await GameLoopApp.state.set(state);
-    return added;
+    const uuids = [...new Set(actors.filter((a) => a?.type === "character" && !state.participants[a.uuid]).map((a) => a.uuid))];
+    if (uuids.length) await GameLoopApp.state.apply("add", { uuids });
+    return uuids.length;
   }
 
   static get maxActions() { return TAGANDTALLY.loop.actionPoints; }
@@ -178,19 +229,13 @@ export class GameLoopApp extends HandlebarsApplicationMixin(ApplicationV2) {
     this.element.querySelector(".tt-loop")?.addEventListener("change", async (ev) => {
       const name = ev.target.name;
       if (!name) return;
-      const state = GameLoopApp.state.get();
-      if (name === "scope") state.scene.scope = ev.target.value;
-      else if (name === "questUuid") state.scene.questUuid = ev.target.value;
-      else if (name === "intent" || name === "stakes") state.scene[name] = ev.target.value.trim();
-      else if (["stakeKind", "stakeRandom", "stakeName"].includes(name)) {
-        const line = (state.scene.stakeLines ?? []).find((s) => s.id === ev.target.closest("[data-stake]")?.dataset.stake);
-        if (!line) return;
-        if (name === "stakeKind") line.kind = ev.target.value;
-        else if (name === "stakeRandom") line.random = ev.target.checked;
-        else line.name = ev.target.value.trim();
-      }
-      else return;
-      await GameLoopApp.state.set(state);
+      if (name === "scope" || name === "questUuid") return GameLoopApp.state.apply("scene", { field: name, value: ev.target.value });
+      if (name === "intent" || name === "stakes") return GameLoopApp.state.apply("scene", { field: name, value: ev.target.value.trim() });
+      const field = { stakeKind: "kind", stakeRandom: "random", stakeName: "name" }[name];
+      if (!field) return;
+      const id = ev.target.closest("[data-stake]")?.dataset.stake;
+      const value = field === "random" ? ev.target.checked : field === "name" ? ev.target.value.trim() : ev.target.value;
+      return GameLoopApp.state.apply("stake", { id, field, value });
     });
   }
 
@@ -226,17 +271,11 @@ export class GameLoopApp extends HandlebarsApplicationMixin(ApplicationV2) {
 
   /** Add a boon (+) or a consequence (-) to the scene's stakes; random until a kind is picked. */
   static async #onAddStake(event, target) {
-    const state = GameLoopApp.state.get();
-    state.scene.stakeLines ??= [];
-    state.scene.stakeLines.push({ id: foundry.utils.randomID(), pol: target.dataset.pol === "-" ? "-" : "+", kind: "", random: true, name: "" });
-    return GameLoopApp.state.set(state);
+    return GameLoopApp.state.apply("addStake", { id: foundry.utils.randomID(), pol: target.dataset.pol === "-" ? "-" : "+" });
   }
 
   static async #onRemoveStake(event, target) {
-    const state = GameLoopApp.state.get();
-    const id = target.closest("[data-stake]")?.dataset.stake;
-    state.scene.stakeLines = (state.scene.stakeLines ?? []).filter((s) => s.id !== id);
-    return GameLoopApp.state.set(state);
+    return GameLoopApp.state.apply("removeStake", { id: target.closest("[data-stake]")?.dataset.stake });
   }
 
   /** A player's vote on how the scene went; clicking it again takes it back. */
@@ -245,11 +284,7 @@ export class GameLoopApp extends HandlebarsApplicationMixin(ApplicationV2) {
     const p = state.participants[target.closest("[data-uuid]")?.dataset.uuid];
     const actor = p ? await fromUuid(p.uuid) : null;
     if (!actor?.isOwner) return;
-    // Ready is the vote: picking Good / Mixed / Bad marks the character ready; picking it again un-readies.
-    const same = p.ready && p.vote === target.dataset.vote;
-    p.vote = same ? "" : target.dataset.vote;
-    p.ready = !same;
-    return GameLoopApp.state.set(state);
+    return GameLoopApp.state.apply("vote", { uuid: p.uuid, vote: target.dataset.vote });
   }
 
   /** The GM's verdict wins over the vote. */
@@ -276,8 +311,7 @@ export class GameLoopApp extends HandlebarsApplicationMixin(ApplicationV2) {
     const p = state.participants[target.closest("[data-uuid]")?.dataset.uuid];
     const actor = p ? await fromUuid(p.uuid) : null;
     if (!actor?.isOwner) return;
-    p.ready = !p.ready;
-    return GameLoopApp.state.set(state);
+    return GameLoopApp.state.apply("ready", { uuid: p.uuid });
   }
 
   static async #onResetActions() {
@@ -299,9 +333,7 @@ export class GameLoopApp extends HandlebarsApplicationMixin(ApplicationV2) {
     if (p.spent >= GameLoopApp.maxActions) ui.notifications.warn(L("NoActions"));
     const outcome = await GameLoopApp.perform(actor, id, def, state.scene);
     if (outcome === null || outcome === "") return;
-    const fresh = GameLoopApp.state.get();
-    fresh.scene.log.push({ icon: def.icon, actor: actor.name, text: `${game.i18n.localize(def.label)} · ${outcome}` });
-    return GameLoopApp.state.set(fresh);
+    return GameLoopApp.state.apply("log", { entry: { icon: def.icon, actor: actor.name, text: `${game.i18n.localize(def.label)} · ${outcome}` } });
   }
 
   /** Give back the last action of a character (a misclick, a roll that should not count). */
@@ -311,10 +343,7 @@ export class GameLoopApp extends HandlebarsApplicationMixin(ApplicationV2) {
     const p = state.participants[uuid];
     const actor = await fromUuid(uuid);
     if (!p || !actor?.isOwner || p.spent <= 0) return;
-    p.spent -= 1;
-    const idx = state.scene.log.map((l) => l.actor).lastIndexOf(actor.name);
-    if (idx >= 0) state.scene.log.splice(idx, 1);
-    return GameLoopApp.state.set(state);
+    return GameLoopApp.state.apply("refund", { uuid: p.uuid, name: actor.name });
   }
 
   /**
@@ -330,16 +359,16 @@ export class GameLoopApp extends HandlebarsApplicationMixin(ApplicationV2) {
     if (!state.scene.level) return; // no scene in play: rolls are just rolls
     const p = state.participants[base?.uuid] ?? state.participants[actor.uuid];
     if (!p) return;
-    p.spent += 1;
     const label = sparkTables.resolutionLabel(result.rollType) || result.rollType;
     const title = result.title && result.title !== game.i18n.localize("TAGANDTALLY.Roll.Task") ? ` · ${result.title}` : "";
-    state.scene.log.push({ icon: "fa-dice-d20", actor: base?.name ?? actor.name, text: `${label}${title} → ${GameLoopApp.bandLabel(result.band)}` });
-    if (p.spent > GameLoopApp.maxActions) ui.notifications.warn(L("OverActions", { name: base?.name ?? actor.name }));
+    const log = [{ icon: "fa-dice-d20", actor: base?.name ?? actor.name, text: `${label}${title} → ${GameLoopApp.bandLabel(result.band)}` }];
+    if (p.spent + 1 > GameLoopApp.maxActions) ui.notifications.warn(L("OverActions", { name: base?.name ?? actor.name }));
     const bandId = result.band?.id ?? result.band;
     if (bandId === "failAnd" && TAGANDTALLY.loop.countdownOnFailAnd && result.rollType !== "insights") {
-      if (await GameLoopApp.pressQuest(state.scene.questUuid, TAGANDTALLY.loop.countdownOnFailAnd)) state.scene.log.push({ icon: "fa-hourglass", text: L("CountdownPressed", { n: TAGANDTALLY.loop.countdownOnFailAnd }) });
+      if (await GameLoopApp.pressQuest(state.scene.questUuid, TAGANDTALLY.loop.countdownOnFailAnd)) log.push({ icon: "fa-hourglass", text: L("CountdownPressed", { n: TAGANDTALLY.loop.countdownOnFailAnd }) });
     }
-    await GameLoopApp.state.set(state);
+    // A named change applied on the GM's current state: two rolls at once both count.
+    await GameLoopApp.state.apply("spend", { uuid: p.uuid, log });
   }
 
   /** Localized outcome band, whether the roll returned a band id or a band definition. */
@@ -482,9 +511,7 @@ export class GameLoopApp extends HandlebarsApplicationMixin(ApplicationV2) {
       if (r && g) { const d = await inspireQuest(itemDataFromGeneration(r, g)); itemData = foundry.utils.mergeObject(d, { name: data.name || d.name, system: { status: "active" } }); }
     }
     const [quest] = await owner.createEmbeddedDocuments("Item", [itemData]);
-    const fresh = GameLoopApp.state.get();
-    fresh.scene.questUuid = quest.uuid;
-    await GameLoopApp.state.set(fresh);
+    await GameLoopApp.state.apply("scene", { field: "questUuid", value: quest.uuid });
     quest.sheet.render({ force: true });
   }
 

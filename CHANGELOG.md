@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.14.6 (2026-12-18)
+
+Game loop, players' actions (checked live with two sessions, one acting as a player):
+- **Players' rolls spend their actions again:** a player's change to the loop used to be sent to the GM
+  as the whole loop state, read from the player's copy. When people acted at the same time, or a player
+  rolled twice before the GM's update came back, the later state overwrote the earlier one and actions
+  were lost (in the test, 6 rolls at once counted as 1). Players now send only the change (spend an
+  action, refund, vote, ready, a log line, a stake or scene field), and the GM's client applies it to the
+  current state, one change at a time. The GM's own rolls go through the same queue.
+- **The counter drops at once on the player's screen:** the player sees their change right away, before
+  the GM's update arrives.
+- **No GM connected:** a player's change to the Game loop, Downtime or Travel can't be saved without a
+  GM, so the player now gets a warning instead of the change silently disappearing.
+
 ## 0.14.5 (2026-12-14)
 
 Phones, with the [Swipe VTT](https://github.com/crlngn/swipe-vtt) module (checked live with Swipe 2.14.2

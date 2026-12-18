@@ -17,6 +17,7 @@
     "Name": "Name",
     "Create": "Create",
     "Delete": "Delete",
+    "NoActiveGM": "No GM is connected, so this change can't be saved. Ask a GM to join.",
     "ToChat": "Post to chat",
     "NewItem": "New {type}",
     "DeleteItem": "Delete item",
