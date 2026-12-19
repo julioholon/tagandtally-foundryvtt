@@ -6,6 +6,8 @@
   one column to the right of their values (Level showed over the quantity), because the row's buttons
   had no matching space in the heading row. The buttons now take the same width in the heading and in
   every row, also in the Tags and Spells lists. Phones unchanged.
+- **Set actions by hand:** in the Game loop, the owner of a character (or a GM) can click one of its
+  action boxes to set how many actions are left; clicking the last full box empties it.
 
 ## 0.14.6 (2026-12-18)
 

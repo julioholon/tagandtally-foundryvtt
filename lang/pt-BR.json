@@ -1397,6 +1397,7 @@
       },
       "Scope": "Escopo de tempo",
       "OverActions": "{name} passou das 10 ações desta cena.",
+      "SetActionsHint": "Ações restantes: clique em uma caixa para ajustar à mão",
       "RefundHint": "Devolver a última ação (clique errado ou rolagem que não deveria contar)",
       "InvestigateHint": "O que você investiga? As marcas da faixa vão para o alvo e uma intuição de Assunto / Modificador é rolada.",
       "NoTargets": "Nada para investigar: sem marcas de missão abertas, intuições de NPC ou facções.",

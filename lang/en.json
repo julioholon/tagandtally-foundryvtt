@@ -1397,6 +1397,7 @@
       },
       "Scope": "Time scope",
       "OverActions": "{name} is past the 10 actions of this scene.",
+      "SetActionsHint": "Actions left: click a box to set them by hand",
       "RefundHint": "Give back the last action (misclick or a roll that should not count)",
       "InvestigateHint": "What are you investigating? The band's tallies land on it and a Subject / Modifier insight is rolled.",
       "NoTargets": "Nothing to investigate: no open quest tallies, NPC insights or factions.",

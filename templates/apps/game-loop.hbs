@@ -65,7 +65,7 @@
         <header>
           <img src="{{p.img}}" alt="" />
           <strong>{{p.name}}</strong>
-          <span class="tt-boxes" title="{{localize 'TAGANDTALLY.Loop.Actions'}}">{{#each p.pips as |filled|}}<span class="tt-box {{#if filled}}filled{{/if}}"></span>{{/each}}</span>
+          <span class="tt-boxes" title="{{#if p.canAct}}{{localize 'TAGANDTALLY.Loop.SetActionsHint'}}{{else}}{{localize 'TAGANDTALLY.Loop.Actions'}}{{/if}}">{{#each p.pips as |filled|}}{{#if p.canAct}}<a class="tt-box {{#if filled}}filled{{/if}}" data-action="setActions" data-index="{{@index}}"></a>{{else}}<span class="tt-box {{#if filled}}filled{{/if}}"></span>{{/if}}{{/each}}</span>
           {{#if p.canAct}}<a class="tt-refund" data-action="refund" title="{{localize 'TAGANDTALLY.Loop.RefundHint'}}"><i class="fa-solid fa-rotate-left"></i></a>{{/if}}
           <span class="tt-controls">
             {{#if p.canAct}}<span class="tt-ready-vote" title="{{localize 'TAGANDTALLY.Loop.ReadyVoteHint'}}"><span class="dim">{{localize "TAGANDTALLY.Loop.Ready"}}</span><span class="tt-segmented">{{#each p.votes as |v|}}<button type="button" class="tt-verdict-btn {{v.id}} {{#if v.active}}active{{/if}}" data-action="vote" data-vote="{{v.id}}" title="{{v.label}}"><i class="fa-solid {{v.icon}}"></i></button>{{/each}}</span></span>{{else}}<span class="tt-ready-state"><i class="fa-solid {{#if p.ready}}fa-circle-check{{else}}fa-circle{{/if}}"></i> {{#if p.ready}}{{localize "TAGANDTALLY.Loop.Ready"}}{{#if p.voteLabel}} · {{p.voteLabel}}{{/if}}{{else}}{{localize "TAGANDTALLY.Loop.NotReadyYet"}}{{/if}}</span>{{/if}}

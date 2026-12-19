@@ -84,6 +84,10 @@ const LOOP_OPS = {
     const idx = state.scene.log.map((l) => l.actor).lastIndexOf(name);
     if (idx >= 0) state.scene.log.splice(idx, 1);
   },
+  setSpent(state, { uuid, spent }) {
+    const p = state.participants[uuid];
+    if (p && Number.isFinite(spent)) p.spent = Math.max(0, Math.round(spent));
+  },
   vote(state, { uuid, vote }) {
     const p = state.participants[uuid];
     if (!p) return;
@@ -138,6 +142,7 @@ export class GameLoopApp extends HandlebarsApplicationMixin(ApplicationV2) {
       applyLevel: GameLoopApp.#onApplyLevel,
       act: GameLoopApp.#onAct,
       refund: GameLoopApp.#onRefund,
+      setActions: GameLoopApp.#onSetActions,
       newQuest: GameLoopApp.#onNewQuest,
       openQuest: GameLoopApp.#onOpenQuest,
       ready: GameLoopApp.#onReady,
@@ -334,6 +339,19 @@ export class GameLoopApp extends HandlebarsApplicationMixin(ApplicationV2) {
     const outcome = await GameLoopApp.perform(actor, id, def, state.scene);
     if (outcome === null || outcome === "") return;
     return GameLoopApp.state.apply("log", { entry: { icon: def.icon, actor: actor.name, text: `${game.i18n.localize(def.label)} · ${outcome}` } });
+  }
+
+  /** Set the actions left by hand: clicking a box leaves that many; clicking the last full box empties it. */
+  static async #onSetActions(event, target) {
+    const uuid = target.closest("[data-uuid]")?.dataset.uuid;
+    const p = GameLoopApp.state.get().participants[uuid];
+    const actor = p ? await fromUuid(uuid) : null;
+    const index = Number(target.dataset.index);
+    if (!actor?.isOwner || !Number.isInteger(index)) return;
+    const max = GameLoopApp.maxActions;
+    const left = Math.max(0, max - p.spent);
+    const newLeft = left === index + 1 ? index : index + 1;
+    return GameLoopApp.state.apply("setSpent", { uuid, spent: max - newLeft });
   }
 
   /** Give back the last action of a character (a misclick, a roll that should not count). */
