@@ -1,5 +1,5 @@
 import { TAGANDTALLY, SYSTEM_ID } from "./config.mjs";
-import { WorldState } from "./world-state.mjs";
+import { DocState } from "./doc-state.mjs";
 import { PartyOverview } from "./integrations/party.mjs";
 import { sparkTables } from "./sparks/tables.mjs";
 import { sceneLevel, rollOracle } from "./rolls/resolution.mjs";
@@ -64,7 +64,7 @@ const SCENE_FIELDS = new Set(["scope", "questUuid", "intent", "stakes"]);
 const STAKE_FIELDS = new Set(["kind", "random", "name"]);
 
 /**
- * Changes players send to the GM, applied there on the current state (see WorldState.apply),
+ * Named changes to the loop, applied on the current state (see DocState.apply),
  * so two people acting at once never undo each other.
  */
 const LOOP_OPS = {
@@ -83,6 +83,10 @@ const LOOP_OPS = {
     p.spent -= 1;
     const idx = state.scene.log.map((l) => l.actor).lastIndexOf(name);
     if (idx >= 0) state.scene.log.splice(idx, 1);
+  },
+  setSpent(state, { uuid, spent }) {
+    const p = state.participants[uuid];
+    if (p && Number.isFinite(spent)) p.spent = Math.max(0, Math.round(spent));
   },
   vote(state, { uuid, vote }) {
     const p = state.participants[uuid];
@@ -122,7 +126,8 @@ const LOOP_OPS = {
  */
 export class GameLoopApp extends HandlebarsApplicationMixin(ApplicationV2) {
   static #instance;
-  static state = new WorldState("loop", { scene: blankScene(1), participants: {}, history: [] }, { onChange: () => GameLoopApp.#instance?.render(), ops: LOOP_OPS });
+  // Kept in a journal entry every player owns, so players can play with no GM online (see DocState).
+  static state = new DocState("loop", { scene: blankScene(1), participants: {}, history: [] }, { onChange: () => GameLoopApp.#instance?.render(), ops: LOOP_OPS, keyed: ["scene.log", "scene.stakeLines"], dotted: ["participants"], name: "Tag & Tally: Game loop (data)" });
 
   static DEFAULT_OPTIONS = {
     id: "tt-game-loop",
@@ -138,6 +143,7 @@ export class GameLoopApp extends HandlebarsApplicationMixin(ApplicationV2) {
       applyLevel: GameLoopApp.#onApplyLevel,
       act: GameLoopApp.#onAct,
       refund: GameLoopApp.#onRefund,
+      setActions: GameLoopApp.#onSetActions,
       newQuest: GameLoopApp.#onNewQuest,
       openQuest: GameLoopApp.#onOpenQuest,
       ready: GameLoopApp.#onReady,
@@ -334,6 +340,19 @@ export class GameLoopApp extends HandlebarsApplicationMixin(ApplicationV2) {
     const outcome = await GameLoopApp.perform(actor, id, def, state.scene);
     if (outcome === null || outcome === "") return;
     return GameLoopApp.state.apply("log", { entry: { icon: def.icon, actor: actor.name, text: `${game.i18n.localize(def.label)} · ${outcome}` } });
+  }
+
+  /** Set the actions left by hand: clicking a box leaves that many; clicking the last full box empties it. */
+  static async #onSetActions(event, target) {
+    const uuid = target.closest("[data-uuid]")?.dataset.uuid;
+    const p = GameLoopApp.state.get().participants[uuid];
+    const actor = p ? await fromUuid(uuid) : null;
+    const index = Number(target.dataset.index);
+    if (!actor?.isOwner || !Number.isInteger(index)) return;
+    const max = GameLoopApp.maxActions;
+    const left = Math.max(0, max - p.spent);
+    const newLeft = left === index + 1 ? index : index + 1;
+    return GameLoopApp.state.apply("setSpent", { uuid, spent: max - newLeft });
   }
 
   /** Give back the last action of a character (a misclick, a roll that should not count). */
@@ -582,6 +601,8 @@ export class GameLoopApp extends HandlebarsApplicationMixin(ApplicationV2) {
     const participants = Object.values(state.participants);
     const allReady = participants.length > 0 && participants.every((p) => p.ready);
     if (!game.user.isGM && !allReady) return ui.notifications.warn(L("NotReady"));
+    // Advancing moves factions, days and the Chronicle: that runs on a GM's client.
+    if (!game.user.isGM && !game.users.activeGM) return ui.notifications.warn(game.i18n.localize("TAGANDTALLY.NoActiveGM"));
     const scopeDef = TAGANDTALLY.loop.scopes[state.scene.scope] ?? TAGANDTALLY.loop.scopes.day;
     const ok = await DialogV2.confirm({ window: { title: L("Advance") }, content: `<p>${L("AdvanceConfirm", { scope: game.i18n.localize(scopeDef.label), days: scopeDef.days })}</p>`, rejectClose: false });
     if (!ok) return;

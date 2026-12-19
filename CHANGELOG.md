@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.14.7 (2026-12-19)
+
+- **Game loop works with no GM online:** players' changes were saved by the GM's client, so in a game
+  played with no GM connected, players' rolls never spent their actions. The Game loop now lives in a
+  hidden journal entry that every player owns ("Tag & Tally: Game loop (data)", kept out of the
+  Journal sidebar), so players save their own changes. Each change sends only the fields it changed
+  and the action log and stakes are stored by id, so several people (players or GMs) acting at once
+  don't overwrite each other. The first GM to open the world with this version copies the current loop
+  into the entry. Advancing to the next scene still needs a GM online (it moves factions, days and the
+  Chronicle). Downtime and Travel still save players' changes through a GM.
+- **Inventory columns line up again:** on character and NPC sheets the Level / Qty / Cost headings sat
+  one column to the right of their values (Level showed over the quantity), because the row's buttons
+  had no matching space in the heading row. The buttons now take the same width in the heading and in
+  every row, also in the Tags and Spells lists. Phones unchanged.
+- **Set actions by hand:** in the Game loop, the owner of a character (or a GM) can click one of its
+  action boxes to set how many actions are left; clicking the last full box empties it.
+
 ## 0.14.6 (2026-12-18)
 
 Game loop, players' actions (checked live with two sessions, one acting as a player):
