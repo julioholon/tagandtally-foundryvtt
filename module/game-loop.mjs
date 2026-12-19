@@ -1,5 +1,5 @@
 import { TAGANDTALLY, SYSTEM_ID } from "./config.mjs";
-import { WorldState } from "./world-state.mjs";
+import { DocState } from "./doc-state.mjs";
 import { PartyOverview } from "./integrations/party.mjs";
 import { sparkTables } from "./sparks/tables.mjs";
 import { sceneLevel, rollOracle } from "./rolls/resolution.mjs";
@@ -64,7 +64,7 @@ const SCENE_FIELDS = new Set(["scope", "questUuid", "intent", "stakes"]);
 const STAKE_FIELDS = new Set(["kind", "random", "name"]);
 
 /**
- * Changes players send to the GM, applied there on the current state (see WorldState.apply),
+ * Named changes to the loop, applied on the current state (see DocState.apply),
  * so two people acting at once never undo each other.
  */
 const LOOP_OPS = {
@@ -126,7 +126,8 @@ const LOOP_OPS = {
  */
 export class GameLoopApp extends HandlebarsApplicationMixin(ApplicationV2) {
   static #instance;
-  static state = new WorldState("loop", { scene: blankScene(1), participants: {}, history: [] }, { onChange: () => GameLoopApp.#instance?.render(), ops: LOOP_OPS });
+  // Kept in a journal entry every player owns, so players can play with no GM online (see DocState).
+  static state = new DocState("loop", { scene: blankScene(1), participants: {}, history: [] }, { onChange: () => GameLoopApp.#instance?.render(), ops: LOOP_OPS, keyed: ["scene.log", "scene.stakeLines"], dotted: ["participants"], name: "Tag & Tally: Game loop (data)" });
 
   static DEFAULT_OPTIONS = {
     id: "tt-game-loop",
@@ -600,6 +601,8 @@ export class GameLoopApp extends HandlebarsApplicationMixin(ApplicationV2) {
     const participants = Object.values(state.participants);
     const allReady = participants.length > 0 && participants.every((p) => p.ready);
     if (!game.user.isGM && !allReady) return ui.notifications.warn(L("NotReady"));
+    // Advancing moves factions, days and the Chronicle: that runs on a GM's client.
+    if (!game.user.isGM && !game.users.activeGM) return ui.notifications.warn(game.i18n.localize("TAGANDTALLY.NoActiveGM"));
     const scopeDef = TAGANDTALLY.loop.scopes[state.scene.scope] ?? TAGANDTALLY.loop.scopes.day;
     const ok = await DialogV2.confirm({ window: { title: L("Advance") }, content: `<p>${L("AdvanceConfirm", { scope: game.i18n.localize(scopeDef.label), days: scopeDef.days })}</p>`, rejectClose: false });
     if (!ok) return;

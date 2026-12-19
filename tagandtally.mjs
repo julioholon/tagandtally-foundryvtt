@@ -22,6 +22,7 @@ import { resolveRoll, rollOracle, rollYesNo, bandFor, computeEffectiveLevel, sce
 import { TaskRollDialog } from "./module/rolls/task-roll-dialog.mjs";
 import { CombatFlow, registerCombatFlowSocket } from "./module/combat/combat-flow.mjs";
 import { WorldState } from "./module/world-state.mjs";
+import { DocState } from "./module/doc-state.mjs";
 import { GameLoopApp, registerGameLoop, rollScene } from "./module/game-loop.mjs";
 import { TarotApp } from "./module/tarot.mjs";
 import { startCampaign, runCampaignStart } from "./module/campaign-start.mjs";
@@ -173,6 +174,9 @@ Hooks.once("ready", async () => {
   await sparksLoading;
   registerCombatFlowSocket();
   WorldState.registerSocket();
+  DocState.registerSocket();
+  // One GM creates the Game loop's journal entry (copying the old setting); several GMs may be online.
+  if (game.user === game.users.activeGM) await GameLoopApp.state.ensure();
   await migrateWorld();
   const created = await createDefaultMacros();
   if (created) ui.notifications.info(game.i18n.format("TAGANDTALLY.Macros.Created", { count: created }));
